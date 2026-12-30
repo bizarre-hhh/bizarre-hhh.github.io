@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- 打开与部署说明：完整解压后，双击 index.html 即可离线浏览，推荐使用 Edge 或 Chrome。部署到网站时，请将整个文件夹上传到同一个静态目录，并保留 css、js、images 三个同级文件夹及其子目录。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="课务智办，面向大学生的课程任务解析与协作规划智能体。通过对话安排课务，查询历史资料，协商小组分工。">
+<title>课务智办 · 大学生的课务智能助理</title>
+<link rel="icon" href="images/mark.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>.showcase-back{display:inline-flex;align-items:center;height:34px;padding:0 12px;margin-right:16px;border:1px solid #226650;border-radius:100px;color:#1b634f;text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap;flex-shrink:0}.showcase-back:hover{background:#0f5241;color:#fff}@media (max-width:980px){.showcase-back{margin-right:10px;padding:0 10px;font-size:12.5px;height:32px}}@media (max-width:760px){.showcase-back{margin-right:8px;padding:0 8px}}@media (max-width:365px){.showcase-back{font-size:12px;padding:0 6px;margin-right:6px}}</style>
+
+</head>
+<body id="top">
+<header><div class="wrap nav">
+<a class="showcase-back" href="../../index.html#works">← 返回作品展</a><a class="brand" href="#top"><img width="40" height="40" src="images/mark.svg" alt="">课务智办</a>
+<nav id="navlinks"><a href="#try">场景体验</a><a href="#product">产品实景</a><a href="#story">项目进展</a><a href="#team">团队介绍</a></nav>
+<button class="small" data-film="demo">功能演示 <span aria-hidden="true">↗</span></button><button id="menu" aria-controls="navlinks" aria-expanded="false" aria-label="展开导航">☰</button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<div class="kicker"><i></i>大学生的课务智能助理</div>
+<h1>课务安排，<br><em>一句话</em>就好。</h1>
+<p>把课表和作业要求交给课务智办。找空档、查地点、协调小组分工，直接问助理就好。</p>
+<div class="buttons"><a class="primary" href="#try">试试智能助理 <span>↓</span></a><button class="watch" data-film="intro"><i></i>观看宣传片 <time>03:50</time></button></div>
+</div></div></section>
+<section class="wrap section" id="try">
+<div class="eyebrow">场景体验</div>
+<h2>从一句「帮我安排」开始</h2>
+<p class="hint">选择一个校园场景，看看助理怎么处理。这里使用示例数据，所有操作仅在本页生效。</p>
+<div class="rail" id="cases" role="group" aria-label="体验场景">
+<button aria-pressed="true">课间安排</button><button aria-pressed="false">跨对话查询</button><button aria-pressed="false">小组分工</button><button aria-pressed="false">补课调整</button>
+</div>
+<div class="desk">
+<div class="chat"><div class="deskhead"><img src="images/mark.svg" width="29" height="29" alt="">智能助理<button id="reset">↺ 重新体验</button></div>
+<div id="chat" aria-live="polite"></div></div>
+<div class="board"><strong id="boardTitle"></strong><div id="events" aria-live="polite"></div></div></div>
+</section>
+<section class="tint" id="product"><div class="wrap section">
+<div class="eyebrow">产品实景</div><h2>看一看真实的工作台</h2>
+<p class="hint">以下截图来自课务智办桌面网页版。点击图片可放大查看。</p>
+<div class="showcase"><div class="gallery" role="group" aria-label="产品截图">
+<button aria-pressed="true"><b>对话与实时看板</b><span>左侧核对方案，右侧查看所选日期的课程和任务。</span></button>
+<button aria-pressed="false"><b>我的课表</b><span>按教学周查看课程，保留可利用课程的标记。</span></button>
+<button aria-pressed="false"><b>我的安排</b><span>对照单日时间轴，查看空档、课程和到点提醒。</span></button>
+<button aria-pressed="false"><b>个人任务清单</b><span>展开任务，逐项勾选进度，查看截止时间。</span></button>
+<button aria-pressed="false"><b>小组协商分工</b><span>区分提案版本，查看谁已接受、谁还没回应。</span></button>
+<button aria-pressed="false"><b>提交前检查</b><span>对照作业要求，确认哪些材料缺失、哪些需要复核。</span></button>
+</div>
+<div><button id="shot" aria-label="放大当前截图"><img src="images/view2.png" alt="智能助理与实时看板"><span>↗</span></button>
+<div class="cap"><button id="backShot" aria-label="上一张">←</button><span id="shotInfo"></span><button id="nextShot" aria-label="下一张">→</button></div></div>
+</div>
+<div class="cinema"><div><h3>一份小组作业，怎样安排到提交？</h3><p>从读懂作业要求，到小组分工和提交前核对。</p></div>
+<div class="buttons"><button class="watch" data-film="intro"><i></i>产品宣传片 <time>03:50</time></button><button class="watch" data-film="demo"><i></i>功能演示 <time>04:58</time></button></div></div>
+</div></section>
+<section class="wrap section" id="story">
+<div class="eyebrow">项目进展</div><h2>确认之后，安排真的变了吗？</h2>
+<p class="hint">我们在独立测试中安排了一次临时补课，恰好占用一个任务时段。确认调整后，系统移走了冲突的任务，其他教学周的安排保持不变。</p>
+<div class="metrics"><div><strong>542<small> / 542</small></strong><h3>自动化回归用例通过</h3><p>覆盖 53 个测试文件，检查排期、权限与协作规则。</p></div>
+<div><strong>30<small> / 30</small></strong><h3>独立业务检查通过</h3><p>逐项核对个人规划、补课调整和小组分工的写入结果。</p></div>
+<div><strong>14<small> / 14</small></strong><h3>界面专项用例通过</h3><p>覆盖 8 个主要入口及界面联动，已计入 542 个回归用例。</p></div></div>
+<p class="note">以上为软件测试结果，真实在线对话成功率与用户体验仍待专项验证。</p>
+<div class="future"><div class="eyebrow">下一步的设想</div><h3>让助理住进你的桌面</h3><p>我们计划从网页版走向国产桌面智能助理。拖入报告就能核对材料，上课时自动静默，课后集中提醒。你还可以给助理取名、换皮肤，和同学分享自己的校园主题。</p></div>
+</section>
+<section id="team" class="tint"><div class="wrap section">
+<div class="eyebrow">湖南大学</div><h2>一起做出课务智办的人</h2>
+<div class="members">
+<div><b>张振恒</b><span>项目负责人</span><p>智能体开发与系统集成</p></div>
+<div><b>吕敏建</b><span>前端开发</span><p>交互设计与看板联动</p></div>
+<div><b>周映桐</b><span>需求与评估</span><p>场景设计、测试与项目评估</p></div>
+<div><b>曾浩</b><span>后端开发</span><p>数据管理、排期与协作服务</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="images/mark.svg" alt="" width="32" height="32">课务智办</a><span>《AI智能体赋能的创新创业实践》课程项目</span><a href="#top">回到顶部 ↑</a></div><details class="help"><summary>打开与部署说明</summary><p>完整解压后，双击 index.html 即可离线浏览，推荐使用 Edge 或 Chrome。部署到网站时，请将整个文件夹上传到同一个静态目录，并保留 css、js、images 三个同级文件夹及其子目录。</p><p>场景体验使用示例数据，无需模型密钥。运行完整系统请参阅 05_完整项目源码与使用说明 中的 README.md。</p></details></footer>
+<dialog id="media" aria-labelledby="mediaTitle"><div class="dialogbar"><strong id="mediaTitle"></strong><button id="close">关闭 ×</button></div><div id="player"></div></dialog>
+<script src="js/app.js" defer></script>
+</body></html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 406" fill="none">
+ <title>湖光与塔影</title>
+ <defs>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#cfdee7"/><stop offset="1" stop-color="#a0bed3"/></linearGradient>
+  <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#6090b2"/><stop offset="1" stop-color="#36648a"/></linearGradient>
+  <path id="tree" d="M0 0l-4-16-7 6 7-15-4 1 8-24 7 24-3-1 6 11-7-2 4 16Z"/>
+  <path id="eave" d="M-42 0Q-25 1 0-13 25 1 42 0L34 6H-34Z"/>
+  <g id="pagoda" fill="#1b4267">
+    <path d="M-23 0l6-124h34L23 0Zm22-120v-41h2v41Z"/>
+    <path d="M-16-103h32m-32 25h32m-34 25h36m-36 25h36" stroke="#e0b582" stroke-dasharray="3 6" stroke-width="6"/>
+    <use href="#eave" transform="translate(0,-122) scale(.72 1.2)"/><use href="#eave" transform="translate(0,-96) scale(.8 .95)"/><use href="#eave" transform="translate(0,-71) scale(.9 1)"/><use href="#eave" transform="translate(0,-46)"/><use href="#eave" transform="translate(0,-21) scale(1.1 1)"/>
+    <path d="M-31 0v-6h62V0Z"/><circle cy="-148" r="3.5"/>
+  </g>
+ </defs>
+ <circle cx="572" cy="198" r="80" fill="#efac76"/>
+ <path d="M0 199Q75 145 166 152T384 181Q425 162 502 201Q570 227 627 167T775 124Q830 145 869 123Q950 52 1042 114T1220 87L1370 34L1440 50V311H0" fill="#dae4ec"/>
+ <path d="M0 232Q62 121 154 190Q221 221 262 213Q301 200 362 218L444 232Q503 230 551 255L700 238Q791 153 862 171L973 223Q1080 231 1130 190T1268 129L1440 70V330H0" fill="#adc7d9"/>
+ <path d="M0 217Q134 233 209 216T368 237L436 257Q548 291 665 246Q736 212 787 224Q936 263 1038 219T1192 212Q1274 236 1440 151V312H0" fill="#819fbc"/>
+ <path d="M0 301H1440V406H0Z" fill="url(#water)"/>
+ <path d="M0 259Q62 244 146 261T320 262Q458 282 535 301H0Zm730 39q142-88 269-50t341-70l100-12v135Z" fill="url(#ridge)"/>
+ <g fill="#355f82"><use href="#tree" transform="translate(620,276) scale(.9)"/><use href="#tree" transform="translate(636,281) scale(.74)"/><use href="#tree" transform="translate(658,283)"/><use href="#tree" transform="translate(727,274) scale(.7)"/><use href="#tree" transform="translate(742,271)"/><use href="#tree" transform="translate(762,282) scale(.8)"/></g>
+ <use href="#pagoda" transform="translate(697,266) scale(.85)"/>
+ <path fill="#2a5276" d="M547 301Q623 269 657 264T780 271Q866 279 920 301Z"/>
+ <g stroke="#f8f5ec" stroke-width="2" opacity=".8"><path d="M404 308h300m-267 16h137m-59 9h123m-168 14h53m50 13h29m-78 9h41m253-52h143m104 24h212M103 332h151m-78 16h123m-168 37h241m522-15h200"/></g>
+ <path d="M0 290Q70 253 154 279L409 357Q256 333 133 359L0 381Zm1440-53q-121 65-264 68l-60 18h324Z" fill="#244969"/>
+ <path d="M0 354Q125 306 211 368T492 406H0Zm1440-43q-92 45-175 35l-281 60h456Z" fill="#142f51"/>
+ <g fill="#183a58"><path d="M350 363q51 9 94 0l-9 8h-73Z"/><path d="M383 364q0-24 21-24t19 24Z" fill="#af572d"/><path d="m376 361-24-29 22 32Z"/><circle cx="375" cy="348" r="3"/><path d="m371 363 3-13h4l2 13Z"/></g>
+ <path d="M452 121q18 0 24 9 6-11 18-14m20-19q9-1 14 5 4-6 14-8m-49 56q12 1 15 5 5-6 16-9" stroke="#294863" stroke-width="2" stroke-linecap="round"/>
+</svg>

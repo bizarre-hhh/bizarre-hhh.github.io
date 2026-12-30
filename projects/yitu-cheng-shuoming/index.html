@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一图成说明 · AI 家电说明助手</title>
+<meta name="description" content="拍下家电，对照标注读懂说明。现在就用十类家电样例，旋转三维模型，找到每个部件。">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/engine.js"></script><script defer src="assets/samples.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M2 12h20m-14 4h5M8 8h8"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4q5-1 10 2 5-3 10-2v15q-5-1-10 2-5-3-10-2ZM12 6v15M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5M7.5 4.5l9 5"/></symbol>
+<symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0Q22 17 40 20 22 22 20 40 18 22 0 20 18 17 20 0"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brandline"><a class="showcase-back" href="../../index.html#works">← 返回作品展</a>
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="">一图成说明</a></div>
+<nav aria-label="主要导航"><a href="#features">核心功能</a><a href="#demo">交互演示</a><a href="#faq">常见问题</a></nav>
+<button class="guide" data-guide>运行指南<svg class="ico"><use href="#arrow"/></svg></button>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><svg class="ico"><use href="#star"/></svg>AI 家电说明助手</div>
+<h1>拍一张照片，<br><span>看懂<svg viewBox="0 0 190 20" preserveAspectRatio="none"><path d="M5 16Q65 -1 185 8Q100 6 26 18" fill="currentColor"/></svg></span>一台家电。</h1>
+<p class="lead">AI 识别家电和部件，把照片变成图文说明书。<br>转动三维模型，看看每个按钮在哪里、怎么用。</p>
+<div class="actions"><a class="primary" href="#demo">体验交互演示<svg class="ico"><use href="#arrow"/></svg></a><a class="more" href="#features">了解功能<svg class="ico"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="visual">
+<div class="art">
+<svg class="orbit" viewBox="0 0 640 520" aria-hidden="true"><ellipse cx="322" cy="294" rx="296" ry="107" transform="rotate(-19 322 294)"/></svg>
+<div class="shadow"></div><img class="device" src="assets/kettle.png" alt="带有壶盖、手柄、电源开关和加热底座标注的电热水壶示意图">
+<svg class="lines" viewBox="0 0 640 520" aria-hidden="true">
+<path d="M122 72H195L250 111M555 111H531L501 172M558 395H532L481 344M106 409H168L236 425"/>
+</svg>
+<div class="tags">
+<button style="--x:16%;--y:13.85%;--px:39.06%;--py:21.35%" data-code="lid">壶盖</button>
+<button style="--x:90%;--y:21.35%;--px:78.28%;--py:33.08%" data-code="handle">手柄</button>
+<button style="--x:90%;--y:75.96%;--px:75.16%;--py:66.15%" data-code="power_switch">电源开关</button>
+<button style="--x:13%;--y:78.65%;--px:36.88%;--py:81.73%" data-code="base">加热底座</button>
+</div>
+<svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg><svg class="spark s3"><use href="#star"/></svg>
+</div></div>
+</section>
+<section id="features" aria-label="核心功能" class="wrap features">
+<article><svg class="ico"><use href="#scan"/></svg><div><h2>AI 家电识别</h2><p>上传照片，核对品类和可见部件。型号模糊时，还可补拍铭牌。</p></div></article>
+<article><svg class="ico"><use href="#book"/></svg><div><h2>图文说明书</h2><p>点击部件名称，对照照片读说明。十章内容可编辑，也能接着提问。</p></div></article>
+<article><svg class="ico"><use href="#cube"/></svg><div><h2>三维结构展示</h2><p>旋转、缩放、拆分示意模型，从不同角度找到照片里看不清的部件。</p></div></article>
+</section>
+<section id="demo" class="demo"><div class="wrap">
+<div class="sectionTitle"><h2>换个角度，认识家电。</h2><p>选一台家电，点选部件，在产品图和三维模型之间切换。</p></div>
+<div class="desk">
+<div class="stage">
+<div class="tabs"><button id="photoTab" aria-pressed="false">产品图</button><button id="modelTab" aria-pressed="true">三维模型</button></div>
+<div id="scene"><canvas id="m3d" tabindex="0" aria-label="家电示意模型，可拖动旋转，方向键转动，加减键缩放"></canvas><div id="pins"></div></div>
+<div id="photo" hidden><div id="frame"><img id="sample" alt=""><span id="box"></span></div></div>
+<div class="tools"><button id="splitBtn" aria-pressed="false"><svg class="ico"><use href="#split"/></svg><span>拆开模型</span></button><button id="resetBtn"><svg class="ico"><use href="#reset"/></svg>复位</button></div>
+<p id="hint">拖动旋转 · 滚轮缩放 · 点选部件</p>
+</div>
+<div class="panel">
+<label for="device">选择家电</label><select id="device"></select>
+<div id="parts" aria-label="选择部件"></div>
+<div class="note" aria-live="polite"><h3 id="partTitle"></h3><p id="partText"></p></div>
+<p class="fine" id="origin"></p>
+</div>
+</div>
+<p class="caption">这里使用预置标注和通用三维模型。要识别自己的照片，请按<button data-guide>运行指南</button>启动完整版。</p>
+</div></section>
+<section class="wrap faq" id="faq">
+<h2>常见问题</h2>
+<div>
+<details open><summary>需要联网或配置密钥吗？</summary><p>本页和完整版里的内置样例都能离线使用。识别新照片、生成说明书、重写章节和 AI 问答需要联网，并配置个人模型服务，调用可能产生费用。</p></details>
+<details><summary>怎样把自己的照片变成说明书？</summary><p>在完整版中进入「AI 拍照识别」，选择照片并预览，确认后开始识别。核对型号和部件位置，可手动修改标注。保存后选择「生成说明书并匹配 3D」，完成后可在「我的说明书」中重新打开。</p></details>
+<details><summary>三维模型和实物完全一样吗？</summary><p>系统会匹配已有的三维模板，帮助理解相对位置与结构。型号、参数、操作和安全要求请以实物铭牌及原厂说明书为准。模型拆分仅作示意。</p></details>
+<details><summary>照片和说明书保存在哪里？</summary><p>完整版把照片和历史记录保存在本机项目的 data 目录。经确认后，识别会向配置的视觉服务发送处理过的照片，生成与问答会向文本服务发送相关资料。上传前请遮挡个人信息。</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="">一图成说明</a><span>2.0 · 课程项目</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="guideTitle"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="guideTitle">运行完整版</h2>
+<p>Windows 10 / 11 x64 · 使用 Edge 或 Chrome</p>
+<ol><li>从课程材料的第 05 项找到 <b>Yitu3</b>，将整个文件夹放到新的可写短路径。请保留原版本。</li>
+<li>首次使用双击 <b>install.bat</b>，等到出现 <b>Ready</b>。双击 <b>start.bat</b>，打开本机地址 <b>http://127.0.0.1:8000/</b>。</li>
+<li>点选内置样例即可离线体验。使用自己的照片前，请按第 05 项 README 中的步骤配置视觉和文本模型。</li>
+<li>演示结束后双击同目录的 <b>stop.bat</b>。下次使用直接启动即可。</li></ol>
+<p>若端口被占用，请先确认已运行的版本，再用对应目录的停止脚本退出。</p>
+</dialog>
+</body></html>

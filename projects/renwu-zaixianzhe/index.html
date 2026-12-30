@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人物再现者｜项目主页</title>
+  <meta name="description" content="人物再现者是一个可对话、可听讲、可查史料的历史人物数字展馆。">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="seal" aria-hidden="true">现</span>人物再现者</a>
+      <a class="hero-link" href="../../index.html#works" style="margin-left:auto;margin-right:1rem">← 返回作品展</a>
+      <nav class="site-nav" aria-label="项目介绍导航">
+        <a href="#experience">如何体验</a>
+        <a href="#people">馆藏人物</a>
+        <a href="#applications">应用场景</a>
+      </nav>
+      <a class="button header-button" href="http://8.134.219.24:8000/">体验完整展馆 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">历史人物数字人生成与互动平台</p>
+          <h1 id="hero-title">与历史人物对话，<br>从回答查到原文</h1>
+          <p class="hero-summary">听李白讲少年远游，问苏轼为何被贬黄州。点击回答中带下划线的句子，就能查看相关史料、出处和白话释义。</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="http://8.134.219.24:8000/">体验完整展馆 <span aria-hidden="true">↗</span></a>
+            <a class="hero-link" href="#experience">看看如何体验 <span aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="numbers" aria-label="内置馆藏概况">
+            <div><dt>内置人物</dt><dd>6 位</dd></div>
+            <div><dt>史料索引</dt><dd>81 段</dd></div>
+            <div><dt>章节录音</dt><dd>30 章</dd></div>
+          </dl>
+        </div>
+        <figure class="hero-portrait">
+          <img src="images/libai.jpg" alt="李白立绘，手持酒杯，腰间佩剑" width="1024" height="1436" fetchpriority="high">
+          <figcaption><span>李白</span><small>唐代诗人</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <h2 id="experience-title">从一句回答，找到它的依据</h2>
+        <p>在展馆选一个人物，用推荐问题开场，或直接输入自己的问题。人物用第一人称回答，涉及多组来源时还可以打开同题史料对照。</p>
+      </div>
+      <div class="experience-grid">
+        <article class="quote-panel">
+          <p class="case-label">逐句史料示例 <span>苏轼在黄州</span></p>
+          <p class="question"><span>访客问</span>你为什么被贬到黄州？</p>
+          <details class="evidence" open>
+            <summary><span class="answer">我因乌台诗案获罪，后来被贬为黄州团练副使。</span><span class="evidence-toggle"><span class="evidence-show">查看出处</span><span class="evidence-hide">收起出处</span><b aria-hidden="true">⌄</b></span></summary>
+            <div class="evidence-body">
+              <p class="source-name">《宋史·苏轼传》</p>
+              <blockquote>神宗獨憐之，以黃州團練副使安置。</blockquote>
+              <p><strong>白话释义</strong> 宋神宗怜惜苏轼，将他贬为黄州团练副使，安置在黄州。</p>
+            </div>
+          </details>
+          
+        </article>
+        <div class="experience-list">
+          <article><h3>第一人称问答</h3><p>从生平问到作品，可以接着追问，也可以点击「朗读回答」听语音。材料不足时会提示证据边界。</p></article>
+          <article><h3>章节讲解</h3><p>每位内置人物有五章讲解。选一章，点击「开始讲解」，字幕会随语音推进。</p></article>
+          <article><h3>情景对话</h3><p>读完场景和角色设定，从预设台词中选一句，听人物回应，再继续故事。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-title">
+      <div class="wrap guide-grid">
+        <video controls playsinline preload="none" poster="media/libai-01.jpg" aria-label="李白首章图文导览">
+          <source src="media/libai-01.mp4" type="video/mp4">
+          <track kind="captions" src="media/libai-01.vtt" srclang="zh" label="中文字幕" default>
+          <a href="media/libai-01.mp4">打开导览视频</a>
+        </video>
+        <div>
+          <p class="eyebrow">李白首章图文导览</p>
+          <h2 id="guide-title">蜀中少年，仗剑去国</h2>
+          <p>跟着旁白从蜀中出发，经三峡到江陵。在《渡荆门送别》的诗句里，看江流从山峡进入平野。</p>
+          <p class="poem">山随平野尽，江入大荒流。</p>
+          <p class="media-note">约 22 秒 · 中文字幕 · 人物演绎</p>
+          <a class="text-link" href="media/libai-01.vtt">查看导览字幕原文 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="people" aria-labelledby="people-title">
+      <div class="section-heading">
+        <h2 id="people-title">馆藏人物</h2>
+        <p>结课版本收录六位人物，每位提供五章讲解、史料问答和情景对话。</p>
+      </div>
+      <ul class="people-grid">
+        <li><div class="person-card"><img src="images/libai.jpg" alt="" loading="lazy"><div><h3>李白</h3><p>唐 · 诗歌与远游</p></div></div></li>
+        <li><div class="person-card"><img src="images/sushi.jpg" alt="" loading="lazy"><div><h3>苏轼</h3><p>宋 · 贬谪与创作</p></div></div></li>
+        <li><div class="person-card"><img src="images/liqingzhao.jpg" alt="" loading="lazy"><div><h3>李清照</h3><p>宋 · 词作与南渡</p></div></div></li>
+        <li><div class="person-card"><img src="images/zhangqian.jpg" alt="" loading="lazy"><div><h3>张骞</h3><p>汉 · 出使西域</p></div></div></li>
+        <li><div class="person-card"><img src="images/xuanzang.jpg" alt="" loading="lazy"><div><h3>玄奘</h3><p>唐 · 西行与译经</p></div></div></li>
+        <li><div class="person-card"><img src="images/zhenghe.jpg" alt="" loading="lazy"><div><h3>郑和</h3><p>明 · 航海与交流</p></div></div></li>
+      </ul>
+    </section>
+
+    <section class="applications" id="applications" aria-labelledby="applications-title">
+      <div class="wrap section">
+        <div class="section-heading"><h2 id="applications-title">应用场景</h2></div>
+        <div class="applications-grid">
+          <article><h3>场馆导览</h3><p>在展签放置人物页入口。参观者听完讲解，可以继续问时间、地点和相关作品。</p></article>
+          <article><h3>历史课堂</h3><p>让学生围绕同一道问题查史料，比较史传、人物作品和馆藏整理分别能支持哪些结论。</p></article>
+          <article><h3>专题内容制作</h3><p>在工作台录入人物档案、史料和释义，生成并试听介绍与讲解稿，供内容负责人审核。</p></article>
+        </div>
+        <p class="editorial-note">人物问答含 AI 生成内容，请结合史料核对。情景对白及导览旁白属于人物演绎。</p>
+      </div>
+    </section>
+    <section class="section wrap visit" id="visit" aria-labelledby="visit-title">
+      <div class="section-heading">
+        <h2 id="visit-title">体验完整展馆</h2>
+        </div>
+      <a class="button visit-button" href="http://8.134.219.24:8000/">进入在线展馆 <span aria-hidden="true">↗</span></a>
+      <p class="team-credit">肖粤霞、杨娟、旦增米多、张炎、邹抒航、罗毅</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><span>人物再现者</span><a href="http://8.134.219.24:8000/">体验完整展馆 <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

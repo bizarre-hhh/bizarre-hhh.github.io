@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多人偏好与费用试算 · 闲行智策</title>
+<meta name="description" content="切换同行节奏、忌口偏好和人数，了解费用如何按人、房间与车辆计算。">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../styles/site.css">
+<script defer src="../scripts/common.js"></script><script defer src="../scripts/lab.js"></script>
+</head>
+<body id="top" class="p-lab">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap row">
+<div class="brandline">
+<a class="showcase-back" href="../../../../index.html#works">← 返回作品展</a>
+<a class="brand" href="../../index.html"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#142e50"/><path fill="#fff5db" d="M6 18 32 8 20 33l-3-11Z"/><path d="m17 22 15-14-12 18Z" fill="#f59f62"/></svg>闲行智策</a></div>
+<button class="menubtn" aria-expanded="false" aria-controls="nav">目录 <span aria-hidden="true">☰</span></button>
+<nav id="nav" aria-label="项目导航"><a href="../../index.html">杭州两日</a><a href="../pages/atlas.html">城市图册</a><a href="../pages/lab.html" aria-current="page">同行试算</a><a href="../pages/tour.html">产品实录</a><a href="../pages/review.html">样例分析</a><a href="../pages/story.html">项目档案</a><a href="../pages/library.html">资料下载</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="intro"><div class="wrap"><div class="eyebrow">互动工具　/　同行试算</div><h1>一群人的旅行，怎么商量？</h1><p>有人想慢一点，有人想多看一站。先试着替两位旅伴填偏好，再看看人数变化会怎样影响花费。下面两个工具独立运行，无需登录。</p></div></div>
+<section class="area " id="together"><div class="wrap"><div class="heading"><div class="eyebrow">01　/　合并偏好</div><h2>把每个人的顾虑留下来</h2><p>改一项选择，马上看到共同偏好。默认两人的节奏与忌口来自独立合并测试，其他选择用于演示。</p></div>
+<form id="group-form"><div class="groupgrid"><fieldset><legend>旅伴 A</legend>
+<label>旅行节奏<select><option >慢节奏</option><option selected>正常</option><option >紧凑</option></select></label>
+<label>喜欢的口味<select><option selected>清淡</option><option >辣</option><option >甜</option><option >海鲜</option><option >素食</option></select></label>
+<label>最想看<select><option selected>自然</option><option >人文</option><option >夜景</option></select></label>
+<label>忌口（可用顿号分隔）<input type="text" maxlength="36" value="香菜"></label>
+<label class="check"><input type="checkbox">需要少走路</label></fieldset><fieldset><legend>旅伴 B</legend>
+<label>旅行节奏<select><option selected>慢节奏</option><option >正常</option><option >紧凑</option></select></label>
+<label>喜欢的口味<select><option >清淡</option><option selected>辣</option><option >甜</option><option >海鲜</option><option >素食</option></select></label>
+<label>最想看<select><option >自然</option><option selected>人文</option><option >夜景</option></select></label>
+<label>忌口（可用顿号分隔）<input type="text" maxlength="36" value="花生"></label>
+<label class="check"><input type="checkbox">需要少走路</label></fieldset><fieldset><legend>旅伴 C</legend>
+<label>旅行节奏<select><option >慢节奏</option><option >正常</option><option selected>紧凑</option></select></label>
+<label>喜欢的口味<select><option selected>清淡</option><option >辣</option><option >甜</option><option >海鲜</option><option >素食</option></select></label>
+<label>最想看<select><option selected>自然</option><option >人文</option><option >夜景</option></select></label>
+<label>忌口（可用顿号分隔）<input type="text" maxlength="36" value="香菜、芝麻"></label>
+<label class="check"><input type="checkbox">需要少走路</label></fieldset></div>
+<div class="actions"><button type="button" class="btn" id="third">增加第 3 位旅伴</button><button type="reset" class="btn alt">恢复初始偏好</button></div></form>
+<div id="common-pref" class="merge" role="status"></div>
+<p class="sub">参照 groups.py 的规则，节奏按最慢者。有人要求少走路就保留该需求。忌口去重合并，口味与风景偏好各取票数前两项，同票按填写顺序。忌口记录不能替代对餐厅配料的核实。输入只在本页计算。</p></div></section>
+
+<section class="area soft" id="money"><div class="wrap"><div class="heading"><div class="eyebrow">02　/　按人、按房、按车</div><h2>第三个人，多出一间房</h2><p>把两人改为三人，或把四人改为五人。观察单价保持不变时，总额怎样跳变。每人一张票、一顿饭，同行共住一晚、打车一程。</p></div>
+<div class="twocol"><form class="panel" id="budget-form"><div class="numbergrid"><label>同行人数（1 至 8）<input type="number" id="people" value="2" min="1" max="8" step="1" required inputmode="numeric"></label><label>当地上限 / 元<input type="number" id="limit" value="1200" min="0" max="999999" step="1" required inputmode="numeric"></label><label>门票 / 元每人<input type="number" id="ticket" value="50" min="0" max="9999" step="1" required inputmode="numeric"></label><label>餐费 / 元每人<input type="number" id="food" value="80" min="0" max="9999" step="1" required inputmode="numeric"></label><label>住宿 / 元每间<input type="number" id="hotel" value="220" min="0" max="9999" step="1" required inputmode="numeric"></label><label>车费 / 元每辆<input type="number" id="taxi" value="40" min="0" max="9999" step="1" required inputmode="numeric"></label></div>
+<div class="actions"><button type="reset" class="btn alt">恢复示例</button></div></form>
+<div class="bill" id="estimate" role="status"></div></div><p class="sub">按 spec.py 的人数规则，门票和餐饮按人计，住宿每两人一间，打车每四人一辆，均向上取整。这里允许自填整元单价，独立于各城市原始账单。</p></div></section>
+
+<section class="area " id="learn"><div class="wrap"><div class="heading"><div class="eyebrow">03　/　试算之后</div><h2>哪些选择应该留给旅伴？</h2></div><div class="features"><article><h3>先留住不能动的时间</h3><p>火车、展览预约和约好的晚餐，先把起止时刻写下来，再选能放进中间的地点。</p></article><article><h3>再留一份替代方案</h3><p>如果有人不方便久走，比较两段路需要的步行和换乘时间，提前挑一家能坐下休息的店。</p></article><article><h3>最后核实一笔大开销</h3><p>多人出行时先问清房间如何分，车费能否分摊。团体总价和单人价格混在一起，容易重复乘人数。</p></article></div><div class="actions"><a class="btn " href="../cities/city-05.html#places">到杭州挑选备选地点</a><a class="btn alt" href="../pages/tour.html">查看原产品工作台</a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="row"><div><strong>闲行智策</strong><p>湖南大学《AI 智能体赋能的创新创业实践》</p></div><a href="#top">回到顶部 ↑</a></div>
+<div class="foot"><span>范添胤　马佳杰　郭博参　夏镇宽　张兆伟　付宇凡</span><a href="../pages/story.html#sources">材料来源与使用边界</a></div></div></footer>
+</body></html>

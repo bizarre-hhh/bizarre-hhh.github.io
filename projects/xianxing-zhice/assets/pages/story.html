@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目方案与团队 · 闲行智策</title>
+<meta name="description" content="项目缘起、智能体和规则分工、团队角色、商业设想、材料来源与功能边界。">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../styles/site.css">
+<script defer src="../scripts/common.js"></script>
+</head>
+<body id="top" class="p-story">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap row">
+<div class="brandline">
+<a class="showcase-back" href="../../../../index.html#works">← 返回作品展</a>
+<a class="brand" href="../../index.html"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#142e50"/><path fill="#fff5db" d="M6 18 32 8 20 33l-3-11Z"/><path d="m17 22 15-14-12 18Z" fill="#f59f62"/></svg>闲行智策</a></div>
+<button class="menubtn" aria-expanded="false" aria-controls="nav">目录 <span aria-hidden="true">☰</span></button>
+<nav id="nav" aria-label="项目导航"><a href="../../index.html">杭州两日</a><a href="../pages/atlas.html">城市图册</a><a href="../pages/lab.html">同行试算</a><a href="../pages/tour.html">产品实录</a><a href="../pages/review.html">样例分析</a><a href="../pages/story.html" aria-current="page">项目档案</a><a href="../pages/library.html">资料下载</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="intro"><div class="wrap"><div class="eyebrow">湖南大学　/　自主选题</div><h1>闲行智策，为什么从周末做起？</h1><p>周六早上才出发，周日晚上就要回来。两个人即使都想去西湖，也可能在午饭时间、步行距离和住宿价格上有不同答案。我们想让这些分歧在出发前就能看见。</p><div class="actions"><a class="btn " href="#design">看技术实现</a><a class="btn alt" href="#team">查看六人分工</a><a class="btn alt" href="#sources">材料来源</a></div></div></div>
+<section class="area " id="why"><div class="wrap"><div class="heading"><div class="eyebrow">01　/　需求与设计</div><h2>攻略最难改的，常常只有一站</h2><p>申报书记载的线上问卷提到，受访者会查社交平台、询问 AI，或与定制人员反复沟通。现有材料没有给出可复核的问卷样本量，以下按问题说明设计选择。</p></div><div class="features"><article><h3>时间少的学生</h3><p>先填目的地、天数与预算，按天看餐费、住宿和门票。遇到超支，先看最大支出，再决定换店还是减掉一站。</p></article><article><h3>周末出行的上班族</h3><p>想保留约好的晚餐，只把下午的活动往后挪。用单站编辑保留原有计划，再检查后面还有多少空档。</p></article><article><h3>结伴出行的小组</h3><p>一人代填大家的偏好，先把不能吃的食材合在一起，再根据体力和兴趣讨论去处。把最终行程发给旅伴复核。</p></article></div><div class="actions"><a class="btn " href="../../index.html#adjust">试一次单站调整</a><a class="btn alt" href="lab.html">合并两人偏好</a></div></div></section>
+
+<section class="area soft" id="design"><div class="wrap"><div class="heading"><div class="eyebrow">02　/　实现与取舍</div><h2>从输入到手册，有哪些环节？</h2><p>完整产品采用原生 HTML、CSS 和 JavaScript，FastAPI 处理请求，SQLite 保存地点、偏好与行程。下图按业务环节整理，多个环节由普通程序完成。</p></div><ol class="modules"><li><span>01</span><div><h3>读懂一句话</h3><p>识别目的地、天数、日期和预算。界面明确填写的人数与城市也会传给服务。启用模型时可辅助理解表述，本地模式使用解析规则。</p><code>parse.py</code></div></li><li><span>02</span><div><h3>合并同行偏好</h3><p>组内统一预算，取最慢节奏，少走路需求优先，合并忌口。口味和景观按票数各取前两项。</p><code>groups.py</code></div></li><li><span>03</span><div><h3>挑地点、分时段</h3><p>启用模型后可以从候选地点提议去处。代码结合地理位置、时间段和住宿夜数排程，餐饮单列。地点较少时日程可能留白。</p><code>propose.py · plan.py</code></div></li><li><span>04</span><div><h3>核对相邻安排</h3><p>检查时刻重叠、结束过晚及部分闭馆条件。路程粗估单独计算，所以相邻游览时段即使不重叠，也要检查转场时间。</p><code>validate.py · spec.py</code></div></li><li><span>05</span><div><h3>算好费用</h3><p>按人数、房间数或车辆数处理不同消费项。按天和分类汇总，显示上限与超额。缺价、同名地点和类别误差都需要人工复核。</p><code>spec.py · budget.py</code></div></li><li><span>06</span><div><h3>出发前再修改</h3><p>编辑助手可搜索、插入、删除、替换、改时刻或跨天移动，一次最多三个动作。预算、人数、总天数和整份重生成不在这组授权动作内。</p><code>trip_agent.py · service.py</code></div></li></ol><aside class="note "><h3>申报方案和本次源码有何区别？</h3><p>申报书的拟选技术包括 Dify 与多模型分工。提交源码的可核实实现是 FastAPI 服务、模型调用模块和确定性规则，默认模型配置指向 DeepSeek。本次归档案例均使用本地规则。没有把拟选平台或多模型交叉验证计作已运行成果。</p></aside></div></section>
+
+<section class="area " id="conditions"><div class="wrap"><div class="heading"><div class="eyebrow">03　/　使用条件</div><h2>联网后，哪些信息会变？</h2></div><div class="matrix"><div><h3>路线与交通</h3><p>外部服务可用时，可通过高德接口查地点和路径。离线样例按坐标直线距离粗估，按 1.35 倍折算路程，再参考交通方式估计耗时。图中的虚线只表示顺序。</p></div>
+<div><h3>天气与贴士</h3><p>和风天气接口需要有效配置与网络。当前样例采用模板数据，截图中的气温和天气不能代表设定日的真实预报。出发前另查天气。</p></div>
+<div><h3>偏好与反馈</h3><p>完整产品提供偏好、最近行程和反馈入口。工作台复现时，浏览器曾报告默认偏好初始化异常，此次仍能完成生成和保存。跨次偏好恢复还需单独复测。</p></div>
+<div><h3>保存与导出</h3><p>完整产品依赖后端保存行程，手册支持打印或保存长图。本站只提供离线样例、试算与资料下载，选择和试算不会写回原产品。</p></div></div></div></section>
+
+<section class="area soft" id="team"><div class="wrap"><div class="heading"><div class="eyebrow">04　/　课程团队</div><h2>六位同学，各自负责什么？</h2><p>湖南大学《AI 智能体赋能的创新创业实践》 · 依申报书第二节列出职责。</p></div><div class="features"><article><h3>范添胤　/　组长统筹</h3><p>智能建造　·　确定整体方案、协调进度，负责答辩主讲。</p></article><article><h3>马佳杰　/　调研分析</h3><p>给排水科学与工程　·　设计问卷、整理统计和用户需求。</p></article><article><h3>郭博参　/　产品设计</h3><p>智能科学与技术　·　梳理平台功能和生成、修改行程的操作流程。</p></article><article><h3>夏镇宽　/　技术开发</h3><p>测控技术与仪器　·　开发网页，设计智能体的实现思路。</p></article><article><h3>张兆伟　/　文案展示</h3><p>电子科学与技术　·　整理项目申报书与演示文稿，撰写讲稿。</p></article><article><h3>付宇凡　/　测试运营</h3><p>智慧营销　·　规划校内试用，收集反馈，跟踪行程、预算与操作体验问题。</p></article></div><details class="details"><summary>展开申报书中的课程进度安排</summary><ol class="steps"><li>第 5—6 周<span>组队、选题与立项</span></li><li>第 7—9 周<span>梳理需求、草图与网页框架</span></li><li>第 10 周<span>中期展示行程生成与费用</span></li><li>第 11—12 周<span>结伴规划、试用与修正计划</span></li><li>第 13 周<span>结题材料、视频和网页源码</span></li><li>第 14 周<span>路演与现场演示</span></li></ol><p>以上为计划节点，未把计划中的校内试用作为已完成的真人测试。</p></details></div></section>
+
+<section class="area " id="future"><div class="wrap"><div class="heading"><div class="eyebrow">05　/　验证与商业设想</div><h2>一份计划，真的会被带出门吗？</h2></div>
+<div class="halves"><div><h3>在真实出发前验证</h3><p>邀请有周末出行需求的同学独立完成生成、换一站、保存和重新打开。记录操作耗时、求助点和修改后保留了哪些安排。再用相同任务对照普通文字攻略，交替安排工具顺序，减少熟悉任务带来的偏差。</p></div>
+<div><h3>回来后再问一次</h3><p>请旅伴指出第一次偏离行程的地点。临时发现有趣的小店和赶不上下一站，需要不同的改进。若尝试与沿途商户合作，还要区分原本就想去、看过推荐和实际到店。</p></div></div>
+<aside class="note "><h3>商业设想仍需验证</h3><p>申报书提出基础规划免费，与本地商户、小众景点探索合作推广。建议明确标注推广内容，核查绕行时间与费用影响。现有材料不足以证明转化率、合作收入或稳定客流。</p></aside></div></section>
+
+<section class="area soft" id="sources"><div class="wrap"><div class="heading"><div class="eyebrow">06　/　材料索引</div><h2>哪些内容可以复查？</h2></div>
+<dl class="evidence">
+<div><dt>项目申报书</dt><dd>第 2 页列出六人分工，第 3—6 页描述需求与产品，第 6—8 页为技术方案和特色，第 9—10 页为进度与商业设想。</dd></div>
+<div><dt>原杭州案例</dt><dd>第 04 项原有工作台、编辑截图、长图与同期行程记录。两日样例设定为 2026 年 12 月 12—13 日。<a href="../../index.html#itinerary">查看原始安排</a></dd></div>
+<div><dt>本次运行</dt><dd>第 05 项完整项目源码（3）。按本地规则运行长沙两日与 49 城单日样例。<a href="tour.html">查看长沙实录</a>　<a href="review.html#reproduce">复现一日样例</a></dd></div>
+<div><dt>地点与缩略图</dt><dd>来自源码 poi_curated.csv、poi_images.csv 与 web/img/poi。857 条记录中 855 条有图片映射，合并内容相同的图片后为 837 个文件。配图沿用项目素材，部分为示意。两条缺图记录按文字展示。</dd></div>
+<div><dt>整理方式</dt><dd>保留原始行程与账单。地点清单中，按名称把 24 条疑似住宿记录调整到住宿，将一家卡牌店标为待核。CSV 同时保留原分类与展示分类。地点表的零报价留空，疑似截断的时段另作提示。地址、价格、开放时段和预约标记均为项目快照。</dd></div>
+<div><dt>展示页扩展</dt><dd>城市核对单、随身卡、方位图、额外转场试算、路线草稿与备选清单由本展示站根据项目数据制作。离线可用，不调用模型、定位或外部接口。地点图的对外商用授权未经核实，公开推广前请确认使用范围。</dd></div>
+</dl></div></section>
+</main>
+<footer><div class="wrap"><div class="row"><div><strong>闲行智策</strong><p>湖南大学《AI 智能体赋能的创新创业实践》</p></div><a href="#top">回到顶部 ↑</a></div>
+<div class="foot"><span>范添胤　马佳杰　郭博参　夏镇宽　张兆伟　付宇凡</span><a href="../pages/story.html#sources">材料来源与使用边界</a></div></div></footer>
+</body></html>

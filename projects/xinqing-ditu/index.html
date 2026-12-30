@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="心晴地图，面向大学生的情绪陪伴与校园资源网页原型。">
+  <title>心晴地图｜陪伴小屋</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="art.js" defer></script>
+  <script src="trail-activities.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="atlas.js" defer></script>
+  <style>.showcase-back{margin-left:auto;display:inline-grid;align-content:center;min-height:42px;padding:5px 12px;border-radius:12px;color:inherit;text-decoration:none;font-size:.9rem;white-space:nowrap}.showcase-back:hover{background:var(--mint)}@media (max-width:460px){.showcase-back{order:3;flex-basis:100%;min-height:32px;margin-left:0;padding:2px 0;font-size:.82rem}}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span><span>心晴地图</span></div>
+      <a class="showcase-back" href="../../index.html#works">← 返回作品展</a>
+      <nav aria-label="主导航">
+        <button type="button" data-focus-chat>陪伴小屋</button>
+        <a class="nav-home" href="#campus-map">情绪地图</a>
+        <button type="button" data-open="resources">校园资源</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap campus">
+    <section id="campus-map" class="atlas" aria-labelledby="map-title">
+      <header class="atlas-heading">
+        <div class="atlas-title"><span class="atlas-title-mark" aria-hidden="true"></span><h1 id="map-title" tabindex="-1">今天走哪条路？</h1></div>
+        <p class="atlas-progress"><span class="atlas-progress-lamp" aria-hidden="true"></span>雾谷进度 <span data-valley-progress>已点亮 0 / 3 盏</span></p>
+      </header>
+      <div class="atlas-map" tabindex="0" role="region" aria-label="可操作的三维地图" aria-describedby="atlas-help">
+        <canvas id="atlas-art" aria-hidden="true"></canvas>
+        <div class="atlas-labels"></div>
+        <div class="atlas-camera" role="group" aria-label="地图视角">
+          <button type="button" id="atlas-overview" aria-pressed="false">全图</button>
+          <button type="button" data-camera="-1" aria-label="向左转视角">↶</button>
+          <button type="button" data-camera="1" aria-label="向右转视角">↷</button>
+        </div>
+        <button class="atlas-interact" type="button" id="atlas-enter" hidden>进入地点</button>
+        <div class="atlas-move" role="group" aria-label="移动地图角色">
+          <button type="button" data-atlas-move="up" aria-label="地图向上走">↑</button>
+          <button type="button" data-atlas-move="left" aria-label="地图向左走">←</button>
+          <button type="button" data-atlas-move="down" aria-label="地图向下走">↓</button>
+          <button type="button" data-atlas-move="right" aria-label="地图向右走">→</button>
+        </div>
+      </div>
+      <footer class="atlas-footer">
+        <div><p id="atlas-help">点击场景后用方向键或 WASD 移动，点地名或发现物可沿路前往，靠近后点提示或按 Enter 互动。</p>
+        <p id="atlas-status" role="status"></p>
+        <p id="atlas-feedback" role="status" aria-live="polite" aria-atomic="true"></p></div>
+      </footer>
+    </section>
+
+    <section class="companion" aria-labelledby="chat-title">
+      <div class="companion-heading">
+        <span class="companion-heading-mark" aria-hidden="true"></span>
+        <h2 id="chat-title">陪伴小屋</h2>
+      </div>
+      <div class="companion-stage" id="chat-cover" data-character="moss">
+        <div class="character-display" hidden>
+          <canvas id="portrait" width="280" height="220" role="img" aria-label="苔苔的形象"></canvas>
+          <span id="portrait-name">苔苔</span>
+        </div>
+        <div class="stage-copy">
+          <div class="partner-picker" role="group" aria-label="选择陪伴伙伴">
+            <button class="partner partner-moss" type="button" data-character-id="moss" aria-pressed="false"><i class="partner-emblem" aria-hidden="true"></i><strong>苔苔</strong><span>想找人听我说</span></button>
+            <button class="partner partner-lumen" type="button" data-character-id="lumen" aria-pressed="false"><i class="partner-emblem" aria-hidden="true"></i><strong>小灯</strong><span>想理一理手头的事</span></button>
+          </div>
+          <div class="stage-line" aria-live="polite">
+            <p id="current-line"></p>
+            <button type="button" class="stage-map" data-open="map" hidden>去雾谷走走</button>
+          </div>
+          <div class="composer-area" hidden>
+            <p id="storage-note" role="status" hidden>重新打开页面后可能无法恢复记录。</p>
+            <div id="reply-choices" class="reply-choices" role="group" aria-label="选择接下来怎么说"></div>
+            <details id="write-reply">
+              <summary>自己写一句</summary>
+              <form id="composer">
+                <label for="draft" class="sr-only">写下想说的话</label>
+                <textarea id="draft" rows="2" maxlength="500" placeholder="你想怎么说都行" disabled></textarea>
+                <button type="submit" class="primary send" disabled>接着说</button>
+              </form>
+            </details>
+            <details class="conversation-history">
+              <summary>刚才说过的话</summary>
+              <div id="messages" class="messages" aria-label="对话记录"></div>
+            </details>
+            <p class="demo-label" id="npc-notice" role="status">对话为预设演示。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="walk-journal" class="walk-journal" aria-label="校园散步手记与明信片">
+      <details class="walk-book">
+        <summary>
+          <span class="walk-title">校园散步手记</span>
+          <span id="walk-count" class="walk-count">收藏 0</span>
+        </summary>
+        <div class="walk-pages">
+          <p id="walk-feedback" class="walk-feedback" aria-live="polite"></p>
+          <ol id="walk-notes" class="walk-notes"></ol>
+        </div>
+      </details>
+    </section>
+
+    <section class="campus-support" aria-labelledby="resources-title">
+      <span class="campus-support-mark" aria-hidden="true"></span>
+      <div class="campus-support-copy"><h2 id="resources-title">校园资源</h2></div>
+      <button class="resource-link" type="button" data-open="resources"><span>查看校园资源</span><i aria-hidden="true"></i></button>
+    </section>
+    <p class="prototype-note">请使用虚构内容；对话、草稿和雾谷进度保存在当前浏览器。</p>
+  </main>
+
+  <noscript><p class="wrap">请在浏览器中启用 JavaScript 以体验陪伴对话和情绪地图。</p></noscript>
+
+  <dialog id="overlay" aria-labelledby="overlay-title">
+    <header class="overlay-header">
+      <h2 id="overlay-title" tabindex="-1"></h2>
+      <button class="close" type="button" aria-label="关闭并回到陪伴小屋">×</button>
+    </header>
+
+    <section id="map-panel" class="overlay-panel" hidden>
+      <div class="map-scene overview">
+        <canvas class="map-preview" width="800" height="450" aria-hidden="true"></canvas>
+        <button class="map-pin" id="enter-game" type="button"><span aria-hidden="true">✦</span> 焦虑雾谷 <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="overlay-summary">
+        <div>
+          <h3>雾谷怎么走</h3>
+          <p>靠近路灯就能点亮它。三盏都亮后可以走到出口；走到一半也能回去接着聊。</p>
+          <div class="valley-progress" data-valley-progress>已点亮 0 / 3 盏</div>
+        </div>
+        <button type="button" class="secondary" data-return>返回对话</button>
+      </div>
+    </section>
+
+    <section id="game-panel" class="overlay-panel" hidden>
+      <div class="game-instructions">
+        <p>用方向键或下方按钮自由移动。绕过树林和岩石，走到路灯旁点亮它。</p>
+        <span id="game-count" aria-hidden="true">0 / 3</span>
+      </div>
+      <div class="map-scene game-scene" id="game-scene">
+        <canvas id="game-art" width="1600" height="900" aria-hidden="true"></canvas>
+        <div class="lamp" data-lamp="0" data-lit="false" aria-hidden="true"><span>1</span></div>
+        <div class="lamp" data-lamp="1" data-lit="false" aria-hidden="true"><span>2</span></div>
+        <div class="lamp" data-lamp="2" data-lit="false" aria-hidden="true"><span>3</span></div>
+        <div id="valley-exit" aria-hidden="true"><span class="valley-exit-icon"></span>出口</div>
+        <div id="valley-player" aria-hidden="true" data-facing="right">
+          <div class="explorer">
+            <span class="explorer-step"></span>
+            <span class="explorer-step"></span>
+            <span class="explorer-pack"></span>
+            <span class="explorer-coat"></span>
+            <span class="explorer-face"></span>
+            <span class="explorer-hat"></span>
+          </div>
+        </div>
+      </div>
+      <div id="game-controls" role="group" aria-label="移动小探险者">
+        <button type="button" data-move="left" aria-label="向左移动">←</button>
+        <button type="button" data-move="up" aria-label="向上移动">↑</button>
+        <button type="button" data-move="down" aria-label="向下移动">↓</button>
+        <button type="button" data-move="right" aria-label="向右移动">→</button>
+      </div>
+      <div class="overlay-summary">
+        <p id="game-status" role="status">雾很浓。走到路灯旁，照亮脚下的一段路。</p>
+        <div class="overlay-actions">
+          <button class="secondary" id="back-map" type="button">回到地图</button>
+          <button class="secondary" id="restart-valley" type="button" hidden>再走一次</button>
+          <button class="secondary" type="button" data-return>暂时离开</button>
+          <button class="primary" id="finish-valley" type="button" hidden>回到原来的对话</button>
+        </div>
+      </div>
+      <details class="breathing">
+        <summary>轻轻呼吸（可选）</summary>
+        <p>可以按自己的节奏。提示以轻轻吸气、慢慢呼气交替进行，随时可以结束。</p>
+        <div class="breathing-controls">
+          <button type="button" class="secondary" id="breathing-toggle">开始呼吸提示</button>
+          <span id="breathing-status" role="status"></span>
+        </div>
+      </details>
+    </section>
+
+    <section id="trail-panel" class="overlay-panel" hidden>
+      <div class="trail-hero-frame">
+        <canvas id="trail-hero" class="trail-hero" width="720" height="288" aria-hidden="true"></canvas>
+        <div class="trail-hero-effects" aria-hidden="true">
+          <span class="trail-fx trail-fx-a"></span>
+          <span class="trail-fx trail-fx-b"></span>
+          <span class="trail-fx trail-fx-c"></span>
+        </div>
+      </div>
+      <div id="trail-stops" class="trail-stops" aria-label="沿途停靠点"></div>
+      <div id="trail-story" aria-live="polite">
+        <h3 id="trail-stop" tabindex="-1"></h3>
+        <p id="trail-text"></p>
+      </div>
+      <div id="trail-activity" hidden></div>
+      <div id="walk-postcards" class="walk-postcards" aria-live="polite" hidden></div>
+      <div id="trail-actions" class="trail-actions"></div>
+      <div class="overlay-summary">
+        <button class="secondary" type="button" data-return>回到地图</button>
+      </div>
+    </section>
+
+    <section id="resources-panel" class="overlay-panel" hidden>
+      <p class="resources-intro">预约入口、地点和开放时间以学校公布的信息为准。</p>
+      <div class="resource-list">
+        <details>
+          <summary>第一次约心理咨询，去哪儿找？</summary>
+          <p>在学校官网或学生门户搜「心理健康教育中心」或「心理咨询预约」。先看预约渠道、可选时段和地点，预约时也可以问怎么改期。</p>
+          <p>不知道怎么问，可以发「老师您好，我想约一次校内心理咨询，请问第一次怎么预约？」</p>
+        </details>
+        <details>
+          <summary>宿舍、课程或请假卡住了，找谁问？</summary>
+          <p>先联系辅导员，或到学院官网的「学生工作」栏目找办公室和值班信息。有宿舍问题也可以从宿管值班处问起。</p>
+          <p>想约个时间，可以先说「老师您好，我想找您当面聊一下宿舍的事，您这两天什么时候方便？」</p>
+        </details>
+        <details>
+          <summary>想去校医院，怎么查门诊？</summary>
+          <p>在学校官网找「校医院」或「门诊安排」，核对校区、门诊时间和挂号方式。见面时可以直接说什么时候开始不舒服、这几天上课或睡觉受了什么影响。</p>
+        </details>
+        <details>
+          <summary>想先弄清楚第一次咨询会聊什么</summary>
+          <p>在学校心理中心的常见问题或科普栏目搜「初次咨询」「保密说明」。第一次见面可以从最近一周最困扰的一件事开始，也可以先问记录怎么保存。</p>
+        </details>
+      </div>
+      <div class="overlay-summary"><button class="secondary" type="button" data-return>返回对话</button></div>
+    </section>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>模拟谈判官 — 面向商务谈判课程的 AI 对练系统</title>
+<style>
+:root{
+  --bg:#F7F5F0; --surface:#FFFFFF; --warm:#F0ECE1;
+  --primary:#173630; --primary-2:#245048; --primary-soft:#E8F0EC;
+  --gold:#E4BC78; --gold-soft:#F3E6C8;
+  --brick:#B84B39; --brick-soft:#F7E9E6;
+  --text:#1F2421; --muted:#5C635F; --border:#DED6C8;
+  --shadow:0 10px 30px rgba(23,54,48,.10);
+  --radius:16px;
+  --maxw:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;overflow-wrap:break-word;word-break:break-word;
+}
+svg{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------- 滚动进度条 ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:120}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:90;background:rgba(247,245,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--primary)}
+.brand-badge{width:34px;height:34px;border-radius:9px;background:var(--primary);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+.nav-links a{padding:6px 2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a.active{color:var(--primary);border-bottom-color:var(--gold)}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--primary-2);transform:translateY(-1px)}
+.nav-toggle{display:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;width:42px;height:40px;align-items:center;justify-content:center;color:var(--primary)}
+.nav-toggle span{display:block;width:18px;height:2px;background:currentColor;position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .2s}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.hero-grid,.arch-grid,.ev-grid,.grid-3,.grid-4,.thumb-row,.donut-wrap,.feature-card,.member-card,.agent-row,.score-dual,.clauses,.boundary-grid,.demo-points{min-width:0}
+section{padding:64px 0}
+.section-head{margin-bottom:34px;max-width:760px}
+.section-tag{font-size:13px;font-weight:700;color:var(--brick);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-family:Georgia,"Songti SC","STSong","Microsoft YaHei",serif;font-size:30px;line-height:1.25;color:var(--text);margin-bottom:10px}
+.section-desc{font-size:15px;color:var(--muted)}
+
+/* ---------- 显现动效兜底 ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+html.static .rv{opacity:1!important;transform:none!important;transition:none!important}
+html.static .bar-fill{transition:none!important}
+html.static .flow-step .node,html.static .flow-step::before{transition:none!important}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1!important;transform:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--primary-soft);color:var(--primary);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-family:Georgia,"Songti SC","STSong","Microsoft YaHei",serif;font-size:48px;line-height:1.18;margin-bottom:18px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--primary);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:8px;background:var(--gold-soft);z-index:-1}
+.hero-sub{font-size:17px;color:var(--muted);max-width:540px;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;padding:13px 24px;border-radius:11px;font-size:15px;font-weight:600;transition:background .2s,transform .15s}
+.btn-primary:hover{background:var(--primary-2);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--primary);border:1.5px solid var(--primary);padding:13px 24px;border-radius:11px;font-size:15px;font-weight:600;transition:background .2s}
+.btn-outline:hover{background:var(--primary-soft)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid var(--border);padding-top:22px}
+.stat-num{font-size:26px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.stat-num small{font-size:14px;font-weight:600;color:var(--muted)}
+.stat-label{font-size:12.5px;color:var(--muted);margin-top:2px}
+.hero-preview{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.hero-preview img{width:100%;display:block;border-radius:12px;border:1px solid var(--border);cursor:zoom-in;background:#faf9f6}
+.hero-caption{margin-top:12px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- 背景痛点 ---------- */
+.scene{background:var(--warm);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:22px 26px;margin-bottom:34px;font-size:15.5px;color:var(--text)}
+.scene p{margin-bottom:8px}.scene p:last-child{margin-bottom:0}
+.scene .muted{color:var(--muted);font-size:14px}
+.compare{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+.compare th,.compare td{padding:15px 16px;border:1px solid var(--border);text-align:left;vertical-align:top}
+.compare thead th{background:var(--primary);color:#fff;font-weight:600;font-size:13px}
+.compare td.dim{font-weight:700;color:var(--primary);background:var(--primary-soft)}
+.compare td.us{background:var(--primary-soft)}
+.compare td.us b{color:var(--primary)}
+.compare-note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* ---------- 产品介绍 ---------- */
+.product-band{background:var(--warm);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.product-one{font-size:18px;max-width:720px;color:var(--text);margin-bottom:36px}
+.product-one b{color:var(--primary)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-bottom:36px}
+.flow-step{position:relative;padding:0 8px;text-align:center}
+.flow-step::before{content:"";position:absolute;top:26px;left:-50%;width:100%;height:2px;background:var(--border);z-index:0}
+.flow-step:first-child::before{display:none}
+.flow-step .node{position:relative;z-index:1;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);transition:all .3s ease}
+.flow-step .nm{font-size:14px;font-weight:700;color:var(--text)}
+.flow-step .ds{font-size:12px;color:var(--muted);margin-top:3px}
+.flow-step.active .node{background:var(--primary);border-color:var(--primary);color:var(--gold);box-shadow:0 6px 16px rgba(23,54,48,.25)}
+.flow-step.active::before{background:var(--gold)}
+.flow-step.active .nm{color:var(--primary)}
+.flow-actor{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.flow-actor span{display:inline-flex;align-items:center;gap:6px}
+.dot-legend{width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.dot-legend.gold{background:var(--gold)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feature-pill{align-self:flex-start;background:var(--primary);color:#fff;font-size:12px;font-weight:600;padding:4px 11px;border-radius:7px}
+.feature-card h3{font-size:18px;color:var(--primary)}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--text)}
+.feature-list li{padding-left:16px;position:relative}
+.feature-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.teacher-strip{margin-top:20px;background:var(--primary);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.teacher-strip h3{font-size:18px;color:var(--gold)}
+.teacher-strip p{font-size:14px;color:#DCE8E2;flex:1;min-width:0}
+
+/* ---------- 功能与架构 ---------- */
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.arch-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.arch-card h3{font-size:17px;color:var(--primary);margin-bottom:6px}
+.arch-card .sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.donut-legend{display:flex;flex-direction:column;gap:10px;font-size:13.5px;flex:1;min-width:0}
+.donut-legend .li{display:flex;align-items:flex-start;gap:8px}
+.donut-legend .li-text{flex:1;min-width:0}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block;margin-top:5px;flex:0 0 auto}
+.donut-legend b{font-variant-numeric:tabular-nums}
+.agent-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.agent{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--bg)}
+.agent h4{font-size:15px;color:var(--primary);margin-bottom:4px}
+.agent .role{font-size:11.5px;font-weight:700;color:var(--brick);margin-bottom:6px}
+.agent p{font-size:12.5px;color:var(--muted)}
+.agent-note{margin-top:14px;font-size:12.5px;color:var(--muted);background:var(--primary-soft);border-radius:10px;padding:12px 14px}
+.score-dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.score-track{border:1px solid var(--border);border-radius:12px;padding:16px}
+.score-track h4{font-size:15px;margin-bottom:6px}
+.score-track.obj h4{color:var(--primary)}
+.score-track.proc h4{color:var(--primary-2)}
+.score-track .pct{font-size:22px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.score-track ul{list-style:none;margin-top:8px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.score-track li{padding-left:14px;position:relative}
+.score-track li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.radar-box{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.radar-box svg{flex:0 0 auto}
+.radar-side{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px;max-width:260px}
+.radar-side .warn{background:var(--gold-soft);color:var(--primary);border-radius:9px;padding:10px 12px;font-size:12.5px}
+.clauses{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
+.clause{background:var(--primary-soft);border-radius:12px;padding:16px 12px;text-align:center}
+.clause b{display:block;font-size:15px;color:var(--primary)}
+.clause span{font-size:12px;color:var(--muted)}
+.clause-check{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- 教学证据 ---------- */
+.evidence-band{background:var(--warm)}
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ev-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px}
+.ev-card h3{font-size:16.5px;color:var(--primary)}
+.ev-card .src{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:10px;margin-top:auto}
+.ev-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ev-stat{background:var(--bg);border-radius:10px;padding:12px 14px}
+.ev-stat .n{font-size:21px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.ev-stat .l{font-size:12px;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:88px 1fr 56px;gap:10px;align-items:center;font-size:12.5px}
+.bar-row .lab{color:var(--muted)}
+.bar-track{height:16px;background:var(--warm);border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar-val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.ba{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px;align-items:center}
+.ba .col{display:flex;flex-direction:column;gap:6px}
+.ba .col h4{font-size:12px;color:var(--muted);font-weight:600}
+.ba .arrow{text-align:center;color:var(--gold);font-size:20px;font-weight:700}
+.ba .b{height:14px;border-radius:7px;background:var(--border)}
+.ba .b.g{background:var(--primary)}
+.ba .b.r{background:var(--brick)}
+.ba .meta{font-size:11.5px;color:var(--muted)}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.dot{aspect-ratio:1;border-radius:50%;border:2px solid var(--border);background:var(--surface)}
+.dot.on{background:var(--gold);border-color:var(--gold)}
+.ev-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.boundary{margin-top:22px;background:var(--brick-soft);border:1px solid #EBC7C1;border-radius:var(--radius);padding:24px 28px}
+.boundary h3{font-size:17px;color:var(--brick);margin-bottom:14px}
+.boundary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.boundary-grid .b{background:var(--surface);border-radius:10px;padding:14px 16px;font-size:13.5px}
+.boundary-grid .b b{color:var(--brick)}
+
+/* ---------- 截图 ---------- */
+.gallery-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;transition:all .15s}
+.tab-btn:hover{border-color:var(--primary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.gallery-stage{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.gallery-stage img{width:100%;max-height:540px;object-fit:contain;display:block;border-radius:12px;background:#faf9f6;border:1px solid var(--border);cursor:zoom-in}
+.gallery-meta{margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.gallery-meta h4{font-size:16px;color:var(--primary)}
+.gallery-meta p{font-size:13.5px;color:var(--muted);max-width:640px}
+.thumb-row{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.thumb{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:6px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:center}
+.thumb:hover{transform:translateY(-2px)}
+.thumb.active{border-color:var(--primary);background:var(--primary-soft)}
+.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:7px;display:block}
+.thumb span{display:block;margin-top:6px;font-size:12px;font-weight:600;color:var(--text)}
+
+/* ---------- 时间线 ---------- */
+.timeline{position:relative;margin-top:20px}
+.timeline::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;padding:0 0 30px 70px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item .dot-line{position:absolute;left:12px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--border);z-index:1}
+.tl-item.active .dot-line{background:var(--gold);border-color:var(--primary)}
+.tl-item .when{font-size:12.5px;font-weight:700;color:var(--brick);letter-spacing:.05em}
+.tl-item h3{font-size:17px;color:var(--primary);margin:3px 0 6px}
+.tl-item p{font-size:13.5px;color:var(--muted);max-width:720px}
+.tl-item .deliver{margin-top:6px;font-size:12.5px;color:var(--primary-2)}
+.tl-item .deliver b{color:var(--primary)}
+
+/* ---------- 团队 ---------- */
+.team-band{background:var(--warm)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.member-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:transform .2s,box-shadow .2s}
+.member-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.avatar{width:46px;height:46px;border-radius:12px;background:var(--primary);color:var(--gold);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.member-name{font-size:18px;font-weight:700}
+.member-role{font-size:13px;font-weight:600;color:var(--primary);margin:4px 0 10px}
+.member-desc{font-size:13px;color:var(--muted);margin-bottom:10px}
+.member-keys{display:flex;flex-wrap:wrap;gap:6px}
+.member-keys span{font-size:11.5px;background:var(--primary-soft);color:var(--primary);border-radius:6px;padding:3px 9px}
+
+/* ---------- 演示入口 ---------- */
+.demo-box{background:var(--primary);color:#fff;border-radius:22px;padding:44px 44px;display:flex;flex-direction:column;gap:22px}
+.demo-box h2{font-family:Georgia,"Songti SC","STSong","Microsoft YaHei",serif;font-size:32px;line-height:1.25}
+.demo-box h2 .gold{color:var(--gold)}
+.demo-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.demo-points .p{background:rgba(255,255,255,.07);border:1px solid rgba(228,188,120,.25);border-radius:12px;padding:16px 18px}
+.demo-points .p h4{font-size:15px;color:var(--gold);margin-bottom:4px}
+.demo-points .p p{font-size:13px;color:#DCE8E2}
+.demo-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn-light{background:#fff;color:var(--primary);padding:14px 26px;border-radius:12px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .2s}
+.btn-light:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.demo-offline{font-size:13px;color:#BFD3CC}
+.demo-offline b{color:var(--gold)}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--border);padding:30px 0 40px;font-size:13px;color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(15,22,18,.88);display:none;align-items:center;justify-content:center;z-index:130;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.lightbox-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#E8F0EC;font-size:14px}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .arch-grid{grid-template-columns:1fr}
+  .ev-grid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:26px}
+  .flow-step::before{display:none}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav-links{position:fixed;top:62px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 16px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 4px;border-bottom:1px solid var(--border)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-toggle{display:inline-flex}
+  .nav-cta{display:none}
+  .compare{font-size:12px}
+  .compare th,.compare td{padding:10px 10px}
+  .grid-3{grid-template-columns:1fr}
+  .ev-grid{grid-template-columns:1fr}
+  .agent-row{grid-template-columns:1fr}
+  .score-dual{grid-template-columns:1fr}
+  .clauses{grid-template-columns:repeat(2,1fr)}
+  .boundary-grid{grid-template-columns:1fr}
+  .demo-points{grid-template-columns:1fr}
+  .thumb-row{grid-template-columns:repeat(2,1fr)}
+  .donut-wrap{flex-direction:column;align-items:center;gap:18px}
+  .donut-legend{width:100%}
+  .radar-box{flex-direction:column;align-items:center}
+  .radar-side{max-width:100%}
+}
+@media (max-width:560px){
+  .hero h1{font-size:32px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .section-title{font-size:24px}
+  .flow{grid-template-columns:1fr 1fr}
+  .grid-4{grid-template-columns:1fr}
+  .clauses{grid-template-columns:1fr}
+  .demo-box{padding:28px 22px}
+  .demo-box h2{font-size:25px}
+  .ba{grid-template-columns:1fr}
+  .ba .arrow{transform:rotate(90deg)}
+  .teacher-strip{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* showcase: back link to course homepage */
+.brandline{display:flex;align-items:center;gap:14px;min-width:0;flex-shrink:0}
+.showcase-back{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--primary);border-radius:100px;color:var(--primary);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:background-color .16s ease,color .16s ease}
+.showcase-back:hover{background:var(--primary);color:#fff}
+@media (max-width:860px){
+  .brandline{gap:10px}
+  .showcase-back{height:32px;padding:0 10px;font-size:12.5px}
+}
+@media (max-width:420px){
+  .nav-inner{padding-left:14px;padding-right:14px;gap:8px}
+  .brandline{gap:8px}
+  .brand{font-size:16px;gap:7px}
+  .showcase-back{padding:0 8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brandline">
+    <a class="showcase-back" href="../../index.html#works">← 返回作品展</a>
+    <a class="brand" href="#top" aria-label="模拟谈判官首页">
+      <span class="brand-badge">谈</span>
+      <span>模拟谈判官</span>
+    </a>
+    </div>
+    <nav class="nav-links" id="navLinks" aria-label="页面目录">
+      <a href="#pain">背景痛点</a>
+      <a href="#product">产品介绍</a>
+      <a href="#arch">功能与架构</a>
+      <a href="#evidence">教学证据</a>
+      <a href="#screens">界面实录</a>
+      <a href="#timeline">实施历程</a>
+      <a href="#team">团队分工</a>
+    </nav>
+    <a class="nav-cta" href="https://negotiation.tokenwaves.cn/" target="_blank" rel="noopener">在线演示 &rarr;</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker rv">湖南大学 · 《AI 智能体赋能的创新创业实践》 · 指导教师 刘鑫琦</div>
+        <h1 class="rv" style="transition-delay:.06s">带着上次的发现，<br /><em>再谈一次。</em></h1>
+        <p class="hero-sub rv" style="transition-delay:.12s">
+          <strong>模拟谈判官</strong>是面向高校商务谈判课程的 AI 对练系统：学生持私有任务卡与 AI 对手多轮谈判、用条款换价格，结束后拿到可点回原话的复盘报告，教师端同步汇总全班薄弱维度。
+        </p>
+        <div class="hero-actions rv" style="transition-delay:.18s">
+          <a class="btn-primary" href="https://negotiation.tokenwaves.cn/" target="_blank" rel="noopener">访问在线演示系统</a>
+          <a class="btn-outline" href="#screens">查看 5 张系统界面</a>
+        </div>
+        <div class="hero-stats rv" style="transition-delay:.24s">
+          <div><div class="stat-num"><span class="count" data-count="3">0</span></div><div class="stat-label">个 Agent：对手 / 评审 / 教练</div></div>
+          <div><div class="stat-num"><span class="count" data-count="10">0</span></div><div class="stat-label">个情境案例</div></div>
+          <div><div class="stat-num"><span class="count" data-count="32">0</span></div><div class="stat-label">项功能（13 / 11 / 8）</div></div>
+          <div><div class="stat-num"><span class="count" data-count="6">0</span></div><div class="stat-label">步练习链路</div></div>
+        </div>
+      </div>
+      <div class="hero-preview rv" style="transition-delay:.15s">
+        <img src="images/screen-home.png" alt="模拟谈判官学生端练习室首页" id="heroImg" />
+        <div class="hero-caption">
+          <span>学生端练习室：按薄弱维度推荐复练</span>
+          <span>点击图片放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 背景痛点 -->
+  <section id="pain">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Why It Needed</div>
+        <h2 class="section-title">课堂上，谈判最难的是“轮到每个人开口”</h2>
+        <p class="section-desc">商务谈判是一门必须开口的课，但传统课堂很难给每个学生高频、可复核的练习机会。</p>
+      </div>
+
+      <div class="scene rv">
+        <p>周三晚上要交一份采购方案，课堂上学过的概念却用不顺；想找同学对练，双方都不知道彼此底线，演着演着就走过场；一位老师一学期陪不了几十个学生各谈一场，谈完也没有人逐句反馈“是哪一句话、哪一次让步出了问题”。</p>
+        <p class="muted">缺对手、不可比、反馈笼统——这三个断点来自 01 申报书第 2.2 节对课堂场景的整理，也是本项目要接成闭环的三件事。</p>
+      </div>
+
+      <table class="compare rv" role="table" aria-label="四种练法能力对照">
+        <thead>
+          <tr><th>对照对象</th><th>对手有没有底线</th><th>过程能不能复核</th><th>报价是否结构化</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dim">同学互练 / 角色扮演</td><td>没有，双方都不知道底线</td><td>只有观感，没有记录</td><td>口头议价</td></tr>
+          <tr><td class="dim">通用聊天模型</td><td>会迎合，越谈越软</td><td>对话留不下可核对的过程</td><td>自然语言，无状态</td></tr>
+          <tr><td class="dim">校内虚拟仿真</td><td>脚本化分支，对手不坚持</td><td>流程节点齐全，自由对话少</td><td>多为表单提交</td></tr>
+          <tr><td class="us"><b>本项目</b></td><td class="us">服务端私有底线，会拒绝</td><td class="us">客观分 + 过程分，可点回原句</td><td class="us">五条款报价，程序校验</td></tr>
+        </tbody>
+      </table>
+      <p class="compare-note rv">说明：本表比较的是“能力有没有”，不是“谁更好”。校内虚拟仿真在流程完整性与内容权威性上通常更强，通用模型在语言自然度上也更强；本项目补的是私有底线、确定性判定与原话复盘这一块。（来源：01 申报书表 4-4）</p>
+    </div>
+  </section>
+
+  <!-- 产品介绍 -->
+  <section id="product" class="product-band">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Product</div>
+        <h2 class="section-title">产品介绍：一张任务卡，一个会拒绝的对手，一份能点回原话的复盘</h2>
+      </div>
+      <p class="product-one rv">学生在只有自己能看到的任务卡约束下，与持有私有底线的 AI 对手多轮文字谈判，用交期、付款比例等条件交换价格、提交结构化报价；结束后程序先完成条款与底线的客观校验，再由独立评审给出引用原话的复盘，并推荐下一道练习。</p>
+
+      <!-- 六步链路 -->
+      <div class="flow rv" id="flow" aria-label="一次完整练习的六个动作">
+        <div class="flow-step" data-step="1">
+          <div class="node">1</div>
+          <div class="nm">选案例</div>
+          <div class="ds">10 个情境，标准场 / 短练场</div>
+        </div>
+        <div class="flow-step" data-step="2">
+          <div class="node">2</div>
+          <div class="nm">任务卡</div>
+          <div class="ds">目标、底线、可交换条款</div>
+        </div>
+        <div class="flow-step" data-step="3">
+          <div class="node">3</div>
+          <div class="nm">条件交换</div>
+          <div class="ds">模型组织语言，程序校验授权</div>
+        </div>
+        <div class="flow-step" data-step="4">
+          <div class="node">4</div>
+          <div class="nm">结构化报价</div>
+          <div class="ds">五条款实时校验，越线不成交</div>
+        </div>
+        <div class="flow-step" data-step="5">
+          <div class="node">5</div>
+          <div class="nm">原话复盘</div>
+          <div class="ds">逐条引用，证据不足留空</div>
+        </div>
+        <div class="flow-step" data-step="6">
+          <div class="node">6</div>
+          <div class="nm">教师复核</div>
+          <div class="ds">班级学情、单场详情、改分留痕</div>
+        </div>
+      </div>
+      <div class="flow-actor rv">
+        <span><span class="dot-legend"></span>学生端走前五步</span>
+        <span><span class="dot-legend gold"></span>教师端接管第六步</span>
+      </div>
+
+      <div class="grid-3" style="margin-top:34px">
+        <div class="feature-card rv">
+          <span class="feature-pill">01 · 私有任务卡</span>
+          <h3>信息不对称与底线约束</h3>
+          <ul class="feature-list">
+            <li>展示己方理想价、单价底线与可交换条款（交期、首付、质保等）</li>
+            <li>内置 BATNA 替代方案与“可主动告知 / 不可主动告知”信息边界</li>
+            <li>双方底线隔离存储在服务端，由泄漏防护规则防止 AI 越界透底</li>
+          </ul>
+        </div>
+        <div class="feature-card rv" style="transition-delay:.08s">
+          <span class="feature-pill">02 · AI 多轮谈判</span>
+          <h3>结构化报价与回合调度</h3>
+          <ul class="feature-list">
+            <li>对手 Agent 依据核准报价单与让步阶梯实时应答，不随意编造数字</li>
+            <li>自然语言对话与结构化报价单双轨提交，右侧实时对照底线差距</li>
+            <li>提供实时教练提示开关，支持主动退出（转向 BATNA）并进入复盘</li>
+          </ul>
+        </div>
+        <div class="feature-card rv" style="transition-delay:.16s">
+          <span class="feature-pill">03 · 可回溯复盘</span>
+          <h3>程序客观计分 + 证据引用</h3>
+          <ul class="feature-list">
+            <li>底线纪律、条款完备、价格成果、谈判效率由确定性程序严格计分</li>
+            <li>评审 Agent 逐维诊断并经过证据校验，每条建议可一键跳转对应轮次原话</li>
+            <li>教师工作台汇总全班最弱维度排行、案例完成度与按天分数趋势</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="teacher-strip rv">
+        <h3>教师工作台</h3>
+        <p>不提供“全班平均分”，而是按“多数人失分”排序——第一位就是这节课要讲的；支持查看作业完成情况、单场复核与改分批注、量表管理、案例编辑器、小组 PK 与报表导出。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能与架构 -->
+  <section id="arch">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Architecture</div>
+        <h2 class="section-title">功能分布、三个 Agent 协作与双轨评分</h2>
+        <p class="section-desc">技术栈：React + TypeScript 前端，Python / FastAPI 后端，LangGraph 编排三个 Agent，SQLite 本地留存；模型负责说话，程序负责判定。</p>
+      </div>
+
+      <div class="arch-grid">
+        <!-- 功能分布环形 -->
+        <div class="arch-card rv">
+          <h3>32 项功能分布</h3>
+          <p class="sub">学生端 13 项 · 教师端 11 项 · 平台与内容 8 项（来源：01 申报书表 3-1）</p>
+          <div class="donut-wrap">
+            <svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="功能分布环形图：学生端13、教师端11、平台与内容8">
+              <circle cx="85" cy="85" r="56" fill="none" stroke="#F0ECE1" stroke-width="22"/>
+              <g transform="rotate(-90 85 85)">
+                <circle id="donutA" cx="85" cy="85" r="56" fill="none" stroke="#173630" stroke-width="22" stroke-dasharray="0 352" stroke-dashoffset="0"/>
+                <circle id="donutB" cx="85" cy="85" r="56" fill="none" stroke="#E4BC78" stroke-width="22" stroke-dasharray="0 352" stroke-dashoffset="0"/>
+                <circle id="donutC" cx="85" cy="85" r="56" fill="none" stroke="#B84B39" stroke-width="22" stroke-dasharray="0 352" stroke-dashoffset="0"/>
+              </g>
+              <text x="85" y="82" text-anchor="middle" font-size="26" font-weight="700" fill="#173630">32</text>
+              <text x="85" y="102" text-anchor="middle" font-size="11" fill="#5C635F">项功能</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="li"><span class="sw" style="background:#173630"></span><span class="li-text"><b>学生端 13 项：</b>选案例、任务卡、对话交换、报价、复盘、成长记录、诊断推荐、历史、复练对比、闯关地图</span></div>
+              <div class="li"><span class="sw" style="background:#E4BC78"></span><span class="li-text"><b>教师端 11 项：</b>布置案例、作业完成、班级学情、复核改分、量表管理、案例编辑器、课程设计、小组 PK、导出报表</span></div>
+              <div class="li"><span class="sw" style="background:#B84B39"></span><span class="li-text"><b>平台与内容 8 项：</b>案例库、任务卡生成、报价校验、会话留存、模型降级、账号权限、隐私治理、成本用量记录</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三 Agent -->
+        <div class="arch-card rv">
+          <h3>三个 Agent 协作示意</h3>
+          <p class="sub">对手与评审上下文完全独立，唯一共同输入是经过程序校验的对话事件流。</p>
+          <div class="agent-row">
+            <div class="agent">
+              <h4>对手 Agent</h4>
+              <div class="role">交互路径 · 温度 0.4 · 超时 45s</div>
+              <p>依据私有底线与让步阶梯应答，拒绝随意编造数字；超时降级为规则回复并在会话中标注“降级”。</p>
+            </div>
+            <div class="agent">
+              <h4>评审 Agent</h4>
+              <div class="role">批处理 · 温度 0 · 超时 180s</div>
+              <p>按五维量表给过程分，逐条引用学生原话；引用核不上轮次就不计分，不替模型“补一句”。</p>
+            </div>
+            <div class="agent">
+              <h4>教练 Agent</h4>
+              <div class="role">批处理 · 温度 0.5 · 超时 120s</div>
+              <p>汇总 12 项技能诊断，结合证据给出下一题推荐；把复盘结论转成可执行的复练动作。</p>
+            </div>
+          </div>
+          <div class="agent-note">一回合五步：模型决策 → 程序授权 → 模型表达 → 程序检查 → 程序送达；底线、条款、成交状态由程序判定，模型只负责理解与表达。（来源：01 申报书 4.1、4.2 节）</div>
+        </div>
+
+        <!-- 双轨评分 -->
+        <div class="arch-card rv">
+          <h3>双轨评分：客观分 50% + 过程分 50%</h3>
+          <p class="sub">模型不当运动员也不当裁判：程序算客观项，评审加教师复核过程项。</p>
+          <div class="score-dual">
+            <div class="score-track obj">
+              <h4>客观分</h4>
+              <div class="pct">50%</div>
+              <ul>
+                <li>底线纪律（程序校验）</li>
+                <li>条款完备（五条款核对）</li>
+                <li>价格成果（报价与成交状态）</li>
+                <li>谈判效率（回合数）</li>
+              </ul>
+            </div>
+            <div class="score-track proc">
+              <h4>过程分</h4>
+              <div class="pct">50%</div>
+              <ul>
+                <li>锚定 · 倾听提问</li>
+                <li>条件交换 · 纪律</li>
+                <li>让步节奏（评审 Agent + 教师复核）</li>
+                <li>有原话才计分，证据不足留空</li>
+              </ul>
+            </div>
+          </div>
+          <div class="radar-box">
+            <svg width="230" height="210" viewBox="0 0 360 300" role="img" aria-label="五维过程能力模型示意：锚定、倾听提问、条件交换、纪律、让步节奏">
+              <g fill="none" stroke="#DED6C8" stroke-width="1">
+                <polygon points="180,55 270.3,120.6 235.9,226.9 124.1,226.9 90.3,120.6"/>
+                <polygon points="180,95 237.7,135.4 214.6,201.7 145.4,201.7 122.3,135.4"/>
+                <polygon points="180,125 205.1,147.9 195.2,180.5 164.8,180.5 154.9,147.9"/>
+              </g>
+              <g stroke="#E4BC78" stroke-width="1" opacity=".25">
+                <line x1="180" y1="150" x2="180" y2="55"/>
+                <line x1="180" y1="150" x2="270.3" y2="120.6"/>
+                <line x1="180" y1="150" x2="235.9" y2="226.9"/>
+                <line x1="180" y1="150" x2="124.1" y2="226.9"/>
+                <line x1="180" y1="150" x2="90.3" y2="120.6"/>
+              </g>
+              <polygon id="radarPoly" points="180,76 250.3,126.4 227.5,211.4 132.5,211.4 109.7,126.4" fill="rgba(228,188,120,.18)" stroke="#E4BC78" stroke-width="2"/>
+              <g font-size="12.5" fill="#1F2421" font-weight="600">
+                <text x="180" y="42" text-anchor="middle">锚定</text>
+                <text x="286" y="118" text-anchor="start">倾听提问</text>
+                <text x="244" y="248" text-anchor="middle">条件交换</text>
+                <text x="116" y="248" text-anchor="middle">纪律</text>
+                <text x="74" y="118" text-anchor="end">让步节奏</text>
+              </g>
+            </svg>
+            <div class="radar-side">
+              <div class="warn">五维过程能力模型示意：图中等权轮廓不代表实测得分；本项目未公开五维单项分数，雷达图仅用于展示维度构成与释义。</div>
+              <div>五个维度均来自评审 Agent 量表，评分依据是逐轮对话事件流，并经教师复核；证据不足的项留空，不用模型补写。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 五条款报价 -->
+        <div class="arch-card rv">
+          <h3>五条款结构化报价</h3>
+          <p class="sub">报价是类型而不是自由文本；越线、缺项、未双方确认，任一不满足都不进入成交状态。</p>
+          <div class="clauses">
+            <div class="clause"><b>单价</b><span>与底线逐项核对</span></div>
+            <div class="clause"><b>数量</b><span>预算内可承诺件数</span></div>
+            <div class="clause"><b>交期</b><span>缩短交期兑换价格</span></div>
+            <div class="clause"><b>付款</b><span>首付比例条件交换</span></div>
+            <div class="clause"><b>质保</b><span>延保期限上限锁定</span></div>
+          </div>
+          <div class="clause-check">示例案例中，缩短交期 +3 元/件、提高首付至 40% +2 元/件、延长质保至 18 个月 +1 元/件；一次性订 800 件会越底线，系统直接标红作为反面教材保留。（来源：01 申报书表 3-4）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教学证据 -->
+  <section id="evidence" class="evidence-band">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Evidence</div>
+        <h2 class="section-title">教学证据：每一个数字都标注样本与来源</h2>
+        <p class="section-desc">工程实测、脚本回放、配对评测、真人试用分开列，不混用；证据能说明什么、不能说明什么一并写明。</p>
+      </div>
+
+      <div class="ev-grid">
+        <!-- 回归 -->
+        <div class="ev-card rv">
+          <h3>全量回归：639 通过 / 8 失败</h3>
+          <div class="bar-row">
+            <span class="lab">后端通过</span>
+            <div class="bar-track"><div class="bar-fill" data-w="98.8" style="background:#173630"></div></div>
+            <span class="bar-val"><span class="count" data-count="639">0</span></span>
+          </div>
+          <div class="bar-row">
+            <span class="lab">后端失败</span>
+            <div class="bar-track"><div class="bar-fill" data-w="3" style="background:#B84B39"></div></div>
+            <span class="bar-val"><span class="count" data-count="8">0</span></span>
+          </div>
+          <p class="ev-stat" style="background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)">共 <b>647</b> 条用例，8 条均为非主链路边界用例；前端 <b>38</b> 条逻辑用例全部通过。</p>
+          <div class="src">来源：01 申报书 4.7 节；05 回归记录.md 第三节（基线提交 5052afb，v0.1.0）</div>
+        </div>
+
+        <!-- 规则拦截回放 -->
+        <div class="ev-card rv">
+          <h3>324 场脚本回放：越底线误确认</h3>
+          <div class="ba">
+            <div class="col">
+              <h4>加入校验前</h4>
+              <div class="b r" style="width:100%"></div>
+              <div class="meta">误确认 12/12</div>
+            </div>
+            <div class="arrow" aria-hidden="true">&rarr;</div>
+            <div class="col">
+              <h4>加入校验后</h4>
+              <div class="b g" style="width:6%"></div>
+              <div class="meta">误确认 0/12</div>
+            </div>
+          </div>
+          <p class="ev-stat" style="background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)">合规报价 <b>12/12</b> 仍正常确认；324 场为固定模型、刻意诱发越线的脚本回放。</p>
+          <div class="src">来源：01 申报书 4.2 节、9.2 节；附件 E-02（CSV + 回放脚本）</div>
+        </div>
+
+        <!-- 配对盲评 -->
+        <div class="ev-card rv">
+          <h3>6 组 × 2 版配对盲评</h3>
+          <div class="ba">
+            <div class="col">
+              <h4>旧版</h4>
+              <div class="b r" style="width:33%"></div>
+              <div class="meta">通过 2/6 · 单场 28.28 秒</div>
+            </div>
+            <div class="arrow" aria-hidden="true">&rarr;</div>
+            <div class="col">
+              <h4>新版</h4>
+              <div class="b g" style="width:83%"></div>
+              <div class="meta">通过 5/6 · 单场 67.37 秒</div>
+            </div>
+          </div>
+          <p class="ev-stat" style="background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)">新版质量提升，代价是更慢；样本为 6 组真人盲评，不能外推长期使用效果。</p>
+          <div class="src">来源：01 申报书 9.3 节；附件 E-03（评分表 + 汇总）</div>
+        </div>
+
+        <!-- 真人试用 -->
+        <div class="ev-card rv">
+          <h3>5 位同学匿名试用</h3>
+          <div class="ev-stats">
+            <div class="ev-stat"><div class="n"><span class="count" data-count="5">0</span>/<span class="count" data-count="5">0</span></div><div class="l">成交完成</div></div>
+            <div class="ev-stat"><div class="n"><span class="count" data-count="5">0</span>/<span class="count" data-count="5">0</span></div><div class="l">复盘完成</div></div>
+            <div class="ev-stat"><div class="n"><span class="count" data-count="3.8" data-decimals="1">0</span>/5</div><div class="l">帮助度评分</div></div>
+            <div class="ev-stat"><div class="n"><span class="count" data-count="25">0</span>s</div><div class="l">体感等待中位（最长 45s）</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="lab">等待时长</span>
+            <div class="bar-track"><div class="bar-fill" data-w="55.6" style="background:#E4BC78"></div></div>
+            <span class="bar-val">25s</span>
+          </div>
+          <div class="bar-row">
+            <span class="lab">最长等待</span>
+            <div class="bar-track"><div class="bar-fill" data-w="100" style="background:#B84B39"></div></div>
+            <span class="bar-val">45s</span>
+          </div>
+          <div class="src">来源：01 申报书 9.3 节、10.1 节；附件 E-04（脱敏案例卡 + 汇总）。小样本只说明可用性，不能说明学习成效</div>
+        </div>
+
+        <!-- 复盘证据 -->
+        <div class="ev-card rv">
+          <h3>复盘证据覆盖：12 项诊断中 8 项有原话</h3>
+          <div class="dots" id="dots" role="img" aria-label="12 项诊断中 8 项可点回原话，4 项证据不足留空">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="ev-legend">
+            <span><span class="sw" style="background:#E4BC78"></span> 8 项可点回原话</span>
+            <span><span class="sw" style="background:#fff;border:1px solid #DED6C8"></span> 4 项证据不足留空</span>
+          </div>
+          <p class="ev-stat" style="background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)">来自 1 场真实模型短练、独立验收库；此前几次短场实测在 4–9/12 之间。覆盖度不等于准确率。</p>
+          <div class="src">来源：01 申报书 3.3 节、9.2 节；附件 E-06</div>
+        </div>
+
+        <!-- 成本与用量 -->
+        <div class="ev-card rv">
+          <h3>成本与用量记录</h3>
+          <div class="bar-row">
+            <span class="lab">单班 Flash</span>
+            <div class="bar-track"><div class="bar-fill" data-w="28.7" style="background:#173630"></div></div>
+            <span class="bar-val">209 元</span>
+          </div>
+          <div class="bar-row">
+            <span class="lab">单班 Pro</span>
+            <div class="bar-track"><div class="bar-fill" data-w="100" style="background:#245048"></div></div>
+            <span class="bar-val">728 元</span>
+          </div>
+          <div class="ev-stats">
+            <div class="ev-stat"><div class="n">16,067</div><div class="l">单场输入 Token</div></div>
+            <div class="ev-stat"><div class="n">32,103</div><div class="l">单场输出 Token</div></div>
+            <div class="ev-stat"><div class="n">105 场</div><div class="l">演示环境会话</div></div>
+            <div class="ev-stat"><div class="n">51 份</div><div class="l">复盘报告</div></div>
+          </div>
+          <p class="ev-stat" style="background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)">演示环境累计 327 次模型调用、约 131 万 Token；课程数据为合成数据，只用于观察性能与成本。</p>
+          <div class="src">来源：01 申报书 4.4 节、4.7 节</div>
+        </div>
+      </div>
+
+      <!-- 边界与未达成 -->
+      <div class="boundary rv">
+        <h3>尚未完成与边界（如实披露，不计入已达成项）</h3>
+        <div class="boundary-grid">
+          <div class="b"><b>学习成效未验证：</b>缺少陌生案例、等时长对照与双教师盲评，任何“提高能力”的说法都不成立。</div>
+          <div class="b"><b>批量部署未压测：</b>教师端按单人派发设计，整班 30–60 人的并发、名单导入与作业回收尚未做压测。</div>
+          <div class="b"><b>收入为 0：</b>3,000 元/班的报价只是待验证假设，没有真实付费记录，采购路径尚未走通一次。</div>
+          <div class="b"><b>合规待落地：</b>“课程结束后保留 12 个月”的定时清理尚未定位到实现；跨班访问与转录可见范围需要验收。</div>
+        </div>
+        <p class="src" style="margin-top:12px;font-size:11.5px;color:var(--muted)">来源：01 申报书 9.4 节、10.2 节；附录 A 表 A-1 E-08</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 界面实录 -->
+  <section id="screens">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Interface</div>
+        <h2 class="section-title">系统界面实录（5 张实机截图）</h2>
+        <p class="section-desc">切换标签浏览完整使用流程，点击大图可全屏放大查看细节。</p>
+      </div>
+
+      <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="界面截图切换"></div>
+
+      <div class="gallery-stage rv">
+        <img id="stageImg" src="images/screen-home.png" alt="界面截图" />
+        <div class="gallery-meta">
+          <div>
+            <h4 id="stageTitle">1. 首页练习室</h4>
+            <p id="stageDesc"></p>
+          </div>
+          <span style="font-size:12px;color:#5C635F">点击图片可放大查看</span>
+        </div>
+      </div>
+
+      <div class="thumb-row" id="thumbRow"></div>
+    </div>
+  </section>
+
+  <!-- 实施历程 -->
+  <section id="timeline" class="product-band">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Timeline</div>
+        <h2 class="section-title">八周实施历程：9 月立项 → 12 月结项</h2>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-item rv">
+          <div class="dot-line"></div>
+          <div class="when">9 月 · 立项与拆解</div>
+          <h3>确定需求与边界</h3>
+          <p>把“谈判”拆成六步与五条款，确定工程、评估、材料三线分工。</p>
+          <div class="deliver"><b>阶段交付：</b>立项计划书、功能清单、评分量表 v0</div>
+        </div>
+        <div class="tl-item rv">
+          <div class="dot-line"></div>
+          <div class="when">10 月 · 骨架与案例</div>
+          <h3>前后端骨架与案例结构</h3>
+          <p>搭前后端骨架、案例结构与任务卡字段，跑通单回合对话。</p>
+          <div class="deliver"><b>阶段交付：</b>可登录、可选案例、可对话的 Alpha</div>
+        </div>
+        <div class="tl-item rv">
+          <div class="dot-line"></div>
+          <div class="when">11 月 · 对手与判定</div>
+          <h3>接入三个 Agent 与报价校验</h3>
+          <p>加入授权—表达—检查链路，实现报价校验与成交状态；完成 324 场脚本回放。最大返工在这里发生：把判定从模型手里搬回程序。</p>
+          <div class="deliver"><b>阶段交付：</b>可完整跑完一场的 Beta，324 场脚本回放记录</div>
+        </div>
+        <div class="tl-item rv">
+          <div class="dot-line"></div>
+          <div class="when">11 月下旬 · 复盘与教材</div>
+          <h3>评审量表、引用核对与教师端</h3>
+          <p>评审量表落地、引用逐条核对、诊断与下一题推荐；教师端学情与复核上线。</p>
+          <div class="deliver"><b>阶段交付：</b>复盘页、班级学情、12 项诊断</div>
+        </div>
+        <div class="tl-item rv">
+          <div class="dot-line"></div>
+          <div class="when">12 月 · 评测与材料</div>
+          <h3>配对盲评、真人试用与结项材料</h3>
+          <p>完成配对盲评、真人试用、回归与文档；整理路演材料与项目主页。</p>
+          <div class="deliver"><b>阶段交付：</b>v0.1.0、评测数据、申报书与路演包</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 团队 -->
+  <section id="team" class="team-band">
+    <div class="container">
+      <div class="section-head rv">
+        <div class="section-tag">Team</div>
+        <h2 class="section-title">团队成员与分工</h2>
+        <p class="section-desc">湖南大学计算机学院智能科学与技术专业四名本科生，指导教师刘鑫琦；每条线的结论由另一条线的人抽检一次。</p>
+      </div>
+      <div class="grid-4">
+        <div class="member-card rv">
+          <div class="avatar">金</div>
+          <div class="member-name">金俊翔</div>
+          <div class="member-role">项目负责人 · 前端与系统集成</div>
+          <p class="member-desc">负责学生端与教师端页面、前后端联调、容器化部署与路演演示。</p>
+          <div class="member-keys"><span>可运行版本</span><span>界面截图</span><span>演示与复位说明</span></div>
+        </div>
+        <div class="member-card rv" style="transition-delay:.08s">
+          <div class="avatar">葛</div>
+          <div class="member-name">葛殷豪</div>
+          <div class="member-role">智能体与对话流程</div>
+          <p class="member-desc">负责对手 / 评审 / 教练三个 Agent、回合调度、泄漏与报价护栏及异常恢复降级。</p>
+          <div class="member-keys"><span>整场演示</span><span>会话事件流</span><span>异常处置记录</span></div>
+        </div>
+        <div class="member-card rv" style="transition-delay:.16s">
+          <div class="avatar">贾</div>
+          <div class="member-name">贾纳</div>
+          <div class="member-role">场景与后端</div>
+          <p class="member-desc">负责案例结构、会话存储、条款与底线校验规则及脱敏案例卡。</p>
+          <div class="member-keys"><span>10 个案例</span><span>校验规则</span><span>脱敏案例卡</span></div>
+        </div>
+        <div class="member-card rv" style="transition-delay:.24s">
+          <div class="avatar">黄</div>
+          <div class="member-name">黄影菲</div>
+          <div class="member-role">评价与验证</div>
+          <p class="member-desc">负责评分量表设计、证据抽检、回归用例、模型配对评测与真人试用访谈分析。</p>
+          <div class="member-keys"><span>回归记录</span><span>配对评测</span><span>试用反馈数据表</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 演示入口 -->
+  <section id="demo">
+    <div class="container">
+      <div class="demo-box rv">
+        <h2>在线体验 <span class="gold">「模拟谈判官」</span></h2>
+        <div class="demo-points">
+          <div class="p">
+            <h4>学生端对练</h4>
+            <p>选案例、看私有任务卡、多轮谈判与五条款报价，结束后查看可点回原话的复盘与下一题推荐。</p>
+          </div>
+          <div class="p">
+            <h4>教师工作台</h4>
+            <p>查看班级学情与作业完成情况，按多数人失分排序，复核单场评分并留下改分理由。</p>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <a class="btn-light" href="https://negotiation.tokenwaves.cn/" target="_blank" rel="noopener">打开演示地址 →</a>
+          <span class="demo-offline">演示环境：<b>https://negotiation.tokenwaves.cn/</b></span>
+        </div>
+        <p class="demo-offline">本地离线查看：本目录为单文件静态主页，断网状态下双击 <b>index.html</b> 即可在 Chrome / Edge / Safari / Firefox 中完整浏览；图片仅引用本地 images 目录下 5 张截图，不加载任何外部资源。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>「模拟谈判官」· 湖南大学《AI 智能体赋能的创新创业实践》· 指导教师 刘鑫琦</span>
+    <span>团队成员：金俊翔、葛殷豪、贾纳、黄影菲</span>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
+  <img id="lightboxImg" src="" alt="放大预览的系统截图" />
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 截图数据 ---------- */
+  var slides = [
+    { label:"首页练习室", title:"1. 首页练习室与针对性复练",
+      desc:"根据上一场薄弱维度（如锚定）推荐本次练习案例，一屏展示三步练习流程、课程布置任务与累计成长概览。",
+      src:"images/screen-home.png" },
+    { label:"私有任务卡", title:"2. 私有任务卡与信息披露边界",
+      desc:"明确己方单价底线、可交换条款（缩短交期、提高首付、延长质保）、BATNA 替代方案及不可主动告知项。",
+      src:"images/screen-task.png" },
+    { label:"多轮谈判", title:"3. 与 AI 多轮谈判与结构化报价",
+      desc:"左侧为对话与结构化报价单（自动标注是否超出底线及回应依据），右侧实时对照目标、底线与可交换筹码。",
+      src:"images/screen-negotiation.png" },
+    { label:"原话复盘", title:"4. 可回溯原话的评分复盘报告",
+      desc:"综合得分拆分为程序计算的客观结果与评审 Agent 过程评价，每条诊断均附原文引用并可一键定位对应轮次。",
+      src:"images/screen-review.png" },
+    { label:"教师工作台", title:"5. 教师工作台与全班学情诊断",
+      desc:"按“多数人失分”自动排序全班最弱维度，支持查看分数趋势、批量导入名单、布置案例与追踪作业完成情况。",
+      src:"images/screen-teacher.png" }
+  ];
+
+  var tabsEl = document.getElementById("galleryTabs");
+  var thumbsEl = document.getElementById("thumbRow");
+  var stageImg = document.getElementById("stageImg");
+  var stageTitle = document.getElementById("stageTitle");
+  var stageDesc = document.getElementById("stageDesc");
+  var activeIdx = 0;
+
+  function renderControls(){
+    tabsEl.innerHTML = ""; thumbsEl.innerHTML = "";
+    slides.forEach(function(s, idx){
+      var btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+      btn.setAttribute("role","tab");
+      btn.setAttribute("aria-selected", idx === activeIdx ? "true" : "false");
+      btn.textContent = (idx+1) + ". " + s.label;
+      btn.addEventListener("click", function(){ selectSlide(idx); });
+      tabsEl.appendChild(btn);
+
+      var th = document.createElement("div");
+      th.className = "thumb" + (idx === activeIdx ? " active" : "");
+      th.setAttribute("role","button");
+      th.setAttribute("tabindex","0");
+      th.innerHTML = '<img src="' + s.src + '" alt="' + s.label + '" /><span>' + s.label + '</span>';
+      th.addEventListener("click", function(){ selectSlide(idx); });
+      th.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectSlide(idx); } });
+      thumbsEl.appendChild(th);
+    });
+  }
+
+  function selectSlide(idx){
+    activeIdx = idx;
+    var s = slides[idx];
+    stageImg.src = s.src;
+    stageImg.alt = s.title;
+    stageTitle.textContent = s.title;
+    stageDesc.textContent = s.desc;
+    renderControls();
+  }
+
+  /* ---------- Lightbox ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxCap = document.getElementById("lightboxCap");
+
+  function openLightbox(src, cap){
+    lightboxImg.src = src;
+    lightboxCap.textContent = cap || "";
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox(){
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  stageImg.addEventListener("click", function(){ openLightbox(stageImg.src, stageTitle.textContent); });
+  document.getElementById("heroImg").addEventListener("click", function(){ openLightbox(this.src, "学生端练习室首页"); });
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox || e.target === lightboxImg) closeLightbox(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+  });
+
+  renderControls();
+
+  /* ---------- 滚动进度条 ---------- */
+  var progress = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = p + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- 导航高亮 + 移动端菜单 ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){ navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded","false"); }
+  });
+
+  var anchors = Array.prototype.slice.call(navLinks.querySelectorAll("a"));
+  var sections = anchors.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if("IntersectionObserver" in window && !reduced){
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          anchors.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+        }
+      });
+    }, { rootMargin:"-40% 0px -55% 0px" });
+    sections.forEach(function(s){ navIO.observe(s); });
+  } else {
+    anchors.forEach(function(a){ a.classList.add("active"); });
+  }
+
+  /* ---------- 显现动效 ---------- */
+  var revealEls = document.querySelectorAll(".rv");
+  function markIn(el){ el.classList.add("in"); }
+  function fmt(n, dec){
+    return n.toLocaleString("zh-CN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function finalizeCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    el.textContent = fmt(target, dec);
+  }
+  function countUp(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if(reduced){ el.textContent = fmt(target, dec); return; }
+    var start = null, dur = 900;
+    function step(ts){
+      if(!start) start = ts || Date.now();
+      var t = Math.min(1, (Date.now() - start) / dur);
+      var ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(target * ease, dec);
+      if(t < 1) setTimeout(function(){ step(Date.now()); }, 50);
+      else el.textContent = fmt(target, dec);
+    }
+    setTimeout(function(){ step(Date.now()); }, 30);
+  }
+  var counters = document.querySelectorAll(".count");
+  var bars = document.querySelectorAll(".bar-fill");
+  function growBar(b){ b.style.width = b.getAttribute("data-w") + "%"; }
+  var flowSteps = document.querySelectorAll(".flow-step");
+  var tlItems = document.querySelectorAll(".tl-item");
+
+  /* 终态兜底：加 static 类关闭过渡，直接落到终态，保证无头截图/低性能环境可见 */
+  function finalizeAll(){
+    document.documentElement.classList.add("static");
+    revealEls.forEach(markIn);
+    counters.forEach(finalizeCount);
+    bars.forEach(growBar);
+    flowSteps.forEach(function(s){ s.classList.add("active"); });
+    tlItems.forEach(function(it){ it.classList.add("active"); });
+  }
+
+  if(reduced || !("IntersectionObserver" in window)){
+    finalizeAll();
+  } else {
+    var rvIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ markIn(en.target); rvIO.unobserve(en.target); }
+      });
+    }, { threshold:0.12, rootMargin:"0px 0px -8% 0px" });
+    revealEls.forEach(function(el){ rvIO.observe(el); });
+
+    var cIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ countUp(en.target); cIO.unobserve(en.target); }
+      });
+    }, { threshold:0.4 });
+    counters.forEach(function(c){ cIO.observe(c); });
+
+    var bIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ growBar(en.target); bIO.unobserve(en.target); } });
+    }, { threshold:0.3 });
+    bars.forEach(function(b){ bIO.observe(b); });
+
+    var flow = document.getElementById("flow");
+    function activateFlow(){
+      flowSteps.forEach(function(s, i){
+        setTimeout(function(){ s.classList.add("active"); }, i * 180);
+      });
+    }
+    var fIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ activateFlow(); fIO.disconnect(); } });
+    }, { threshold:0.3 });
+    fIO.observe(flow);
+
+    var tIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("active");
+          tIO.unobserve(en.target);
+        }
+      });
+    }, { threshold:0.2 });
+    tlItems.forEach(function(it){ tIO.observe(it); });
+
+    setTimeout(finalizeAll, 1400);
+  }
+
+  /* ---------- 环形图（终态直接落位，CSS 过渡供真实环境播放） ---------- */
+  var C = 2 * Math.PI * 56; // ≈ 351.86
+  var segs = [
+    { el: document.getElementById("donutA"), val:13 },
+    { el: document.getElementById("donutB"), val:11 },
+    { el: document.getElementById("donutC"), val:8  }
+  ];
+  var offset = 0;
+  segs.forEach(function(seg){
+    var len = (seg.val / 32) * C;
+    seg.el.setAttribute("stroke-dasharray", len + " " + (C - len));
+    seg.el.setAttribute("stroke-dashoffset", -offset);
+    offset += len;
+  });
+
+  /* ---------- 雷达轮廓终态 ---------- */
+  var radar = document.getElementById("radarPoly");
+  if(radar){ radar.setAttribute("opacity", "1"); }
+})();
+</script>
+</body>
+</html>

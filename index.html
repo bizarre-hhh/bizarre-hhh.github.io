@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程作品展 · AI 智能体赋能的创新创业实践 · 湖南大学</title>
+  <meta name="description" content="湖南大学《AI 智能体赋能的创新创业实践》课程作品展：走进各小组与 AI 智能体一起完成的创意作品。">
+  <meta name="theme-color" content="#ebf6ff">
+  <link rel="icon" href="assets/favicon.svg?v=20261228-1" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/site.css?v=20261229-1">
+  <!-- 课程信息与作品列表都在 projects.js 里修改（见该文件内的中文说明） -->
+  <script src="projects.js?v=20261230-1"></script>
+</head>
+<body>
+  <a class="skip" href="#works">跳到作品列表</a>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#top" aria-label="课程作品展，回到页面顶部">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <defs>
+              <linearGradient id="markGradTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#63b6ff"/>
+                <stop offset=".5" stop-color="#1f5bff"/>
+                <stop offset="1" stop-color="#0a2463"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#markGradTop)"/>
+            <path d="M15 5.5c1.2 5.4 3.6 7.8 9 9-5.4 1.2-7.8 3.6-9 9-1.2-5.4-3.6-7.8-9-9 5.4-1.2 7.8-3.6 9-9Z" fill="#d8ff58"/>
+            <circle cx="25" cy="7.5" r="3" fill="#ff6a33"/>
+          </svg>
+        </span>
+        <span class="brand__txt">
+          <b>课程作品展</b>
+          <i><span data-bind="school">湖南大学</span> / SHOWCASE</i>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="页面导航">
+        <a href="#works" data-nav="works"><i>01</i><span>作品</span></a>
+      </nav>
+
+      <div class="topbar__end">
+        <span class="live"><i aria-hidden="true"></i><span><b data-bind="count">4</b> 件作品在展</span></span>
+        <a class="topbar__cta" href="#works">开始逛展 <span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= 首屏 ================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title" aria-label="AI 智能体赋能的创新创业实践">
+            <span class="hero__line hero__line--lead" data-hero style="--hd:.08s">
+              <span data-bind="courseNameLead">AI 智能体</span><i class="hero__star" aria-hidden="true">✦</i>
+            </span>
+            <span class="hero__line hero__line--mid" data-hero style="--hd:.16s">
+              <span data-bind="courseNameMid">赋能的</span><em aria-hidden="true">empowered</em>
+            </span>
+            <span class="hero__line hero__line--tail" data-hero style="--hd:.24s">
+              <span data-bind="courseNameTail">创新创业实践</span>
+            </span>
+          </h1>
+
+          <p class="hero__lead" data-hero style="--hd:.34s">当想法遇见会思考、会行动的智能体，学习便成了一场真实的创造。同学们从真实问题出发，把灵感做成了一件件可以走进去的作品。</p>
+
+          <div class="hero__actions" data-hero style="--hd:.42s">
+            <a class="btn btn--primary" href="#works"><span>开始逛展</span><i aria-hidden="true">↓</i></a>
+          </div>
+
+          <ul class="facts" aria-label="展览信息" data-hero style="--hd:.5s">
+            <li class="fact"><b><span data-bind="count">4</span></b><span>件作品在展</span></li>
+            <li class="fact" data-row="instructor"><b data-bind="instructor">刘鑫琦</b><span>任课教师</span></li>
+            <li class="fact" data-row="term" hidden><b data-bind="term"></b><span>学期</span></li>
+            <li class="fact fact--inf"><b>∞</b><span>种可能的创造</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" data-hero style="--hd:.22s" aria-hidden="true">
+          <!-- 右侧主题图：一句话输入 → 智能体思考/行动 → 环绕四个创作环节 → 想法长成作品 -->
+          <svg class="agent-svg" data-depth="-6" viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <radialGradient id="gBlue" cx="28%" cy="22%" r="88%">
+                <stop offset="0%" stop-color="#9bd6ff"/>
+                <stop offset="40%" stop-color="#2a5cff"/>
+                <stop offset="100%" stop-color="#1323aa"/>
+              </radialGradient>
+              <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#eaffb0" stop-opacity=".55"/>
+                <stop offset="42%" stop-color="#d7ff4f" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#d7ff4f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity=".06"/>
+              </linearGradient>
+              <!-- 轨道遮罩：只遮住放大后的灯泡轮廓，让轨道从灯泡背后穿过 -->
+              <mask id="mOrbit" maskUnits="userSpaceOnUse" x="140" y="200" width="320" height="260">
+                <rect x="140" y="200" width="320" height="260" fill="#ffffff"/>
+                <path d="M300 205 C248 205 208 245 208 295 C208 329 226 351 248 369 C260 379 266 389 266 403 L334 403 C334 389 340 379 352 369 C374 351 392 329 392 295 C392 245 352 205 300 205 Z" transform="translate(300 330) scale(1.25) translate(-300 -329)" fill="#000000"/>
+              </mask>
+              <clipPath id="cDisc"><circle cx="300" cy="326" r="202"/></clipPath>
+              <filter id="fNoise" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n"/>
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.8 -0.62"/>
+              </filter>
+              <path id="pOrbit" d="M300 326 m-166 0 a166 166 0 1 1 332 0 a166 166 0 1 1 -332 0"/>
+              <path id="pSpark" d="M0 -12C1.8 -3.8 3.8 -1.8 12 0C3.8 1.8 1.8 3.8 0 12C-1.8 3.8 -3.8 1.8 -12 0C-3.8 -1.8 -1.8 -3.8 0 -12Z"/>
+            </defs>
+
+            <!-- 外圈轨道与「输入 → 智能体」连接箭头 -->
+            <ellipse cx="300" cy="332" rx="296" ry="128" transform="rotate(-17 300 332)" fill="none" stroke="#0c2b6b" stroke-opacity=".24" stroke-width="1.6" stroke-dasharray="3 8"/>
+            <path d="M300 106 V120" fill="none" stroke="#ff5a24" stroke-width="3" stroke-linecap="round"/>
+            <path d="M293.5 112.5 L300 120 L306.5 112.5" fill="none" stroke="#ff5a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- 蓝色智能体核心（加大的圆盘） -->
+            <circle cx="317" cy="341" r="202" fill="#0c2b6b"/>
+            <g class="art-disc">
+              <circle cx="300" cy="326" r="202" fill="url(#gBlue)"/>
+              <g clip-path="url(#cDisc)">
+                <circle cx="212" cy="224" r="142" fill="#ffffff" opacity=".1"/>
+                <rect x="70" y="90" width="460" height="470" filter="url(#fNoise)" opacity=".45" style="mix-blend-mode:soft-light"/>
+              </g>
+              <circle cx="300" cy="326" r="188" fill="none" stroke="#f7f2e6" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="2 7"/>
+              <g class="art-spin">
+                <text fill="#f7f2e6" font-size="11" font-weight="700" letter-spacing="4.6" font-family="'Cascadia Mono','Consolas',monospace">
+                  <textPath href="#pOrbit" startOffset="0">THINK ✦ ACT ✦ CREATE ✦ THINK ✦ ACT ✦ CREATE ✦ THINK ✦ ACT ✦ CREATE ✦ THINK ✦ ACT ✦ CREATE ✦</textPath>
+                </text>
+              </g>
+            </g>
+
+            <!-- 环绕灯泡的两条斜向轨道 + 小卫星（从灯泡背后穿过） -->
+            <g mask="url(#mOrbit)">
+              <ellipse cx="300" cy="326" rx="150" ry="46" transform="rotate(-38 300 326)" fill="none" stroke="#f7f2e6" stroke-opacity=".55" stroke-width="3.4" stroke-dasharray="1 11" stroke-linecap="round"/>
+              <ellipse cx="300" cy="326" rx="150" ry="46" transform="rotate(38 300 326)" fill="none" stroke="#f7f2e6" stroke-opacity=".38" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round"/>
+              <circle cx="181.8" cy="418.4" r="7" fill="#d7ff4f"/>
+              <circle cx="418.2" cy="418.4" r="8" fill="#ff5a24"/>
+            </g>
+
+            <!-- 灯泡光晕 -->
+            <circle class="idea-glow" cx="300" cy="312" r="150" fill="url(#gGlow)"/>
+
+            <!-- 中央徽标：放大的「想法灯泡」+ 两侧光芒 -->
+            <g class="art-idea">
+              <!-- 光芒：左右各三条 -->
+              <g fill="none" stroke="#d7ff4f" stroke-width="8.5" stroke-linecap="round">
+                <path d="M426 287.5H440M423.7 263.5 437.4 260.8M423.7 311.5 437.4 314.2"/>
+                <path d="M174 287.5H160M176.3 263.5 162.6 260.8M176.3 311.5 162.6 314.2"/>
+              </g>
+
+              <g transform="translate(300 330) scale(1.25) translate(-300 -329)">
+                <!-- 灯泡投影 -->
+                <path d="M307 214 C255 214 215 254 215 304 C215 338 233 360 255 378 C267 388 273 398 273 412 L341 412 C341 398 347 388 359 378 C381 360 399 338 399 304 C399 254 359 214 307 214 Z" fill="#071c4d" opacity=".5"/>
+
+                <!-- 玻璃罩 -->
+                <path d="M300 205 C248 205 208 245 208 295 C208 329 226 351 248 369 C260 379 266 389 266 403 L334 403 C334 389 340 379 352 369 C374 351 392 329 392 295 C392 245 352 205 300 205 Z" fill="url(#gGlass)" stroke="#f7f2e6" stroke-width="9" stroke-linejoin="round"/>
+
+                <!-- 灯丝：节点网络 -->
+                <g fill="none" stroke="#f7f2e6" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+                  <path d="M271 317 300 270 332 314 300 352Z"/>
+                  <path d="M271 317 251 291M332 314 351 285"/>
+                </g>
+                <circle cx="300" cy="270" r="9.5" fill="#d7ff4f"/>
+                <circle cx="271" cy="317" r="8.5" fill="#d7ff4f"/>
+                <circle cx="332" cy="314" r="9" fill="#ff5a24"/>
+                <circle cx="300" cy="352" r="9.5" fill="#d7ff4f"/>
+                <circle cx="251" cy="291" r="5" fill="#f7f2e6"/>
+                <circle cx="351" cy="285" r="4.5" fill="#f7f2e6"/>
+
+                <!-- 玻璃里的星芒点缀 -->
+                <use href="#pSpark" transform="translate(254 256) scale(.48)" fill="#f7f2e6" opacity=".9"/>
+                <use href="#pSpark" transform="translate(342 342) scale(.36)" fill="#f7f2e6" opacity=".78"/>
+
+                <!-- 玻璃反光 -->
+                <path d="M241 279 C249 252 270 234 295 228" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+
+                <!-- 灯座：白、荧光黄绿、橘色三圈 -->
+                <rect x="265" y="404" width="70" height="15" rx="7.5" fill="#f7f2e6"/>
+                <rect x="271" y="424" width="58" height="13" rx="6.5" fill="#d7ff4f"/>
+                <rect x="286" y="441" width="28" height="12" rx="6" fill="#ff5a24"/>
+              </g>
+            </g>
+
+            <!-- 盘面里的小星芒 + 指向 OUTPUT 的虚线箭头 -->
+            <use href="#pSpark" transform="translate(238 452) scale(.5)" fill="#d7ff4f" opacity=".95"/>
+            <use href="#pSpark" transform="translate(362 452) scale(.5)" fill="#d7ff4f" opacity=".95"/>
+            <path d="M300 538V585" fill="none" stroke="#0c2b6b" stroke-opacity=".45" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 8"/>
+            <path d="M293.5 578 L300 585.5 L306.5 578" fill="none" stroke="#ff5a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- 右上橘色大星芒、右侧荧光小星芒、左侧橘色小星芒 -->
+            <g class="art-star-orange">
+              <path d="M525 93 C528.2 105.8 535.2 112.8 548 116 C535.2 119.2 528.2 126.2 525 139 C521.8 126.2 514.8 119.2 502 116 C514.8 112.8 521.8 105.8 525 93Z" fill="#ff5a24" stroke="#0c2b6b" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <use href="#pSpark" transform="translate(572 230) scale(.85)" fill="#d7ff4f" stroke="#0c2b6b" stroke-width="2.6" stroke-linejoin="round"/>
+            <use href="#pSpark" transform="translate(72 270) scale(.62)" fill="#ff5a24" stroke="#0c2b6b" stroke-width="2.8" stroke-linejoin="round"/>
+
+            <!-- 左中：慢慢转动的齿轮；左下：外圈轨道上的带环小星球 -->
+            <g transform="translate(64 340)">
+              <g class="art-gear">
+                <path d="M11.7 -3.5L18.2 -2.5L18.2 2.5L11.7 3.5A12.2 12.2 0 0 1 10.7 5.8L14.7 11.1L11.1 14.7L5.8 10.7A12.2 12.2 0 0 1 3.5 11.7L2.5 18.2L-2.5 18.2L-3.5 11.7A12.2 12.2 0 0 1 -5.8 10.7L-11.1 14.7L-14.7 11.1L-10.7 5.8A12.2 12.2 0 0 1 -11.7 3.5L-18.2 2.5L-18.2 -2.5L-11.7 -3.5A12.2 12.2 0 0 1 -10.7 -5.8L-14.7 -11.1L-11.1 -14.7L-5.8 -10.7A12.2 12.2 0 0 1 -3.5 -11.7L-2.5 -18.2L2.5 -18.2L3.5 -11.7A12.2 12.2 0 0 1 5.8 -10.7L11.1 -14.7L14.7 -11.1L10.7 -5.8A12.2 12.2 0 0 1 11.7 -3.5Z" fill="#d7ff4f" stroke="#0c2b6b" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle r="4.8" fill="#fbfdff" stroke="#0c2b6b" stroke-width="2.4"/>
+              </g>
+            </g>
+            <g transform="translate(47 455)">
+              <circle r="9.5" fill="#d7ff4f" stroke="#0c2b6b" stroke-width="2.6"/>
+              <ellipse rx="19" ry="6.4" transform="rotate(-24)" fill="none" stroke="#0c2b6b" stroke-width="2.6"/>
+              <circle cx="-3.2" cy="-3.2" r="2" fill="#f7f2e6"/>
+            </g>
+            <circle cx="74" cy="436" r="4.2" fill="#ff5a24" stroke="#0c2b6b" stroke-width="2.2"/>
+
+            <!-- 右中：带着点子起飞的纸飞机与虚线尾迹 -->
+            <path d="M497 429 C 511 449 537 449 548 431 C 554 420 548 410 537 413" fill="none" stroke="#0c2b6b" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 8"/>
+            <g transform="translate(552 388) rotate(-18)">
+              <g class="art-plane">
+                <path d="M38 2 L-32 -16 L-8 4 Z" fill="#fbfdff" stroke="#0c2b6b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M38 2 L-8 4 L-26 22 Z" fill="#d7ff4f" stroke="#0c2b6b" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+            </g>
+
+            <!-- 细碎点缀：十字与圆点 -->
+            <path d="M24 300h12M30 294v12M534 460h13M540.5 453.5v13" fill="none" stroke="#0c2b6b" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="32" cy="222" r="2.8" fill="#0c2b6b" opacity=".4"/>
+            <circle cx="586" cy="338" r="2.8" fill="#0c2b6b" opacity=".4"/>
+          </svg>
+
+          <!-- 输入：给智能体的一句话 -->
+          <div class="hero__chip hero__chip--prompt" data-depth="16">
+            <div class="prompt-card">
+              <div class="prompt-card__bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>PROMPT / 给智能体的一句话</span>
+              </div>
+              <p>“把天马行空的想法，变成看得见的作品。”<i class="prompt-card__cursor"></i></p>
+            </div>
+          </div>
+
+          <!-- 状态：智能体在线思考与行动 -->
+          <div class="hero__chip hero__chip--status" data-depth="-12">
+            <div class="status-pill"><i></i><span>AGENT ONLINE</span><b>思考 · 行动 · 创造</b></div>
+          </div>
+
+          <!-- 环绕智能体的四个创作环节：发现问题 → 调研拆解 → 动手原型 → 表达展示。
+               这里只表达课程主题，不绑定作品列表，作品再多也不会变化。 -->
+          <div class="hero__chip hero__chip--work hero__chip--w1" data-depth="20">
+            <div class="work-chip" style="--rot:-3.4deg;--dur:7.2s;--d:0s">
+              <span class="work-chip__ico work-chip__ico--1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4 21 21"/><path d="M10.6 6.9c.55 2.1 1.5 3.05 3.7 3.7-2.2.65-3.15 1.6-3.7 3.7-.55-2.1-1.5-3.05-3.7-3.7 2.2-.65 3.15-1.6 3.7-3.7Z"/></svg>
+              </span>
+              <span class="work-chip__txt"><b>发现问题</b><small>真实场景 · 真实需求</small></span>
+            </div>
+          </div>
+
+          <div class="hero__chip hero__chip--work hero__chip--w2" data-depth="-18">
+            <div class="work-chip" style="--rot:3.2deg;--dur:7.8s;--d:-1.8s">
+              <span class="work-chip__ico work-chip__ico--2">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 20.8 7.9 12 12.4 3.2 7.9 12 3.4Z"/><path d="M3.2 12 12 16.5 20.8 12"/><path d="M3.2 16.1 12 20.6 20.8 16.1"/></svg>
+              </span>
+              <span class="work-chip__txt"><b>调研拆解</b><small>检索资料 · 规划任务</small></span>
+            </div>
+          </div>
+
+          <div class="hero__chip hero__chip--work hero__chip--w3" data-depth="-22">
+            <div class="work-chip" style="--rot:2.6deg;--dur:8.2s;--d:-3.2s">
+              <span class="work-chip__ico work-chip__ico--3">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.4" width="18" height="15.2" rx="3"/><path d="M3 9.2h18"/><path d="M6.2 6.85h.01M8.6 6.85h.01"/><path d="M9.7 12.2 7.4 14.5l2.3 2.3M14.3 12.2l2.3 2.3-2.3 2.3"/></svg>
+              </span>
+              <span class="work-chip__txt"><b>动手原型</b><small>网页 · 交互 · 可体验</small></span>
+            </div>
+          </div>
+
+          <div class="hero__chip hero__chip--work hero__chip--w4" data-depth="16">
+            <div class="work-chip" style="--rot:-2.8deg;--dur:7.5s;--d:-2.4s">
+              <span class="work-chip__ico work-chip__ico--4">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4v3.2a1.5 1.5 0 0 0 1.5 1.5H8l5.5 4V4.9l-5.5 4H5.5A1.5 1.5 0 0 0 4 10.4Z"/><path d="M17.2 9.4c1.5 1.6 1.5 3.6 0 5.2M19.9 7c2.9 2.9 2.9 7.1 0 10"/></svg>
+              </span>
+              <span class="work-chip__txt"><b>表达展示</b><small>独立主页 · 讲好故事</small></span>
+            </div>
+          </div>
+
+          <!-- 结果：想法长成作品（不显示具体数量与作品名，避免与后续 10+ 件作品冲突） -->
+          <div class="hero__chip hero__chip--output" data-depth="-14">
+            <div class="output-pill">
+              <span class="output-pill__icon">✦</span>
+              <span class="output-pill__meta"><small>OUTPUT</small><b>想法，正在长成作品</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#works" aria-label="向下滚动到作品陈列"><span>SCROLL TO EXPLORE</span></a>
+    </section>
+
+    <!-- 滚动标语带 -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span class="ticker__cn">让想法发生</span><i class="ticker__star ticker__star--lime">✦</i>
+          <span class="ticker__en">THINK</span><i class="ticker__star ticker__star--orange">✳</i>
+          <span class="ticker__cn">与智能体一起创造</span><i class="ticker__star ticker__star--lime">✦</i>
+          <span class="ticker__en">BUILD</span><i class="ticker__star ticker__star--orange">✳</i>
+          <span class="ticker__cn">把灵感做成作品</span><i class="ticker__star ticker__star--lime">✦</i>
+          <span class="ticker__en">LAUNCH</span><i class="ticker__star ticker__star--orange">✳</i>
+        </div>
+        <div class="ticker__group">
+          <span class="ticker__cn">让想法发生</span><i class="ticker__star ticker__star--lime">✦</i>
+          <span class="ticker__en">THINK</span><i class="ticker__star ticker__star--orange">✳</i>
+          <span class="ticker__cn">与智能体一起创造</span><i class="ticker__star ticker__star--lime">✦</i>
+          <span class="ticker__en">BUILD</span><i class="ticker__star ticker__star--orange">✳</i>
+          <span class="ticker__cn">把灵感做成作品</span><i class="ticker__star ticker__star--lime">✦</i>
+          <span class="ticker__en">LAUNCH</span><i class="ticker__star ticker__star--orange">✳</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 作品陈列 ================= -->
+    <section class="works" id="works" aria-labelledby="works-h">
+      <div class="wrap">
+        <div class="sec-label" data-reveal>
+          <span class="sec-label__no">01</span><span>作品陈列</span><span class="sec-label__line"></span><span class="sec-label__en">SELECTED WORKS</span>
+        </div>
+
+        <div class="works__head">
+          <h2 id="works-h" data-reveal>想法，已经<br><em>长成作品。</em></h2>
+          <div class="works__aside" data-reveal style="--reveal-delay:110ms">
+            <div class="works__stamp" aria-hidden="true">
+              <b data-bind="count">4</b>
+              <span>件作品<br>正在展出</span>
+            </div>
+            <p>真实的问题，真实的行动。每一件作品，都是同学们与智能体一起想、一起做出来的回答。点开任意一件，走进它自己的小宇宙。</p>
+          </div>
+        </div>
+
+        <p class="works__note" id="sample-note" hidden>当前含「示例作品」，用于演示展示流程；正式作品将陆续上线。</p>
+
+        <div id="work-list" class="work-list" role="list"></div>
+        <noscript><p class="empty">需要开启浏览器的 JavaScript 才能显示作品列表。</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__mega" aria-hidden="true">CREATE WITH AI</div>
+    <div class="wrap foot__in">
+      <div class="foot__brand">
+        <a class="foot__logo" href="#top" aria-label="课程作品展，回到页面顶部">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <defs>
+                <linearGradient id="markGradFoot" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#63b6ff"/>
+                  <stop offset=".5" stop-color="#1f5bff"/>
+                  <stop offset="1" stop-color="#0a2463"/>
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="9" fill="url(#markGradFoot)"/>
+              <path d="M15 5.5c1.2 5.4 3.6 7.8 9 9-5.4 1.2-7.8 3.6-9 9-1.2-5.4-3.6-7.8-9-9 5.4-1.2 7.8-3.6 9-9Z" fill="#d8ff58"/>
+              <circle cx="25" cy="7.5" r="3" fill="#ff6a33"/>
+            </svg>
+          </span>
+          <span>课程作品展</span>
+        </a>
+        <p><span data-bind="school">湖南大学</span> · 《<span data-bind="courseName">AI 智能体赋能的创新创业实践</span>》</p>
+        <p class="foot__quote">“AI 是画笔，不是答案。真正的作品，来自对真实世界的观察与行动。”</p>
+      </div>
+      <p class="foot__note">静态展示 · 无投稿 / 注册 / 登录功能<br><span>© <span id="year">2026</span> 课程作品展 · 仅作课程交流</span></p>
+      <a class="foot__top" href="#top"><span>回到顶部</span><i aria-hidden="true">↑</i></a>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=20261228-1"></script>
+</body>
+</html>

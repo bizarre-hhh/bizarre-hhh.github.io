@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页美化参考集 · 8 个好看的网站</title>
+  <meta name="description" content="为课程作品展首页美化整理的 8 个网页参考：纸感编辑、作品张力、沉浸科技三种方向。">
+  <style>
+    :root{
+      --paper:#f1efe7;
+      --paper-2:#e9e6dc;
+      --card:#fbf9f4;
+      --ink:#151513;
+      --ink-2:#4f4d46;
+      --ink-3:#807d73;
+      --line:rgba(21,21,19,.14);
+      --line-strong:rgba(21,21,19,.28);
+      --orange:#ff5a24;
+      --orange-ink:#c53d10;
+      --lime:#d7ff4f;
+      --blue:#2c48ec;
+      --lav:#c9c3e8;
+      --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Songti SC","STSong","SimSun",serif;
+      --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --wrap:1240px;
+      --pad:32px;
+      --ease:cubic-bezier(.22,.8,.26,1);
+      --ease-out:cubic-bezier(.16,1,.3,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%;overflow-x:clip}
+    body{
+      margin:0;background:var(--paper);color:var(--ink);
+      font-family:var(--sans);font-size:15px;line-height:1.78;
+      -webkit-font-smoothing:antialiased;overflow-x:clip;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 88% -4%,rgba(215,255,79,.38) 0%,rgba(215,255,79,0) 66%),
+        radial-gradient(760px 480px at 2% 2%,rgba(255,192,155,.36) 0%,rgba(255,192,155,0) 68%),
+        radial-gradient(820px 600px at 96% 78%,rgba(201,195,232,.30) 0%,rgba(201,195,232,0) 70%);
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:999;pointer-events:none;
+      background:url("grain.png");opacity:.5;
+    }
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    ::selection{background:var(--lime);color:var(--ink)}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:8px}
+    .wrap{position:relative;z-index:1;width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+    /* ---------- 顶栏 ---------- */
+    .bar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(241,239,231,.84);border-bottom:1px solid rgba(21,21,19,.09);
+      -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+    }
+    .bar__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+    .bar__brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+    .bar__brand i{
+      display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;
+      background:var(--ink);color:var(--lime);font-style:normal;font-size:15px;line-height:1;
+      box-shadow:2px 2px 0 var(--orange);
+    }
+    .bar__nav{display:flex;align-items:center;gap:4px}
+    .bar__nav a{
+      padding:7px 14px;border-radius:999px;text-decoration:none;
+      font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+      transition:background .25s,color .25s;
+    }
+    .bar__nav a:hover{background:var(--ink);color:var(--paper)}
+    .bar__meta{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap}
+
+    /* ---------- 首屏 ---------- */
+    .hero{position:relative;padding:74px 0 42px;overflow:hidden}
+    .hero::before{
+      content:"";position:absolute;right:-180px;top:-140px;width:640px;height:640px;border-radius:50%;
+      border:1.5px solid rgba(21,21,19,.07);box-shadow:0 0 0 74px rgba(255,255,255,.16),0 0 0 75px rgba(21,21,19,.04);
+      pointer-events:none;z-index:0;
+    }
+    .hero__in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);gap:52px;align-items:end}
+    .kicker{
+      display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;
+      padding:7px 15px;border-radius:999px;background:var(--ink);color:var(--paper);
+      font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+    }
+    .kicker i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(215,255,79,.22)}
+    .hero h1{
+      margin:0;font-size:clamp(42px,5.6vw,76px);line-height:1.08;font-weight:900;letter-spacing:-.045em;
+    }
+    .hero h1 em{
+      position:relative;display:inline-block;margin:0 .08em;padding:0 .06em;font-style:normal;
+      font-family:var(--serif);font-weight:500;letter-spacing:-.02em;
+      background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 91%,transparent 91%);
+    }
+    .hero h1 .star{display:inline-block;margin-left:.06em;color:var(--orange);font-size:.62em;vertical-align:.2em;transform:rotate(8deg);-webkit-text-stroke:1px var(--ink)}
+    .hero__lead{margin:24px 0 0;max-width:640px;font-size:16px;line-height:1.9;color:var(--ink-2)}
+    .hero__lead b{color:var(--ink);font-weight:800}
+    .hero__side{padding-bottom:6px}
+    .note-card{
+      position:relative;padding:22px 22px 20px;border-radius:20px;background:var(--card);
+      border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+      transform:rotate(1.2deg);
+    }
+    .note-card::before{
+      content:"我的建议";position:absolute;top:-13px;left:20px;padding:2px 10px;border-radius:999px;
+      background:var(--orange);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.08em;border:1.5px solid var(--ink);
+    }
+    .note-card p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+    .note-card b{color:var(--ink);font-weight:900}
+    .note-card .refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .ref-chip{
+      display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;
+      background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    }
+    .ref-chip.is-lime{background:var(--lime);color:var(--ink)}
+    .ref-chip.is-orange{background:var(--orange);color:var(--ink)}
+
+    /* ---------- 三种方向 ---------- */
+    .dirs{padding:26px 0 22px}
+    .sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+    .sec-head h2{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.2;font-weight:900;letter-spacing:-.02em}
+    .sec-head h2 span{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.78em;color:var(--orange-ink);margin-left:8px;letter-spacing:0}
+    .sec-head p{margin:0;color:var(--ink-3);font-size:13px;max-width:520px;text-align:right}
+    .dir-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .dir{
+      position:relative;display:flex;flex-direction:column;gap:10px;
+      padding:22px 22px 20px;border-radius:22px;background:rgba(251,249,244,.78);
+      border:1.5px solid var(--line);overflow:hidden;
+      transition:transform .35s var(--ease),border-color .3s,background .3s;
+    }
+    .dir:hover{transform:translateY(-4px);border-color:var(--ink);background:var(--card)}
+    .dir::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--accent,var(--orange))}
+    .dir__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .dir__no{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-3)}
+    .dir__tag{padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:10.5px;font-weight:800;letter-spacing:.06em}
+    .dir h3{margin:2px 0 0;font-size:20px;line-height:1.3;font-weight:900;letter-spacing:-.01em}
+    .dir h3 em{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+    .dir p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2);flex:1}
+    .dir__refs{display:grid;grid-template-columns:repeat(2,max-content);gap:6px;padding-top:2px}
+    .dir__refs a{
+      display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+      background:var(--paper);border:1px solid var(--line-strong);text-decoration:none;
+      font-size:11.5px;font-weight:700;color:var(--ink);
+      transition:background .25s,border-color .25s,transform .25s var(--ease);
+    }
+    .dir__refs a:hover{background:var(--accent,var(--lime));border-color:var(--ink);transform:translateY(-2px)}
+    .dir__refs a i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+
+    /* ---------- 分组 ---------- */
+    .group{padding:46px 0 8px}
+    .group__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;border-bottom:1.5px solid var(--line-strong);padding-bottom:16px}
+    .group__kicker{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-3)}
+    .group__kicker i{width:22px;height:2px;background:var(--accent,var(--orange));display:inline-block}
+    .group__head h2{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.16;font-weight:900;letter-spacing:-.025em}
+    .group__head h2 em{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:0;color:var(--orange-ink)}
+    .group__desc{margin:0;max-width:450px;text-align:right;color:var(--ink-2);font-size:13.5px;line-height:1.8}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+
+    /* ---------- 参考卡片 ---------- */
+    .ref{
+      display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);
+      border-radius:24px;overflow:hidden;
+      transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;
+    }
+    .ref:hover{transform:translateY(-5px);border-color:var(--ink);box-shadow:8px 10px 0 rgba(21,21,19,.9)}
+    .ref__shot{position:relative;display:block;aspect-ratio:5/3;overflow:hidden;background:#ddd;border-bottom:1.5px solid var(--line)}
+    .ref__shot img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .8s var(--ease)}
+    .ref:hover .ref__shot img{transform:scale(1.028)}
+    .ref__no{
+      position:absolute;left:16px;top:16px;display:inline-grid;place-items:center;min-width:42px;height:30px;padding:0 10px;
+      border-radius:999px;background:var(--ink);color:var(--lime);border:1.5px solid var(--ink);
+      font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;
+      box-shadow:3px 3px 0 rgba(255,255,255,.65);
+    }
+    .ref__visit{
+      position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;
+      padding:8px 14px;border-radius:999px;background:var(--lime);color:var(--ink);border:1.5px solid var(--ink);
+      font-size:12px;font-weight:900;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink);
+      opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s var(--ease);
+    }
+    .ref:hover .ref__visit,.ref__shot:focus-visible .ref__visit{opacity:1;transform:none}
+    .ref__body{display:flex;flex-direction:column;gap:14px;padding:22px 24px 22px;flex:1}
+    .ref__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+    .ref__eyebrow{margin:0 0 5px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+    .ref__head h3{margin:0;font-size:24px;line-height:1.24;font-weight:900;letter-spacing:-.02em}
+    .ref__head h3 small{display:inline;margin-left:4px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;letter-spacing:0;color:var(--ink-3)}
+    .ref__url{
+      flex:none;display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:5px 11px;border-radius:999px;
+      border:1px solid var(--line-strong);text-decoration:none;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink-2);
+      transition:background .25s,color .25s,border-color .25s;white-space:nowrap;
+    }
+    .ref__url:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .ref__vibe{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+    .ref__vibe b,.ref__take>b{
+      display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:rgba(21,21,19,.07);
+      color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.04em;vertical-align:1px;
+    }
+    .ref__take{padding-top:14px;border-top:1px dashed var(--line-strong)}
+    .ref__take>b{background:var(--ink);color:var(--lime);margin-right:0;margin-bottom:8px}
+    .ref__take ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+    .ref__take li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+    .ref__take li::before{content:"✦";position:absolute;left:0;top:0;color:var(--accent,var(--orange));font-size:10px;line-height:2.35}
+    .ref__take li b{color:var(--ink);font-weight:800}
+    .ref__foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:2px}
+    .swatches{display:flex;align-items:center;gap:6px}
+    .swatches span{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(21,21,19,.28);flex:none}
+    .ref__more{
+      display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--ink);text-decoration:none;
+      border-bottom:1.5px solid var(--ink);padding-bottom:1px;white-space:nowrap;transition:color .25s,border-color .25s;
+    }
+    .ref__more:hover{color:var(--orange-ink);border-color:var(--orange-ink)}
+
+    /* ---------- 结尾 ---------- */
+    .outro{padding:54px 0 72px}
+    .outro__box{
+      position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;
+      padding:38px 40px;border-radius:28px;background:var(--ink);color:var(--paper);overflow:hidden;
+    }
+    .outro__box::before{
+      content:"";position:absolute;right:-110px;top:-150px;width:420px;height:420px;border-radius:50%;
+      background:radial-gradient(circle at 35% 35%,rgba(215,255,79,.36),rgba(44,72,236,.24) 48%,transparent 70%);
+    }
+    .outro__box::after{
+      content:"✦";position:absolute;right:34px;bottom:14px;font-size:88px;line-height:1;color:rgba(215,255,79,.16);transform:rotate(12deg);
+    }
+    .outro__box p.outro__kicker{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;line-height:1.6;color:var(--lime)}
+    .outro h2{position:relative;z-index:1;margin:0 0 14px;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:900;letter-spacing:-.03em}
+    .outro h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--lime);letter-spacing:0}
+    .outro__box p{position:relative;z-index:1;margin:0;color:rgba(243,241,233,.72);font-size:14px;line-height:1.85}
+    .outro__box p b{color:var(--paper);font-weight:800}
+    .picks{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+    .pick{
+      display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:16px;
+      background:rgba(243,241,233,.07);border:1px solid rgba(243,241,233,.13);
+      transition:background .25s,transform .3s var(--ease);
+    }
+    .pick:hover{background:rgba(243,241,233,.13);transform:translateX(4px)}
+    .pick__no{
+      display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;flex:none;
+      background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:800;
+    }
+    .pick:first-child .pick__no{background:var(--lime)}
+    .pick b{display:block;font-size:14px;font-weight:900;line-height:1.4}
+    .pick span{display:block;font-size:12.5px;color:rgba(243,241,233,.66);line-height:1.6}
+    .next{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+      margin-top:22px;padding-top:20px;border-top:1px solid rgba(243,241,233,.16);
+    }
+    .next p{margin:0;font-size:13px;color:rgba(243,241,233,.66)}
+    .next p b{color:var(--lime)}
+    .next a{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;text-decoration:none;
+      background:var(--lime);color:var(--ink);font-size:13px;font-weight:900;border:1.5px solid var(--lime);
+      transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;
+    }
+    .next a:hover{background:transparent;color:var(--lime);transform:translateY(-2px)}
+    .outro__box .next{grid-column:1/-1;position:relative;z-index:1;margin-top:2px}
+    .fine{margin:20px auto 0;max-width:860px;text-align:center;font-size:12px;line-height:1.85;color:var(--ink-2)}
+
+    /* ---------- 动效 ---------- */
+    .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) both,transform .8s var(--ease-out) both;transition-delay:var(--d,0s)}
+    .js .reveal.is-in{opacity:1;transform:none}
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width:1040px){
+      .hero__in{grid-template-columns:1fr;gap:30px}
+      .hero__side{max-width:460px}
+      .dir-grid{grid-template-columns:1fr;gap:12px}
+      .dir{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);column-gap:20px;align-items:start}
+      .dir__top{grid-column:1/-1}
+      .dir h3{grid-column:1}
+      .dir p{grid-column:2;grid-row:2 / span 2}
+      .dir__refs{grid-column:1}
+      .outro__box{grid-template-columns:1fr;gap:26px}
+    }
+    @media (max-width:900px){
+      .bar__meta{display:none}
+      .sec-head,.group__head{align-items:flex-start;flex-direction:column;gap:8px}
+      .sec-head p,.group__desc{text-align:left;max-width:620px}
+      .cards{grid-template-columns:1fr}
+    }
+    @media (max-width:680px){
+      :root{--pad:18px}
+      .bar__nav{display:none}
+      .hero{padding-top:48px}
+      .hero h1{font-size:clamp(38px,10.5vw,56px)}
+      .dir{display:flex}
+      .outro__box{padding:28px 22px;border-radius:22px}
+      .ref__body{padding:18px 18px 20px}
+      .ref__head h3{font-size:21px}
+      .ref__visit{opacity:1;transform:none}
+      .ref:hover{box-shadow:5px 6px 0 rgba(21,21,19,.9)}
+    }
+    @media (max-width:520px){
+      .ref__head{flex-direction:column;gap:10px}
+      .ref__url{margin-top:0}
+      .fine{text-align:left}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.001ms!important;animation-duration:.001ms!important}
+      .js .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar__in">
+      <a class="bar__brand" href="#top"><i>✦</i>首页美化 · 参考集</a>
+      <nav class="bar__nav" aria-label="页面导航">
+        <a href="#dirs">三种方向</a>
+        <a href="#paper">纸上展厅</a>
+        <a href="#work">作品主角</a>
+        <a href="#tech">沉浸科技</a>
+        <a href="#advice">怎么选</a>
+      </nav>
+      <span class="bar__meta">8 REFS · 2026.12.27</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero__in">
+        <div>
+          <p class="kicker"><i></i>VISUAL REFERENCES · 桌面端实拍</p>
+          <h1>先看 8 个<br><em>好看</em>的网站<span class="star">✦</span></h1>
+          <p class="hero__lead">不必都像现在的首页。下面 8 个站点分成三种气质：<b>纸感编辑</b>、<b>作品张力</b>、<b>沉浸科技</b>——每一张都写了「好看在哪」和「可以借到你的首页」，方便你直接挑编号。</p>
+        </div>
+        <aside class="hero__side">
+          <div class="note-card">
+            <p>首屏最推荐：<b>用 03 的展览拼贴做右侧主视觉，保留 01 的纸感与克制，再借 07 的干净科技感收尾。</b></p>
+            <div class="refs">
+              <a class="ref-chip is-lime" href="#ref-03">03 WALTON</a>
+              <a class="ref-chip" href="#ref-01">01 ANTHROPIC</a>
+              <a class="ref-chip is-orange" href="#ref-07">07 LUSION</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dirs" id="dirs">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>三种可走的方向<span>three directions</span></h2>
+          <p>三种方向不是单选题，也可以混搭：方向定骨架，参考定细节。</p>
+        </div>
+        <div class="dir-grid">
+          <article class="dir reveal" style="--accent:#ff5a24;--d:.02s">
+            <div class="dir__top"><span class="dir__no">DIRECTION 01</span><span class="dir__tag">最自然</span></div>
+            <h3>纸上展厅<em>Editorial / Museum</em></h3>
+            <p>把首页当成一期展览海报或画册封面：保留米白纸感与墨黑大字，用更克制的配色、更讲究的留白，把四件作品以拼贴方式放进首屏。最贴近你现在的底子。</p>
+            <div class="dir__refs">
+              <a href="#ref-01"><i>01</i> Anthropic</a>
+              <a href="#ref-02"><i>02</i> Justfont</a>
+              <a href="#ref-03"><i>03</i> Walton</a>
+              <a href="#ref-04"><i>04</i> UCCA</a>
+            </div>
+          </article>
+          <article class="dir reveal" style="--accent:#b9ef38;--d:.08s">
+            <div class="dir__top"><span class="dir__no">DIRECTION 02</span><span class="dir__tag">最年轻</span></div>
+            <h3>作品即主角<em>Work-first / Creative School</em></h3>
+            <p>减少“解释性”的药丸标签，让真实作品封面和截图成为主角。高饱和色、粗字块、拼贴网格，做出设计节或创意学院的年轻冲击力，最有“学生作品展”的现场感。</p>
+            <div class="dir__refs">
+              <a href="#ref-05"><i>05</i> Indego Design</a>
+              <a href="#ref-06"><i>06</i> Chande Bootcamp</a>
+            </div>
+          </article>
+          <article class="dir reveal" style="--accent:#2c48ec;--d:.14s">
+            <div class="dir__top"><span class="dir__no">DIRECTION 03</span><span class="dir__tag">最记忆点</span></div>
+            <h3>沉浸式入口<em>Immersive / Cinematic</em></h3>
+            <p>把“智能体”做成一个真正的视觉焦点：干净的留白、一个会缓慢转动的星芒或一片会呼吸的光影场景，文案减到最少。最抓人，但也最考验动效性能与降级方案。</p>
+            <div class="dir__refs">
+              <a href="#ref-07"><i>07</i> Lusion</a>
+              <a href="#ref-08"><i>08</i> Gladeye</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 纸感编辑 ========== -->
+    <section class="group" id="paper" style="--accent:#ff5a24">
+      <div class="wrap">
+        <div class="group__head reveal">
+          <div>
+            <p class="group__kicker"><i></i>GROUP A · 纸感 · 编辑 · 人文</p>
+            <h2>纸上展厅 <em>quiet, warm, editorial</em></h2>
+          </div>
+          <p class="group__desc">关键词是「克制」：底色不超过三种，大字有轻重对比，作品以展览画册的方式被“编排”，而不是被“介绍”。</p>
+        </div>
+
+        <div class="cards">
+          <!-- 01 Anthropic -->
+          <article class="ref reveal" id="ref-01" style="--accent:#d97757;--d:.02s">
+            <a class="ref__shot" href="https://www.anthropic.com/" target="_blank" rel="noopener" aria-label="打开 Anthropic 官网">
+              <img src="shots/anthropic.jpg" alt="Anthropic 官网首页截图：奶油纸底上的大字排版" loading="lazy">
+              <span class="ref__no">REF 01</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">AI 研究 · 编辑排版 · 纸感</p>
+                  <h3>Anthropic</h3>
+                </div>
+                <a class="ref__url" href="https://www.anthropic.com/" target="_blank" rel="noopener">anthropic.com ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>奶油纸底上，用超大字号把粗无衬线与优雅衬线放进同一段话里；没有花哨装饰，却显得克制、温和、有智识感。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>标题不必一直“喊”：<b>粗黑体 + 宋体/衬线混排</b>，更有思考感。</li>
+                  <li>奶油底、墨黑字、一个暖色点缀，<b>三种颜色就够</b>。</li>
+                  <li>大留白和清晰的字号层级，比堆叠装饰更显高级。</li>
+                  <li>少量手绘或产品图调节节奏，而不是满屏标签。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#f0eee6" title="#F0EEE6"></span>
+                  <span style="background:#191919" title="#191919"></span>
+                  <span style="background:#d97757" title="#D97757"></span>
+                  <span style="background:#6a6b5d" title="#6A6B5D"></span>
+                </div>
+                <a class="ref__more" href="https://www.anthropic.com/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Justfont -->
+          <article class="ref reveal" id="ref-02" style="--accent:#69a97e;--d:.06s">
+            <a class="ref__shot" href="https://www.justfont.com/" target="_blank" rel="noopener" aria-label="打开 Justfont 官网">
+              <img src="shots/justfont.jpg" alt="Justfont 官网首页截图：方格纸、竖排汉字与城市线稿" loading="lazy">
+              <span class="ref__no">REF 02</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">汉字设计 · 竖排 · 线稿插画</p>
+                  <h3>Justfont</h3>
+                </div>
+                <a class="ref__url" href="https://www.justfont.com/" target="_blank" rel="noopener">justfont.com ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>方格纸、竖排汉字、贯穿底部的城市细线稿，只用一点薄荷绿。安静、克制，但一眼就能记住。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>右侧或角落放一组<b>竖排短句</b>（如“让想法发生”），立刻有东方编辑感。</li>
+                  <li>把“灵感 / 校园 / 智能体”做成<b>定制细线稿插画</b>，成为本站独有的视觉资产。</li>
+                  <li>细网格 + 单色系，统一目前偏散的背景色块与光晕。</li>
+                  <li>大字未必要最粗：<b>字号、字距和留白</b>本身就是张力。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#f4f6f2" title="#F4F6F2"></span>
+                  <span style="background:#2f3a33" title="#2F3A33"></span>
+                  <span style="background:#a9c7ad" title="#A9C7AD"></span>
+                  <span style="background:#d9dfd8" title="#D9DFD8"></span>
+                </div>
+                <a class="ref__more" href="https://www.justfont.com/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Walton -->
+          <article class="ref reveal" id="ref-03" style="--accent:#d6a243;--d:.02s">
+            <a class="ref__shot" href="https://opportunity.waltonfamilyfoundation.org/" target="_blank" rel="noopener" aria-label="打开 Where Opportunity Takes Root 网站">
+              <img src="shots/walton.jpg" alt="Where Opportunity Takes Root 首页截图：巨型衬线字与照片卡片拼贴" loading="lazy">
+              <span class="ref__no">REF 03</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">编辑设计 · 字体主导 · 作品拼贴</p>
+                  <h3>Where Opportunity<br>Takes Root <small>Walton</small></h3>
+                </div>
+                <a class="ref__url" href="https://opportunity.waltonfamilyfoundation.org/" target="_blank" rel="noopener">opportunity.walton… ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>在有纸纹的米白底上，巨型衬线字被几张照片卡片“穿叠”；全页几乎只有黑、纸白和三个小色块。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>把右侧的“说明图”升级成<b>展览拼贴</b>：大字 + 4 件作品封面/截图错落摆放。</li>
+                  <li>用<b>真实作品图</b>代替 4 个文字药丸，让人一眼看到学生做了什么。</li>
+                  <li>纸纹 + 高反差衬线大字，正是“课程作品展”的<b>展览画册气质</b>。</li>
+                  <li>小色块与小标记只做点睛，不抢主体。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#f1ede4" title="#F1EDE4"></span>
+                  <span style="background:#101010" title="#101010"></span>
+                  <span style="background:#d6a243" title="#D6A243"></span>
+                  <span style="background:#5f8a4b" title="#5F8A4B"></span>
+                  <span style="background:#2d5f9a" title="#2D5F9A"></span>
+                </div>
+                <a class="ref__more" href="https://opportunity.waltonfamilyfoundation.org/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 UCCA -->
+          <article class="ref reveal" id="ref-04" style="--accent:#b8b9ff;--d:.06s">
+            <a class="ref__shot" href="https://ucca.org.cn/" target="_blank" rel="noopener" aria-label="打开 UCCA 尤伦斯当代艺术中心官网">
+              <img src="shots/ucca.jpg" alt="UCCA 官网首页截图：全幅展览现场大图与淡紫色展览标题" loading="lazy">
+              <span class="ref__no">REF 04</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">美术馆 · 全幅大图 · 中英混排</p>
+                  <h3>UCCA <small>尤伦斯当代艺术中心</small></h3>
+                </div>
+                <a class="ref__url" href="https://ucca.org.cn/" target="_blank" rel="noopener">ucca.org.cn ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>顶部是极细的白底导航，下面一整幅展览现场；黑底上再压一组淡紫色大字，几乎把整个屏幕让给了作品。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>首屏可以更“展览”：用一张有氛围的主视觉，或四件作品合成的<b>拼贴大图</b>。</li>
+                  <li>中文主标题不一定是黑色，可从主视觉里取一个<b>低饱和亮色</b>。</li>
+                  <li>日期、课程名、教师等信息做成<b>小字号次级信息</b>，衬托主标题。</li>
+                  <li>导航越轻，首屏越像作品本身。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#f7f6f3" title="#F7F6F3"></span>
+                  <span style="background:#0a0a0a" title="#0A0A0A"></span>
+                  <span style="background:#b8b9ff" title="#B8B9FF"></span>
+                  <span style="background:#d9d9e8" title="#D9D9E8"></span>
+                  <span style="background:#ec4b2c" title="#EC4B2C"></span>
+                </div>
+                <a class="ref__more" href="https://ucca.org.cn/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 作品张力 ========== -->
+    <section class="group" id="work" style="--accent:#ff6a13">
+      <div class="wrap">
+        <div class="group__head reveal">
+          <div>
+            <p class="group__kicker"><i></i>GROUP B · 作品 · 色块 · 年轻能量</p>
+            <h2>作品即主角 <em>bold, loud, work-first</em></h2>
+          </div>
+          <p class="group__desc">如果觉得当前版本“太乖、太像模板”，这两个站点能给到最直接的冲击力：大字、亮色、真实作品，一眼就是设计系学生做的展。</p>
+        </div>
+
+        <div class="cards">
+          <!-- 05 Indego -->
+          <article class="ref reveal" id="ref-05" style="--accent:#ff6a13;--d:.02s">
+            <a class="ref__shot" href="https://indegodesign.com/" target="_blank" rel="noopener" aria-label="打开 Indego Design 官网">
+              <img src="shots/indego.jpg" alt="Indego Design 官网首页截图：黑底上的橙色作品拼贴" loading="lazy">
+              <span class="ref__no">REF 05</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">作品集 · 高饱和 · 编辑拼贴</p>
+                  <h3>Indego Design <small>Macao</small></h3>
+                </div>
+                <a class="ref__url" href="https://indegodesign.com/" target="_blank" rel="noopener">indegodesign.com ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>纯黑画布上直接铺满高饱和橙色作品拼贴，大小不一、满版出血，像把工作室的作品墙搬进了浏览器。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>让真实作品当主角：<b>不同尺寸的封面/截图拼贴</b>，比统一大小的圆角卡片更有生命力。</li>
+                  <li>黑 + 橙的高对比，可用在滚到“作品区”时的<b>转场与标题底色</b>。</li>
+                  <li>说明文字小、少、贴边，留白交给作品自己。</li>
+                  <li>四件作品不必排得整整齐齐，<b>错落感</b>才像真实现场。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#050505" title="#050505"></span>
+                  <span style="background:#ff6a13" title="#FF6A13"></span>
+                  <span style="background:#f4efe6" title="#F4EFE6"></span>
+                  <span style="background:#e8c9a0" title="#E8C9A0"></span>
+                  <span style="background:#7c3aed" title="#7C3AED"></span>
+                </div>
+                <a class="ref__more" href="https://indegodesign.com/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Chande -->
+          <article class="ref reveal" id="ref-06" style="--accent:#69e52e;--d:.06s">
+            <a class="ref__shot" href="https://chandebootcamp.com/" target="_blank" rel="noopener" aria-label="打开 Chande Bootcamp 2026 官网">
+              <img src="shots/chande.jpg" alt="Chande Bootcamp 2026 首页截图：米白底、粗黑大字、荧光绿网格与人物照片方块" loading="lazy">
+              <span class="ref__no">REF 06</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">创意学院 · 酸性绿 · 粗野字块</p>
+                  <h3>Chande Bootcamp <small>’26</small></h3>
+                </div>
+                <a class="ref__url" href="https://chandebootcamp.com/" target="_blank" rel="noopener">chandebootcamp.com ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>米白底 + 超粗压缩黑字 + 荧光绿像素网格 + 人物照片方块，像一张会动的设计训练营招生海报。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>如果想更年轻、更有“学生作品展”的现场感，<b>这个方向最直接</b>。</li>
+                  <li>超粗字块集中在左下或右下形成<b>海报重心</b>，其他区域保持空。</li>
+                  <li>荧光色只放在像素块/高亮条上，既有能量又不刺眼。</li>
+                  <li>四件作品可做成<b>四宫格封面墙</b>，hover 放大并切换项目名与小组信息。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#e9e9df" title="#E9E9DF"></span>
+                  <span style="background:#69e52e" title="#69E52E"></span>
+                  <span style="background:#0c0c0c" title="#0C0C0C"></span>
+                  <span style="background:#1d4b31" title="#1D4B31"></span>
+                  <span style="background:#f0a91f" title="#F0A91F"></span>
+                </div>
+                <a class="ref__more" href="https://chandebootcamp.com/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 沉浸科技 ========== -->
+    <section class="group" id="tech" style="--accent:#2c48ec">
+      <div class="wrap">
+        <div class="group__head reveal">
+          <div>
+            <p class="group__kicker"><i></i>GROUP C · 3D · 留白 · 电影感</p>
+            <h2>沉浸式入口 <em>focused, spatial, cinematic</em></h2>
+          </div>
+          <p class="group__desc">适合把“AI 智能体”从概念图变成真正的主角。共同点是：视觉焦点只有一个，文案很短，动效克制但精细。</p>
+        </div>
+
+        <div class="cards">
+          <!-- 07 Lusion -->
+          <article class="ref reveal" id="ref-07" style="--accent:#1a35ff;--d:.02s">
+            <a class="ref__shot" href="https://lusion.co/" target="_blank" rel="noopener" aria-label="打开 Lusion 官网">
+              <img src="shots/lusion.jpg" alt="Lusion 官网首页截图：灰色底、大标题与钴蓝色 3D 主视觉" loading="lazy">
+              <span class="ref__no">REF 07</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">创意科技 · 3D 主视觉 · 大留白</p>
+                  <h3>Lusion</h3>
+                </div>
+                <a class="ref__url" href="https://lusion.co/" target="_blank" rel="noopener">lusion.co ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>灰白底、克制的无衬线标题，加一块饱和钴蓝的 3D 主视觉；四周大量留白，只用小“+”和滚动提示点出节奏。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>右侧只留<b>一个视觉锚点</b>：把“智能体核心”做成有体积感、会缓慢转动的蓝紫星芒或球体。</li>
+                  <li>去掉环绕的药丸标签；作品名可以放到下方，或 hover 时才出现。</li>
+                  <li><b>一个实心主按钮 + 一个文字链接</b>就够，不要三个 CTA 抢注意力。</li>
+                  <li>极小的“+ / 刻度 / SCROLL”作为细节，科技感来自克制而非堆满。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#e6e7ef" title="#E6E7EF"></span>
+                  <span style="background:#0a0a0c" title="#0A0A0C"></span>
+                  <span style="background:#0b2bff" title="#0B2BFF"></span>
+                  <span style="background:#7f83ff" title="#7F83FF"></span>
+                  <span style="background:#b9bcc7" title="#B9BCC7"></span>
+                </div>
+                <a class="ref__more" href="https://lusion.co/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 Gladeye -->
+          <article class="ref reveal" id="ref-08" style="--accent:#9b62c9;--d:.06s">
+            <a class="ref__shot" href="https://www.gladeye.com/" target="_blank" rel="noopener" aria-label="打开 Gladeye 官网">
+              <img src="shots/gladeye.jpg" alt="Gladeye 官网首页截图：深色花园粒子背景上的白色衬线标题" loading="lazy">
+              <span class="ref__no">REF 08</span>
+              <span class="ref__visit">打开原站 ↗</span>
+            </a>
+            <div class="ref__body">
+              <div class="ref__head">
+                <div>
+                  <p class="ref__eyebrow">沉浸体验 · 电影感 · 衬线斜体</p>
+                  <h3>Gladeye</h3>
+                </div>
+                <a class="ref__url" href="https://www.gladeye.com/" target="_blank" rel="noopener">gladeye.com ↗</a>
+              </div>
+              <p class="ref__vibe"><b>好看在哪</b>深色花园粒子背景，中央是白色衬线标题，下方只留小胶囊按钮与声音开关；像一部电影的片头。</p>
+              <div class="ref__take">
+                <b>借到你的首页</b>
+                <ul>
+                  <li>如果想把首页做成“走进展览”的体验，可用<b>全屏氛围动态背景</b>做开场，3 秒足够。</li>
+                  <li><b>衬线斜体 + 小号无衬线大写</b>，是非常高级的英文字体搭配。</li>
+                  <li>声音或动态开关能增加仪式感，但必须<b>默认静音、可关闭</b>。</li>
+                  <li>深色适合做首屏到下一屏的<b>转场</b>，不一定要整页都用。</li>
+                </ul>
+              </div>
+              <div class="ref__foot">
+                <div class="swatches" aria-label="页面配色">
+                  <span style="background:#08120b" title="#08120B"></span>
+                  <span style="background:#f3f0df" title="#F3F0DF"></span>
+                  <span style="background:#d86a3a" title="#D86A3A"></span>
+                  <span style="background:#9b62c9" title="#9B62C9"></span>
+                  <span style="background:#e08ca6" title="#E08CA6"></span>
+                </div>
+                <a class="ref__more" href="https://www.gladeye.com/" target="_blank" rel="noopener">打开原站看看 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 建议 ========== -->
+    <section class="outro" id="advice">
+      <div class="wrap">
+        <div class="outro__box reveal">
+          <div>
+            <p class="outro__kicker">HOW TO CHOOSE · 如果只选三个</p>
+            <h2>先定骨架，<br>再挑<em>细节</em>。</h2>
+            <p>你现在这版已经有很好的底子：<b>纸感底色、黑体大字、橘色与荧光绿的记忆点</b>。真正拖后腿的是右侧信息太满、颜色与装饰互相抢戏。我的建议是保留纸感，用 <b>03</b> 的拼贴思路改造右侧，再用 <b>07</b> 的留白与克制收干净——<b>01</b> 负责字体气质，<b>06</b> 可以在作品区或滚动转场时用来提神。</p>
+          </div>
+          <div class="picks">
+            <div class="pick">
+              <span class="pick__no">03</span>
+              <div><b>Walton · 右侧改成“展览拼贴”</b><span>巨型标题 + 四件作品封面错落穿叠，取代说明图与药丸标签。</span></div>
+            </div>
+            <div class="pick">
+              <span class="pick__no">07</span>
+              <div><b>Lusion · 一个焦点的科技感</b><span>把蓝色星芒做成会呼吸的立体主角，去掉多余装饰，留白说话。</span></div>
+            </div>
+            <div class="pick">
+              <span class="pick__no">06</span>
+              <div><b>Chande · 作品区的年轻能量</b><span>四宫格封面墙 + 荧光绿高亮，让“学生作品展”的现场感更强。</span></div>
+            </div>
+          </div>
+          <div class="next">
+            <p>下一步不用写长需求：<b>直接报编号</b>即可，例如「按 03 的排版 + 07 的右侧主视觉来改」，或「我喜欢 02 和 06，想要暖一点」。</p>
+            <a href="#top">回到顶部，重新挑一遍 <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+        <p class="fine">截图均于 2026-12-27 从各网站实时访问截取，仅作设计方向交流与内部参考；页面版权与视觉版权归原网站所有。<br>部分海外站点访问速度受网络环境影响；实际改造时会全部用本地 HTML / CSS / SVG 实现，不依赖这些站点。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('is-in'); }); return; }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+      els.forEach(function(el){ io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

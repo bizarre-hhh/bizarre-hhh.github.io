@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页配图候选 · 审核版 · 课程作品展</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --paper:#f2f4ed; --paper-2:#e4eae1; --card:#fcfbf7; --ink:#161614; --ink-2:#4d4f49; --ink-3:#676b63;
+  --line:rgba(22,22,20,.15); --line-strong:rgba(22,22,20,.34);
+  --orange:#ff5a24; --orange-ink:#e24715; --orange-text:#b4350c; --blue:#2c48ec; --lime:#d7ff4f; --lime-d:#bfe83a; --butter:#ffd86b; --cream:#f8f5ea;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --mono:"Cascadia Mono","Cascadia Code","SFMono-Regular","Consolas","Liberation Mono",monospace;
+  --num:"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.wrap{width:min(1280px,100% - 64px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:60;background:rgba(242,244,237,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1.5px solid var(--line)}
+.top__in{display:flex;align-items:center;gap:14px;min-height:66px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand__mark{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;place-items:center;flex:none}
+.brand__mark svg{width:24px;height:24px}
+.brand__txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand__txt b{font-size:14.5px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.brand__txt i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.top__note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);margin-left:6px;padding-left:14px;border-left:1.5px solid var(--line);white-space:nowrap}
+.top__links{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.top__link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line-strong);white-space:nowrap;transition:.2s var(--ease)}
+.top__link:hover{border-color:var(--ink);background:var(--card)}
+.top__link--dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.top__link--dark:hover{background:#262622;color:var(--paper)}
+
+/* ---------- intro ---------- */
+.intro{position:relative;overflow:hidden;padding:64px 0 46px;background:
+  radial-gradient(680px 460px at 92% 0%,rgba(215,255,79,.5) 0%,rgba(215,255,79,0) 70%),
+  radial-gradient(560px 420px at -4% 8%,rgba(255,201,178,.55) 0%,rgba(255,201,178,0) 70%),
+  radial-gradient(540px 420px at 78% 100%,rgba(199,215,255,.6) 0%,rgba(199,215,255,0) 72%)}
+.intro::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(22,22,20,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,20,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 55% 70% at 85% 30%,#000,transparent 72%);mask-image:radial-gradient(ellipse 55% 70% at 85% 30%,#000,transparent 72%)}
+.intro .wrap{position:relative}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 20px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.17em;color:var(--ink-2);text-transform:uppercase}
+.kick>*{white-space:nowrap}
+.kick i{width:34px;height:1.5px;background:var(--ink);opacity:.35}
+.kick b{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 11px;font-size:10px;letter-spacing:.12em}
+.kick b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.intro h1{margin:0;font-weight:900;font-size:clamp(40px,5.6vw,76px);line-height:1.06;letter-spacing:-.035em;max-width:15em}
+.intro h1 em{font-style:normal;font-family:var(--serif);font-weight:900;color:var(--orange-ink);position:relative;white-space:nowrap}
+.intro h1 mark{background:linear-gradient(180deg,transparent 70%,var(--lime) 70%,var(--lime) 94%,transparent 94%);color:inherit;padding:0 .04em}
+.intro__lead{margin:22px 0 0;max-width:47em;font-size:clamp(15px,1.25vw,17px);line-height:1.9;color:var(--ink-2);text-wrap:pretty}
+.intro__lead b{color:var(--ink);font-weight:800}
+.intro__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:end;margin-top:34px}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:16px 0 0;border-top:1.5px solid var(--ink)}
+.stats li{display:flex;flex-direction:column;gap:1px;padding:0 18px;border-left:1.5px solid var(--line)}
+.stats li:first-child{padding-left:0;border-left:0}
+.stats b{font-family:var(--num);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.01em}
+.stats b small{font-family:var(--sans);font-size:13px;font-weight:800;margin-left:2px}
+.stats span{font-size:11.5px;color:var(--ink-3);letter-spacing:.07em;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(252,251,247,.78);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.steps i{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;background:var(--ink);color:var(--lime);border-radius:8px;padding:2px 7px;margin-top:2px;flex:none}
+.steps p{margin:0;font-size:13px;line-height:1.65;color:var(--ink-2)}
+.steps b{color:var(--ink);font-weight:800}
+
+/* ---------- sections ---------- */
+.sec{padding:54px 0 10px}
+.sec--pool{padding-top:38px}
+.sec-label{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase;line-height:1.4}
+.sec-label b{background:var(--ink);color:var(--lime);border-radius:6px;padding:1px 7px;font-size:10.5px;letter-spacing:.08em}
+.sec-label i{flex:1;height:1.5px;background:var(--line);max-width:220px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 30px;margin:14px 0 22px}
+.sec-head h2{margin:0;font-weight:900;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-.02em}
+.sec-head h2 em{font-style:normal;font-family:var(--serif);color:var(--orange-ink);font-weight:900}
+.sec-head p{margin:0;max-width:35em;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.sec-head p b{color:var(--ink)}
+
+/* ---------- mock hero ---------- */
+.mock-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.mock-tab{display:flex;align-items:center;gap:11px;text-align:left;background:var(--card);border:1.5px solid var(--line-strong);border-radius:14px;padding:9px 15px 9px 10px;cursor:pointer;transition:.2s var(--ease)}
+.mock-tab:hover{border-color:var(--ink);transform:translateY(-2px)}
+.mock-tab i{font-style:normal;font-family:var(--num);font-weight:800;font-size:17px;width:32px;height:32px;border-radius:9px;background:var(--paper-2);display:grid;place-items:center;flex:none;transition:.2s}
+.mock-tab span{display:flex;flex-direction:column;line-height:1.3}
+.mock-tab b{font-size:13px;font-weight:800;white-space:nowrap}
+.mock-tab small{font-size:10.5px;color:var(--ink-3);white-space:nowrap;letter-spacing:.02em}
+.mock-tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:4px 4px 0 var(--orange)}
+.mock-tab[aria-selected="true"] i{background:var(--lime);color:var(--ink)}
+.mock-tab[aria-selected="true"] small{color:#b9b8ae}
+
+.mock-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center;gap:20px 24px;padding:46px 42px 42px 46px;border:1.5px solid var(--ink);border-radius:28px;box-shadow:9px 9px 0 var(--ink);background:
+  radial-gradient(480px 400px at 86% 24%,rgba(212,241,166,.92) 0%,rgba(212,241,166,0) 68%),
+  radial-gradient(460px 380px at 104% 98%,rgba(199,215,255,.92) 0%,rgba(199,215,255,0) 68%),
+  radial-gradient(420px 360px at -2% 0%,rgba(255,224,204,.9) 0%,rgba(255,224,204,0) 68%),
+  linear-gradient(180deg,#f7f8f3 0%,#eef3ea 100%)}
+.mock-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(22,22,20,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,20,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 42% 62% at 78% 52%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse 42% 62% at 78% 52%,#000 0%,transparent 72%)}
+.mock-copy{position:relative;z-index:3;min-width:0}
+.mock-eye{display:flex;align-items:center;flex-wrap:wrap;gap:8px 11px;margin:0 0 20px}
+.mock-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;letter-spacing:.09em;white-space:nowrap}
+.mock-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.mock-eyetxt{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
+.mock-title{font-weight:900;font-size:clamp(34px,4.3vw,60px);line-height:1;letter-spacing:-.035em;display:grid;gap:.03em;justify-items:start}
+.mock-title>span{display:flex;align-items:center;gap:.07em;white-space:nowrap}
+.mock-title>span>i{font-style:normal;font-weight:400;font-size:.36em;line-height:1;color:var(--orange);align-self:flex-start;margin-top:.2em}
+.mock-title__mid{font-family:var(--serif);font-weight:900;color:var(--orange-ink);font-size:.72em;line-height:1.2;letter-spacing:.025em;gap:.2em;padding-left:.78em;margin:.03em 0}
+.mock-title__mid em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:.235em;letter-spacing:.03em;color:var(--ink-2);transform:translateY(.28em)}
+.mock-title__tail b{font-weight:900;padding:0 .05em .06em;margin-left:-.05em;background:linear-gradient(180deg,transparent 72%,var(--lime) 72%,var(--lime) 93%,transparent 93%)}
+.mock-lead{margin:20px 0 0;max-width:27em;font-size:13.5px;line-height:1.88;color:var(--ink-2)}
+.mock-actions{display:flex;align-items:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.mock-btn{display:inline-flex;align-items:center;gap:10px;padding:6px 7px 6px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;letter-spacing:.05em;box-shadow:4px 4px 0 var(--orange);white-space:nowrap}
+.mock-btn i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:13px}
+.mock-link{font-size:12.5px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:2px;white-space:nowrap}
+
+.mock-stage{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:1/1;z-index:2}
+.mock-stage::before{content:"";position:absolute;inset:4% 0 2% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0) 74%);filter:blur(6px);z-index:-1}
+.mock-orbit{position:absolute;left:-8%;top:20%;width:116%;height:62%;border:1.6px dashed rgba(22,22,20,.3);border-radius:50%;transform:rotate(-16deg)}
+.mock-disc{position:absolute;left:11%;top:11%;width:78%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#dbe3ff;box-shadow:10px 11px 0 var(--ink);z-index:1}
+.mock-disc::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 0 0 26px rgba(22,22,20,.05);pointer-events:none}
+.mock-img{width:100%;height:100%;object-fit:cover;object-position:62% 48%;transition:opacity .22s ease}
+.mock-prompt{position:absolute;left:-3%;top:1%;width:68%;z-index:5;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:9px 13px 10px;transform:rotate(-2.4deg)}
+.mock-prompt__bar{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-3);white-space:nowrap;overflow:hidden}
+.mock-prompt__bar i{font-style:normal;letter-spacing:2px;color:var(--orange);font-size:10px}
+.mock-prompt p{margin:4px 0 0;font-size:12.5px;font-weight:800;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-status{position:absolute;left:15%;top:24.5%;z-index:6;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 13px 5px 11px;white-space:nowrap;box-shadow:0 4px 12px rgba(22,22,20,.22)}
+.mock-status i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(215,255,79,.22)}
+.mock-status span{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.13em;color:var(--lime)}
+.mock-status b{font-size:10.5px;font-weight:600;letter-spacing:.05em;color:#e9e7dd}
+.mock-output{position:absolute;right:-1%;bottom:3%;z-index:6;display:flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 15px 6px 7px;box-shadow:0 5px 16px rgba(22,22,20,.24);white-space:nowrap}
+.mock-output__ico{width:29px;height:29px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:14px}
+.mock-output span:last-child{display:flex;flex-direction:column;line-height:1.25}
+.mock-output small{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.16em;color:#a9a79e}
+.mock-output b{font-size:11px;font-weight:700}
+.mock-star{position:absolute;font-style:normal;line-height:1;z-index:4}
+.mock-star--1{right:2%;top:4%;font-size:34px;color:var(--orange);text-shadow:1.5px 1.5px 0 var(--ink);transform:rotate(12deg)}
+.mock-star--2{left:0;bottom:9%;font-size:26px;color:var(--blue);transform:rotate(-10deg)}
+.mock-caption{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:16px 2px 0;font-size:12.5px;color:var(--ink-2)}
+.mock-caption b{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;background:var(--lime);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;color:var(--ink);white-space:nowrap}
+.mock-note{margin:8px 2px 0;font-size:11.5px;color:var(--ink-3)}
+
+/* ---------- filters + grid ---------- */
+.pool-bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:6px 0 20px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.18s var(--ease)}
+.chip b{font-family:var(--num);font-size:11.5px;font-weight:700;opacity:.6}
+.chip:hover{background:rgba(252,251,247,.9);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip--pick{border-style:dashed;margin-left:auto}
+.chip--pick[aria-pressed="true"]{background:var(--orange-ink);border-style:solid;border-color:var(--orange-ink)}
+.pool-count{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink-3);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;align-items:stretch}
+.card{display:flex;flex-direction:column;background:var(--card);border:1.5px solid rgba(22,22,20,.22);border-radius:18px;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:5px 6px 0 rgba(22,22,20,.9)}
+.card.is-picked{border-color:var(--ink);box-shadow:5px 6px 0 var(--orange)}
+.card__media{position:relative;aspect-ratio:4/3;background:var(--paper-2);overflow:hidden;cursor:zoom-in}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .card__media img{transform:scale(1.035)}
+.card__badges{position:absolute;left:10px;top:10px;right:10px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:.03em;white-space:nowrap;backdrop-filter:blur(6px)}
+.badge--no{background:var(--ink);color:var(--lime);font-family:var(--num);font-size:12px;letter-spacing:.02em;padding:3px 9px}
+.badge--tier{background:var(--lime);color:var(--ink);border:1.5px solid var(--ink)}
+.badge--tier[data-tier="2"]{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.badge--tier[data-tier="3"]{background:rgba(252,251,247,.86);color:var(--ink-2);border:1.5px solid rgba(22,22,20,.35);font-weight:700}
+.badge--cat{margin-left:auto;background:rgba(22,22,20,.78);color:var(--paper);font-weight:700;letter-spacing:.05em}
+.badge--picked{position:absolute;right:10px;bottom:10px;background:var(--orange);color:#fff;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.card__zoom{position:absolute;right:10px;bottom:10px;background:rgba(22,22,20,.72);color:var(--paper);font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;border-radius:999px;padding:3px 9px;pointer-events:none;opacity:0;transition:opacity .2s}
+.card:hover .card__zoom{opacity:1}
+.card__body{display:flex;flex-direction:column;flex:1;padding:16px 17px 15px}
+.card__kicker{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--orange-text);text-transform:uppercase}
+.card h3{margin:5px 0 0;font-size:18.5px;font-weight:900;line-height:1.35;letter-spacing:-.005em}
+.card__desc{margin:8px 0 0;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.notes{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:rgba(228,234,225,.55);display:grid;gap:7px}
+.notes p{margin:0;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.notes b{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--ink);background:var(--card);border:1px solid var(--line-strong);border-radius:6px;padding:0 6px;margin-right:5px;vertical-align:1px;white-space:nowrap}
+.notes .warn{color:#7a4a2a}
+.notes .warn b{background:#ffe6d6;border-color:#f0b491;color:#8f320c}
+.card__meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:auto;padding-top:13px}
+.card__meta small{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink-3)}
+.card__author{font-size:11.5px;color:var(--ink-2);flex:1;min-width:110px}
+.card__author b{color:var(--ink);font-weight:700}
+.card__actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:11px;border-top:1.5px solid var(--line)}
+.card__src{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;border-bottom:1px dashed var(--line-strong);padding-bottom:1px}
+.card__src:hover{color:var(--orange-text);border-color:var(--orange)}
+.pick{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:5px 13px 5px 7px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.18s var(--ease)}
+.pick i{width:19px;height:19px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-size:11px;line-height:1;transition:.18s}
+.pick:hover{background:var(--lime)}
+.pick[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick[aria-pressed="true"] i{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.pick[aria-pressed="true"] i::before{content:"✓"}
+.pick[aria-pressed="false"] i::before{content:"+"}
+.empty{display:none;text-align:center;padding:52px 20px;border:1.5px dashed var(--line-strong);border-radius:18px;color:var(--ink-2);font-size:14px}
+.empty.on{display:block}
+.empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px}
+
+/* ---------- license ---------- */
+.license{margin:64px 0 0}
+.license__panel{position:relative;overflow:hidden;background:var(--ink);color:#e8e4d7;border-radius:28px;padding:40px 42px 36px}
+.license__panel::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(44,72,236,.75),rgba(44,72,236,0) 72%);pointer-events:none}
+.license__panel::after{content:"";position:absolute;left:-90px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(215,255,79,.25),rgba(215,255,79,0) 72%);pointer-events:none}
+.license__panel>*{position:relative}
+.license h2{margin:12px 0 0;font-size:clamp(25px,2.8vw,38px);font-weight:900;letter-spacing:-.015em;line-height:1.2;color:var(--cream)}
+.license h2 em{font-style:normal;font-family:var(--serif);color:var(--lime)}
+.license__lead{margin:12px 0 0;max-width:52em;font-size:13.5px;line-height:1.85;color:#b8b3a4}
+.license__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.lic{border:1.5px solid rgba(248,245,234,.16);border-radius:16px;padding:16px 17px;background:rgba(252,251,247,.04)}
+.lic h3{margin:0 0 8px;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--cream)}
+.lic h3 i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:var(--lime);color:var(--ink);flex:none}
+.lic--warn h3 i{background:var(--orange);color:#fff}
+.lic ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.lic li{position:relative;padding-left:13px;font-size:12.3px;line-height:1.7;color:#c9c4b6}
+.lic li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.lic--warn li::before{background:var(--orange)}
+.license__foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1.5px solid rgba(248,245,234,.14);font-size:12px;color:#a39e8f}
+.license__foot a{color:var(--lime);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(215,255,79,.4)}
+
+/* ---------- footer ---------- */
+.foot{padding:30px 0 118px;color:var(--ink-3);font-size:12px}
+.foot__in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.foot b{color:var(--ink)}
+.foot code{font-family:var(--mono);font-size:10.5px;background:rgba(22,22,20,.06);padding:1px 6px;border-radius:6px}
+
+/* ---------- selection bar ---------- */
+.selbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:8px;padding:8px 9px 8px 20px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 16px 40px rgba(22,22,20,.32);border:1.5px solid rgba(255,255,255,.12);max-width:calc(100vw - 20px)}
+.selbar__txt{font-size:12.5px;color:#c9c6ba;white-space:nowrap}
+.selbar__txt b{font-family:var(--num);font-size:19px;color:var(--lime);margin:0 2px;line-height:1}
+.selbar button{border:0;background:transparent;color:var(--paper);font-size:12.5px;font-weight:700;cursor:pointer;padding:8px 11px;border-radius:999px;white-space:nowrap;transition:.18s}
+.selbar button:hover{background:rgba(255,255,255,.1)}
+.selbar .selbar__go{background:var(--lime);color:var(--ink);padding:8px 17px;font-weight:800}
+.selbar .selbar__go:hover{background:#e6ff86}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(14,14,13,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:22px}
+.modal__panel{position:relative;width:min(1140px,100%);max-height:calc(100vh - 44px);overflow:auto;background:var(--card);border-radius:22px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal__img{position:relative;background:#0f0f0e;display:grid;place-items:center;padding:16px 16px 60px;min-height:280px;border-radius:22px 0 0 22px}
+.modal__img img{max-width:100%;max-height:calc(100vh - 124px);object-fit:contain;border-radius:10px}
+.modal__info{display:flex;flex-direction:column;gap:12px;padding:26px 24px 22px}
+.modal__badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.modal__badges .badge{backdrop-filter:none}
+.modal__info h3{margin:2px 0 0;font-size:24px;font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.modal__info>p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.modal__dl{margin:2px 0 0;display:grid;gap:9px;padding:13px 14px;border-radius:14px;background:rgba(228,234,225,.6)}
+.modal__dl div{display:grid;gap:1px}
+.modal__dl dt{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--ink-3)}
+.modal__dl dd{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.modal__dl dd.warn{color:#7a4a2a}
+.modal__meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;padding-top:2px}
+.modal__meta div{min-width:0}
+.modal__meta dt{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3)}
+.modal__meta dd{margin:0;font-size:12px;font-weight:700;word-break:break-word}
+.modal__meta dd small{display:block;font-weight:500;font-family:var(--mono);font-size:10px;color:var(--ink-3);overflow-wrap:anywhere}
+.modal__actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:auto;padding-top:8px}
+.modal__actions .pick{padding:8px 16px 8px 9px;font-size:12.5px}
+.modal__link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:2px;margin-left:auto;white-space:nowrap}
+.modal__link:hover{color:var(--orange-text);border-color:var(--orange)}
+.modal__close{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(248,245,234,.25);background:rgba(22,22,20,.82);color:var(--paper);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.modal__close:hover{background:var(--orange);border-color:var(--orange)}
+.modal__nav{position:absolute;bottom:12px;left:16px;display:flex;gap:8px;z-index:3}
+.modal__nav button{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(248,245,234,.25);background:rgba(22,22,20,.8);color:var(--paper);font-size:16px;cursor:pointer;display:grid;place-items:center}
+.modal__nav button:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,14px);z-index:120;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.25s var(--ease);white-space:nowrap;max-width:calc(100vw - 24px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .intro__grid{grid-template-columns:1fr;gap:24px}
+  .mock-hero{grid-template-columns:1fr;padding:34px 30px 36px;gap:26px}
+  .mock-stage{width:min(100%,400px)}
+  .mock-copy{text-align:left}
+  .license__cols{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .top__note{display:none}
+  .mock-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mock-tabs::-webkit-scrollbar{display:none}
+  .mock-tab{flex:0 0 auto}
+  .modal__panel{grid-template-columns:1fr}
+  .modal__img{border-radius:22px 22px 0 0;padding:10px 10px 54px;max-height:48vh}
+  .modal__img img{max-height:40vh}
+  .modal__info{padding:20px 20px 20px}
+}
+@media (max-width:760px){
+  .wrap{width:min(1280px,100% - 36px)}
+  .top__in{min-height:58px;gap:8px;flex-wrap:nowrap}
+  .top__links{flex-wrap:nowrap;gap:0}
+  .top__link:not(.top__link--dark){display:none}
+  .brand__txt i{display:none}
+  .brand__txt b{font-size:13px}
+  .brand__mark{width:34px;height:34px;border-radius:10px}
+  .intro{padding:38px 0 30px}
+  .kick{font-size:9.5px;letter-spacing:.11em;margin-bottom:16px}
+  .kick i{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+  .stats li:nth-child(3){padding-left:0;border-left:0}
+  .stats b{font-size:28px}
+  .sec{padding-top:42px}
+  .mock-hero{padding:26px 20px 28px;border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
+  .mock-title{font-size:clamp(30px,8.4vw,48px)}
+  .mock-stage{width:min(100%,340px)}
+  .mock-prompt{width:82%;left:0}
+  .mock-prompt p{font-size:10.5px}
+  .mock-status{left:6%}
+  .mock-tab b{font-size:12px}
+  .chip--pick{margin-left:0}
+  .license__panel{padding:28px 20px 24px;border-radius:22px}
+  .selbar{padding-left:15px;gap:4px}
+  .selbar__txt{font-size:11.5px}
+  .selbar button{font-size:11.5px;padding:8px 8px}
+  .top__link{padding:6px 10px;font-size:11.5px}
+  .brand__txt b{font-size:13px}
+  .grid{grid-template-columns:1fr}
+  .modal{padding:10px}
+  .modal__panel{max-height:calc(100vh - 20px)}
+  .toast{bottom:76px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M15 5.5c1.2 5.4 3.6 7.8 9 9-5.4 1.2-7.8 3.6-9 9-1.2-5.4-3.6-7.8-9-9 5.4-1.2 7.8-3.6 9-9Z" fill="#d8ff58"/><circle cx="25" cy="7.5" r="3" fill="#ff5c2b"/></svg>
+      </span>
+      <span class="brand__txt"><b>首页配图候选 · 审核版</b><i>HOME PAGE IMAGE SHORTLIST / 30 PICKS</i></span>
+    </a>
+    <span class="top__note">仅供审核选片 · 不改动现有首页</span>
+    <div class="top__links">
+      <a class="top__link" href="../index.html" target="_blank" rel="noopener">对照现有首页 ↗</a>
+      <a class="top__link top__link--dark" href="#pool">开始挑图 ↓</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ intro ============ -->
+  <section class="intro" aria-labelledby="intro-h">
+    <div class="wrap">
+      <p class="kick"><b>For Review</b><span>课程作品展 · 首页改版素材</span><i></i><span>2026-12-27</span></p>
+      <h1 id="intro-h">给首页挑一张<br><em>「智能体」</em>的<mark>脸</mark>。</h1>
+      <div class="intro__grid">
+        <div>
+          <p class="intro__lead">我从 Pexels 免费商用图库里筛出了 <b>30 张</b>与 AI 智能体使用场景相关的图片，按用途分成 7 类，并做了 <b>4 套首屏搭配示意</b>。全部图片已下载到本地（宽 1920px），点开就能看。你先看、先挑；选好把清单发我，我再动首页。</p>
+          <ul class="stats" aria-label="候选概览">
+            <li><b>30</b><span>张候选图 · 已存本地</span></li>
+            <li><b>7</b><span>类应用场景</span></li>
+            <li><b>4</b><span>套首屏搭配示意</span></li>
+            <li><b>0<small>元</small></b><span>Pexels 免费商用授权</span></li>
+          </ul>
+        </div>
+        <ol class="steps" aria-label="使用步骤">
+          <li><i>STEP 1</i><p><b>先看首屏：</b>在「首屏搭配示意」里切换 A–D 四个方案，感受照片放进现在首屏的样子。</p></li>
+          <li><i>STEP 2</i><p><b>再挑场景：</b>到「候选图库」按场景筛选，点图片看大图与说明；想用的点「加入选片」。</p></li>
+          <li><i>STEP 3</i><p><b>把清单发我：</b>点底部「复制选片清单」，把编号发我（或直接说“用 01 做首屏、14 配医疗”），我来裁切、压字、调色。</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ mock hero ============ -->
+  <section class="sec" id="mock" aria-labelledby="mock-h">
+    <div class="wrap">
+      <div class="sec-label"><b>01</b><span>首屏搭配示意</span><i></i><span>Hero Preview</span></div>
+      <div class="sec-head">
+        <h2 id="mock-h">先看放进首屏，<em>大概长这样。</em></h2>
+        <p>不是最终页面，只是把候选图套进现有首屏的排版里，方便你判断「合不合适」。点上面的方案切换，<b>四个方案分别对应图库里的 01 / 02 / 03 / 04</b>。</p>
+      </div>
+
+      <div class="mock-tabs" role="tablist" aria-label="首屏搭配方案">
+        <button class="mock-tab" type="button" role="tab" data-scheme="a" aria-selected="true"><i>A</i><span><b>01 · 手机里的 AI 对话</b><small>蓝橙渐变 · 最贴近「上手用」</small></span></button>
+        <button class="mock-tab" type="button" role="tab" data-scheme="b" aria-selected="false"><i>B</i><span><b>02 · 数字人玻璃面罩</b><small>冷蓝 3D · 对应数字人作品</small></span></button>
+        <button class="mock-tab" type="button" role="tab" data-scheme="c" aria-selected="false"><i>C</i><span><b>03 · 白机器人举手</b><small>绿眼白底 · 亲和版智能体</small></span></button>
+        <button class="mock-tab" type="button" role="tab" data-scheme="d" aria-selected="false"><i>D</i><span><b>04 · 蓝粉玻璃球体</b><small>抽象爆发 · 最有海报感</small></span></button>
+      </div>
+
+      <div class="mock-hero" id="mockHero" data-scheme="a" aria-live="polite">
+        <div class="mock-copy" aria-hidden="true">
+          <p class="mock-eye"><span class="mock-pill">2026 课程作品展</span><span class="mock-eyetxt">湖南大学 / HUNAN UNIVERSITY</span></p>
+          <div class="mock-title">
+            <span>AI 智能体<i>✦</i></span>
+            <span class="mock-title__mid">赋能的<em>empowered</em></span>
+            <span class="mock-title__tail"><b>创新创业实践</b></span>
+          </div>
+          <p class="mock-lead">当想法遇见会思考、会行动的智能体，学习便成了一场真实的创造。同学们从真实问题出发，把灵感做成了一件件可以走进去的作品。</p>
+          <div class="mock-actions"><span class="mock-btn">开始逛展<i>↓</i></span><span class="mock-link">先了解这门课 ↗</span></div>
+        </div>
+        <div class="mock-stage" aria-hidden="true">
+          <i class="mock-orbit"></i>
+          <div class="mock-disc"><img class="mock-img" id="mockImg" src="images/01-ai-chat-phone-gradient.jpg" alt=""></div>
+          <div class="mock-prompt">
+            <span class="mock-prompt__bar"><i>●●●</i> PROMPT / 给智能体的一句话</span>
+            <p>“把天马行空的想法，变成看得见的作品。”</p>
+          </div>
+          <div class="mock-status"><i></i><span>AGENT ONLINE</span><b>思考 · 行动 · 创造</b></div>
+          <div class="mock-output"><span class="mock-output__ico">✦</span><span><small>OUTPUT</small><b>4 件作品，正在展出</b></span></div>
+          <i class="mock-star mock-star--1">✦</i>
+          <i class="mock-star mock-star--2">✳</i>
+        </div>
+      </div>
+      <p class="mock-caption"><b id="mockTag">方案 A · 图 01</b><span id="mockCaption">手机里的 AI 对话 · 蓝橙渐变墙：蓝、橙正好对应站点主色，最有「正在用 AI」的现场感，适合直接换掉现在的圆盘插图。</span></p>
+      <p class="mock-note">※ 示意图只替换了首屏右侧圆形主图，左侧标题、按钮、下方作品区保持现有首页不变；真实上线时会按最终选图重新裁切、加描边或调色。</p>
+    </div>
+  </section>
+
+  <!-- ============ pool ============ -->
+  <section class="sec sec--pool" id="pool" aria-labelledby="pool-h">
+    <div class="wrap">
+      <div class="sec-label"><b>02</b><span>候选图库</span><i></i><span>The Shortlist</span></div>
+      <div class="sec-head">
+        <h2 id="pool-h">30 张候选，<em>按用途挑。</em></h2>
+        <p>每张图都标了<b>建议用途、适配点和注意事项</b>。点图片可看大图与原图信息；右上角数字是编号，之后告诉我编号就行。</p>
+      </div>
+
+      <div class="pool-bar" id="poolBar" role="group" aria-label="按场景筛选"></div>
+      <p class="pool-count" id="poolCount">正在显示 30 / 30 张</p>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty"><b>还没有选图</b>在任意卡片上点「加入选片」，或点上方「我的选片」查看已选图片。</div>
+    </div>
+  </section>
+
+  <!-- ============ license ============ -->
+  <section class="license" aria-labelledby="lic-h">
+    <div class="wrap">
+      <div class="license__panel">
+        <div class="sec-label" style="color:#a9a598"><b style="background:var(--lime);color:var(--ink)">03</b><span>授权与使用提醒</span><i style="background:rgba(248,245,234,.16);max-width:160px"></i><span>License &amp; Notes</span></div>
+        <h2 id="lic-h">图都能免费用，<em>但这几点要知道。</em></h2>
+        <p class="license__lead">全部 30 张来自 <b style="color:var(--cream)">Pexels</b>，适用 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener" style="color:var(--lime);font-weight:700">Pexels License</a>：可免费用于个人及商业项目，<b style="color:var(--cream)">无需署名</b>（署名是加分项），可以裁切、调色、合成。下面这些是图库规则和校园网站场景下的稳妥做法。</p>
+        <div class="license__cols">
+          <div class="lic">
+            <h3><i>✓</i>可以怎么用</h3>
+            <ul>
+              <li>直接用于课程作品展首页、栏目头图、卡片配图，个人或商业项目都免费。</li>
+              <li>随意裁切、压字、调色、拼贴、做圆形 / 拱形蒙版，不需要额外授权。</li>
+              <li>不必写“图片来源”，但页脚加一句“部分配图来自 Pexels”会显得更规范。</li>
+            </ul>
+          </div>
+          <div class="lic lic--warn">
+            <h3><i>!</i>需要注意</h3>
+            <ul>
+              <li>图里的人物是<b style="color:var(--cream)">图库模特</b>：不要写成“本校学生 / 合作医生 / 真实用户”，也不要暗示他们为课程背书。</li>
+              <li><b style="color:var(--cream)">01、08、09、10</b> 画面里有 ChatGPT 等第三方标识（01 较明显），建议裁切、压暗，或换用 07 等无品牌图。</li>
+              <li>不能转售未修改的原图，也不能把图片本身申请为校徽、商标或标志。</li>
+              <li>Pexels 不保证图中人物 / 品牌已授权，对外宣传前建议再做一次确认。</li>
+            </ul>
+          </div>
+          <div class="lic">
+            <h3><i>✦</i>我的选图建议</h3>
+            <ul>
+              <li><b style="color:var(--cream)">首屏主图</b>优先在 01–04 里选：色彩和现有蓝 / 橙 / 荧光绿最合，主体干净好裁切。</li>
+              <li><b style="color:var(--cream)">医疗适老</b>用 14 + 16 组合，直接呼应《就医易读》；<b style="color:var(--cream)">学习</b>用 11 或 12。</li>
+              <li><b style="color:var(--cream)">创造 / 编程 / 创业</b>可挑 17、19、21 三张，色调和人物都年轻、明亮。</li>
+              <li><b style="color:var(--cream)">概念背景</b>用 29、30：来自 Google DeepMind 的 Visualising AI 项目，建议保留 “Visualising AI by Google DeepMind” 字样以示尊重。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="license__foot">
+          <span>全部作者、原始链接与文件尺寸已整理在 <a href="sources.md" target="_blank" rel="noopener">sources.md</a> 与 <a href="manifest.json" target="_blank" rel="noopener">manifest.json</a>；本页数据保存在 <code>homepage-image-candidates/</code> 文件夹。</span>
+          <span>审核选片用 · 选好后告诉我编号即可</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span><b>首页配图候选 · 审核版</b> · 不影响现有首页的任何文件</span>
+    <span>已选内容自动保存在本机浏览器 · 生成于 2026-12-27</span>
+  </div>
+</footer>
+
+<!-- selection bar -->
+<div class="selbar" id="selbar" role="region" aria-label="选片清单">
+  <span class="selbar__txt">已选 <b id="selCount">0</b> 张</span>
+  <button type="button" id="viewPicked">只看已选</button>
+  <button type="button" id="clearPicks">清空</button>
+  <button type="button" class="selbar__go" id="copyPicks">复制选片清单</button>
+</div>
+
+<!-- lightbox -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal__panel" id="modalPanel">
+    <button class="modal__close" id="modalClose" type="button" aria-label="关闭大图">✕</button>
+    <div class="modal__img">
+      <img id="mImg" alt="">
+      <div class="modal__nav"><button type="button" id="mPrev" aria-label="上一张">←</button><button type="button" id="mNext" aria-label="下一张">→</button></div>
+    </div>
+    <div class="modal__info">
+      <div class="modal__badges" id="mBadges"></div>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <dl class="modal__dl">
+        <div><dt>建议用途</dt><dd id="mUse"></dd></div>
+        <div><dt>适配点</dt><dd id="mFit"></dd></div>
+        <div><dt>注意</dt><dd id="mCaution" class="warn"></dd></div>
+      </dl>
+      <dl class="modal__meta">
+        <div><dt>摄影师</dt><dd id="mAuthor"></dd></div>
+        <div><dt>授权</dt><dd>Pexels License <small>免费商用 · 无需署名</small></dd></div>
+        <div><dt>原图尺寸</dt><dd id="mOrig"></dd></div>
+        <div><dt>已存文件</dt><dd id="mFile"><small></small></dd></div>
+      </dl>
+      <div class="modal__actions">
+        <button class="pick" id="mPick" type="button" aria-pressed="false"><i></i><span>加入选片</span></button>
+        <a class="modal__link" id="mLink" href="#" target="_blank" rel="noopener">打开 Pexels 原页面 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const ITEMS = [{"num": "01", "pid": 32021560, "slug": "ai-chat-phone-gradient", "file": "images/01-ai-chat-phone-gradient.jpg", "cat": "hero", "catLabel": "首屏主图", "tier": 1, "tierLabel": "首推", "title": "手机里的 AI 对话 · 蓝橙渐变墙", "author": "Tim Witzdam", "orig": "7952×5304", "desc": "手机里正在对话的 AI 助手，背景是蓝橙撞色的渐变墙和笔记本电脑，电影级打光。", "use": "首屏右侧主图：可裁成圆盘 / 圆角卡片放进现有「智能体核心」位置；也适合「对话与助手」栏目头图。", "fit": "蓝 + 橙正好对应站点主色，最有「正在用 AI 助手」的现场感；3:2 横图裁切余地大，画面里没有真人肖像。", "caution": "手机屏幕顶部可见 ChatGPT 字样与 chatgpt.com，左侧笔记本屏幕有 OpenAI 图标；属说明性使用，正式上线前建议裁切圆形时避开手机顶部或压暗屏幕，弱化品牌露出。", "page": "https://www.pexels.com/photo/32021560/", "cardPos": "62% 48%", "w": 1920, "h": 1281, "kb": 101}, {"num": "02", "pid": 41464893, "slug": "digital-human-visor", "file": "images/02-digital-human-visor.jpg", "cat": "hero", "catLabel": "首屏主图", "tier": 1, "tierLabel": "首推", "title": "数字人头部 · 透明玻璃面罩", "author": "Pranav nav", "orig": "以 Pexels 页面为准", "desc": "3D 渲染的蓝紫色数字人面孔，额前悬浮透明玻璃面罩，背景是干净的浅蓝色。", "use": "首屏主视觉：替代表情符号式的插图，表达「会思考、会对话的智能体」；也可配《人物再现者》这类数字人作品。", "fit": "蓝紫色调与站点蓝色、纸色背景协调；主体居中、背景干净，适合圆形 / 拱形裁切。", "caution": "属于 3D 数字人形象（AI 生成风格），不是真人；偏「数字人 / 虚拟形象」，与软件智能体的关联靠文案点题。", "page": "https://www.pexels.com/photo/41464893/", "cardPos": "50% 32%", "w": 1920, "h": 1080, "kb": 89}, {"num": "03", "pid": 6019019, "slug": "robot-highfive-lime", "file": "images/03-robot-highfive-lime.jpg", "cat": "hero", "catLabel": "首屏主图", "tier": 1, "tierLabel": "首推", "title": "白色机器人举手 · 绿色发光眼", "author": "Laura Musikanski", "orig": "以 Pexels 页面为准", "desc": "白色人形机器人抬起手臂像在打招呼，绿色发光眼睛看向镜头，背景干净明亮。", "use": "首屏主视觉（亲和版「智能体」形象）：与「AGENT ONLINE · 思考 · 行动 · 创造」状态条天然契合。", "fit": "绿色发光眼与站点荧光黄绿呼应；白底主体明确，姿态像在打招呼，亲和力强。", "caution": "画面是「机器人」而非软件智能体，属于象征性表达；适合做视觉锤，不适合说明具体功能。", "page": "https://www.pexels.com/photo/6019019/", "cardPos": "55% 35%", "w": 1920, "h": 1440, "kb": 170}, {"num": "04", "pid": 17485657, "slug": "neural-sphere-burst", "file": "images/04-neural-sphere-burst.jpg", "cat": "hero", "catLabel": "首屏主图", "tier": 1, "tierLabel": "首推", "title": "蓝粉玻璃球体 · 智能网络爆发", "author": "Nidia Dias（Google DeepMind 发布）", "orig": "7111×4000", "desc": "浅色背景上，蓝、紫、粉、青色透明球体从发光中心向四周放射，像多智能体网络或灵感迸发。", "use": "首屏背景 / 右侧主视觉：放在圆盘里或作为整屏底图都很出彩；也适合「让想法发生」标语区。", "fit": "高饱和蓝粉与站点橙、蓝、荧光绿形成海报感撞色；浅底容易和纸色背景融合，不需要抠图。", "caution": "抽象概念图，不含具体使用场景；偏「AI 艺术」气质，信息传达需要配标题文案。", "page": "https://www.pexels.com/photo/17485657/", "cardPos": "50% 50%", "w": 1920, "h": 1080, "kb": 266}, {"num": "05", "pid": 35280153, "slug": "iridescent-humanoid", "file": "images/05-iridescent-humanoid.jpg", "cat": "hero", "catLabel": "首屏主图", "tier": 2, "tierLabel": "推荐", "title": "虹彩人形机器人 · 白底展台", "author": "Magda Ehlers", "orig": "以 Pexels 页面为准", "desc": "带金属虹彩光泽的人形机器人站在纯白背景前，侧身回望，带展台灯光质感。", "use": "首屏主图备选 / 「关于课程」面板的右侧装饰图。", "fit": "白底、质感高级，紫蓝虹彩与站点蓝色系合拍；主体完整，适合裁切或抠底。", "caution": "观感偏「未来概念机器人」；对具体应用场景的表达较弱。", "page": "https://www.pexels.com/photo/35280153/", "cardPos": "50% 30%", "w": 1920, "h": 2879, "kb": 368}, {"num": "06", "pid": 8386434, "slug": "human-robot-hand-blue", "file": "images/06-human-robot-hand-blue.jpg", "cat": "hero", "catLabel": "首屏主图", "tier": 3, "tierLabel": "备选", "title": "人手与机械手 · 浅蓝背景", "author": "Tara Winstead", "orig": "以 Pexels 页面为准", "desc": "一只机械手与一只真实人手在浅蓝背景上指尖相对，构图极简、留白充足。", "use": "课程理念配图 / 「人与智能体一起创造」卡片；也可压低对比度作首屏背景纹理。", "fit": "浅蓝底干净，与纸色、站点蓝色都协调；直接对应课程主张「与 AI 一起创造」。", "caution": "同类「握手 / 指尖相对」图库图较常见，辨识度一般；不建议作为唯一主视觉。", "page": "https://www.pexels.com/photo/8386434/", "cardPos": "50% 50%", "w": 1920, "h": 1280, "kb": 93}, {"num": "07", "pid": 20870796, "slug": "voice-ai-phone-coffee", "file": "images/07-voice-ai-phone-coffee.jpg", "cat": "chat", "catLabel": "对话助手", "tier": 2, "tierLabel": "推荐", "title": "手机语音 AI 气泡 + 咖啡", "author": "Solen Feyissa", "orig": "以 Pexels 页面为准", "desc": "手持手机，屏幕上是白色语音气泡，背景是虚化的咖啡杯和蓝调室内。", "use": "「对话与助手」场景卡 / 首屏小卡片配图（语音交互）。", "fit": "没有品牌 Logo，生活感强；蓝调背景配纸色很舒服，气泡元素自带「正在对话」的动态感。", "caution": "只表达「语音对话」，不是完整的智能体工作流；画面较暗，放在浅色卡片里会形成对比。", "page": "https://www.pexels.com/photo/20870796/", "cardPos": "50% 45%", "w": 1920, "h": 1281, "kb": 88}, {"num": "08", "pid": 16094044, "slug": "laptop-ai-sofa", "file": "images/08-laptop-ai-sofa.jpg", "cat": "chat", "catLabel": "对话助手", "tier": 2, "tierLabel": "推荐", "title": "沙发上的男生用笔记本与 AI 对话", "author": "Matheus Bertelli", "orig": "以 Pexels 页面为准", "desc": "男生坐在沙发上，用笔记本与屏幕里的 AI 助手界面交互，窗边自然光。", "use": "「AI 助手 · 日常办公与学习」场景卡。", "fit": "真实使用场景、构图宽松；浅色桌布与纸色背景协调，人物状态自然。", "caution": "笔记本屏幕中可见很小的 ChatGPT 界面 / 标识；正式上线前建议压暗屏幕或局部裁切。人物仅作场景示意，不暗示代言。", "page": "https://www.pexels.com/photo/16094044/", "cardPos": "55% 50%", "w": 1920, "h": 1280, "kb": 179}, {"num": "09", "pid": 16094041, "slug": "laptop-ai-over-shoulder", "file": "images/09-laptop-ai-over-shoulder.jpg", "cat": "chat", "catLabel": "对话助手", "tier": 3, "tierLabel": "备选", "title": "过肩视角：笔记本上的 AI 对话", "author": "Matheus Bertelli", "orig": "以 Pexels 页面为准", "desc": "从背后俯拍男生用笔记本与 AI 界面交谈，桌上放着眼镜与格纹桌布。", "use": "「一句话输入」配图 / 对话助手场景卡。", "fit": "过肩视角代入感强，正好呼应首屏的「给智能体的一句话」。", "caution": "屏幕中同样含很小的 ChatGPT 标识，建议裁切或压暗后使用。", "page": "https://www.pexels.com/photo/16094041/", "cardPos": "50% 50%", "w": 1920, "h": 1280, "kb": 165}, {"num": "10", "pid": 20870805, "slug": "phone-ai-apps-folder", "file": "images/10-phone-ai-apps-folder.jpg", "cat": "chat", "catLabel": "对话助手", "tier": 3, "tierLabel": "备选", "title": "手机上的「AI 应用文件夹」", "author": "Solen Feyissa", "orig": "以 Pexels 页面为准", "desc": "手持手机，屏幕打开一个装有多个 AI 应用图标的文件夹，背景是绿植。", "use": "「多种 AI 工具入口」配图 / 对话助手栏的补充小图。", "fit": "绿植背景清新，呼应纸色与绿色系；直观表达「AI 应用就在手边」。", "caution": "图标包含 ChatGPT 等第三方品牌标识，仅适合说明性场景，不要让人误以为合作或背书；介意可裁切或换图。", "page": "https://www.pexels.com/photo/20870805/", "cardPos": "50% 45%", "w": 1920, "h": 1281, "kb": 92}, {"num": "11", "pid": 8199599, "slug": "students-tablet-library", "file": "images/11-students-tablet-library.jpg", "cat": "edu", "catLabel": "学习课堂", "tier": 2, "tierLabel": "推荐", "title": "亚洲大学生在图书馆围看平板", "author": "Yan Krukau", "orig": "6000×4000", "desc": "四名大学生在书架前围在一起，看其中一人手里的平板，表情专注。", "use": "「学习与课堂」场景卡 / 「项目式学习」栏目。", "fit": "人物与场景最贴近大学课程；明亮书卷气，与「课程作品展」调性一致。", "caution": "人物为图库模特，仅作场景示意，不要暗示是本校学生或真实课程照片。", "page": "https://www.pexels.com/photo/8199599/", "cardPos": "50% 45%", "w": 1920, "h": 1280, "kb": 311}, {"num": "12", "pid": 5530515, "slug": "students-computer-lab", "file": "images/12-students-computer-lab.jpg", "cat": "edu", "catLabel": "学习课堂", "tier": 2, "tierLabel": "推荐", "title": "亚洲学生在机房用电脑", "author": "Thành Đỗ", "orig": "以 Pexels 页面为准", "desc": "电脑机房里，穿绿色上衣的亚洲女生专注看屏幕，前景是显示器。", "use": "「AI 赋能学习 / 课堂实践」场景卡。", "fit": "绿色上衣 + 机房环境呼应课程的「实践」属性；真实校园感强。", "caution": "没有明显 AI 元素，需要文案点题；同样属于图库场景图。", "page": "https://www.pexels.com/photo/5530515/", "cardPos": "50% 45%", "w": 1920, "h": 1280, "kb": 161}, {"num": "13", "pid": 33449528, "slug": "tablet-classroom", "file": "images/13-tablet-classroom.jpg", "cat": "edu", "catLabel": "学习课堂", "tier": 3, "tierLabel": "备选", "title": "课堂里的平板学习", "author": "Gu Ko", "orig": "以 Pexels 页面为准", "desc": "从后排过肩视角看学生用平板看资料、记笔记，教室光线自然。", "use": "「数字课堂 / 智能助教」场景卡。", "fit": "过肩视角代入感强，米色与木色温和，和纸色背景不打架。", "caution": "拍摄于日本教室，非中国课堂；画面中不含明显的 AI 界面。", "page": "https://www.pexels.com/photo/33449528/", "cardPos": "50% 50%", "w": 1920, "h": 1335, "kb": 189}, {"num": "14", "pid": 4266931, "slug": "doctor-patient-tablet", "file": "images/14-doctor-patient-tablet.jpg", "cat": "med", "catLabel": "医疗适老", "tier": 2, "tierLabel": "推荐", "title": "亚洲医生与患者一起看平板", "author": "Cedric Fauntleroy", "orig": "6000×4000", "desc": "明亮的诊室里，一位亚洲女医生与男患者并排坐在沙发上，一起看平板上的内容。", "use": "「医疗与适老」场景卡；直接呼应作品《就医易读（一纸明白）》。", "fit": "亚洲面孔、明亮干净、暖灰配色；「一起看屏幕」正好对应「帮老人读懂报告」的作品逻辑。", "caution": "医生、患者均为图库模特，不能暗示为真实合作医院或医生代言。", "page": "https://www.pexels.com/photo/4266931/", "cardPos": "50% 45%", "w": 1920, "h": 1280, "kb": 191}, {"num": "15", "pid": 8376186, "slug": "doctor-xray-laptop-tablet", "file": "images/15-doctor-xray-laptop-tablet.jpg", "cat": "med", "catLabel": "医疗适老", "tier": 3, "tierLabel": "备选", "title": "医生用笔记本 + 平板讲解 X 光片", "author": "Tima Miroshnichenko", "orig": "5505×3670", "desc": "年长医生在诊室里一边看笔记本，一边举着平板讲解 X 光片。", "use": "「检验单解读 / 远程问诊」场景卡。", "fit": "平板展示 + 桌面笔记本的双设备场景，和「解读 + 回指原文出处」的产品逻辑很像。", "caution": "画面中的 X 光片属于医学示意内容；图库模特，注意不要写成真实医生代言。", "page": "https://www.pexels.com/photo/8376186/", "cardPos": "50% 45%", "w": 1920, "h": 1280, "kb": 171}, {"num": "16", "pid": 7477714, "slug": "grandpa-tablet-video-call", "file": "images/16-grandpa-tablet-video-call.jpg", "cat": "med", "catLabel": "医疗适老", "tier": 2, "tierLabel": "推荐", "title": "老爷爷用平板视频通话", "author": "Kampus Production", "orig": "以 Pexels 页面为准", "desc": "暖光厨房里，戴眼镜的老爷爷拿着平板视频通话，笑得很开心。", "use": "「适老化 / 数字陪伴」场景卡，可与 14、15 组成医疗适老组图。", "fit": "情绪温暖、生活气息浓，能中和科技图的冷感；暖色与站点橙色呼应。", "caution": "图库模特；只表现「老人会用智能设备」，不是真实的 AI 使用画面。", "page": "https://www.pexels.com/photo/7477714/", "cardPos": "50% 40%", "w": 1920, "h": 1282, "kb": 190}, {"num": "17", "pid": 8484029, "slug": "designer-yellow-pink-studio", "file": "images/17-designer-yellow-pink-studio.jpg", "cat": "create", "catLabel": "创造创业", "tier": 2, "tierLabel": "推荐", "title": "黄色连衣裙设计师 · 粉色工作室", "author": "Thirdman", "orig": "4480×6720", "desc": "明亮的粉色墙面前，穿黄色连衣裙的年轻设计师站在衣架旁，低头用笔记本工作。", "use": "「创意与设计」场景卡 / 「创新创业」栏目头图；竖图很适合做窄卡片或拼贴。", "fit": "黄 + 粉 + 纸白的大色块特别「海报」，与站点编辑设计风格很搭；留白多，方便压字。", "caution": "原图为竖图（2:3），横版卡片需要裁切；与 AI 无直接视觉关联，需靠文案点题。", "page": "https://www.pexels.com/photo/8484029/", "cardPos": "50% 32%", "w": 1920, "h": 2880, "kb": 215}, {"num": "18", "pid": 6322376, "slug": "creatives-art-studio", "file": "images/18-creatives-art-studio.jpg", "cat": "create", "catLabel": "创造创业", "tier": 3, "tierLabel": "备选", "title": "两位创作者在彩色画室讨论", "author": "Antoni Shkraba", "orig": "以 Pexels 页面为准", "desc": "一男一女两位创作者在挂满画作的画室里，一起看笔记本与平板上的内容。", "use": "「内容创作 / 设计协作」场景卡。", "fit": "画室背景色彩丰富、艺术感强；「两个人 + 两台设备」体现人机协作。", "caution": "画面不含 AI 界面，需要文案补足；人物不暗示代言。", "page": "https://www.pexels.com/photo/6322376/", "cardPos": "50% 45%", "w": 1920, "h": 2880, "kb": 782}, {"num": "19", "pid": 7988087, "slug": "student-coding-desk", "file": "images/19-student-coding-desk.jpg", "cat": "create", "catLabel": "创造创业", "tier": 2, "tierLabel": "推荐", "title": "学生背影：笔记本 + 显示器写代码", "author": "Mikhail Nilov", "orig": "以 Pexels 页面为准", "desc": "黑发学生坐在书桌前，面前是亮着代码的显示器和笔记本，自然光从左侧照入。", "use": "「编程与原型」场景卡 / 「从想法到原型」步骤图。", "fit": "学生背影 + 代码屏幕，最贴近「同学们把灵感做成网页 / 原型」的课程叙事；画面干净明亮。", "caution": "屏幕上是英文代码界面，无品牌标识。", "page": "https://www.pexels.com/photo/7988087/", "cardPos": "50% 45%", "w": 1920, "h": 1282, "kb": 219}, {"num": "20", "pid": 16323581, "slug": "developer-dual-monitor", "file": "images/20-developer-dual-monitor.jpg", "cat": "create", "catLabel": "创造创业", "tier": 3, "tierLabel": "备选", "title": "亚洲开发者在双屏前写代码", "author": "Ofspace", "orig": "以 Pexels 页面为准", "desc": "穿橙色上衣的亚洲男开发者坐在办公桌前，对着两块亮着代码的显示器敲键盘，环境是清新的青绿色。", "use": "「编程与原型 / 智能体协助开发」场景卡。", "fit": "人物专注、环境明亮；橙色衣服呼应站点橙色，青绿墙面配纸色也协调。", "caution": "普通编程场景，画面里没有 AI 助手界面。", "page": "https://www.pexels.com/photo/16323581/", "cardPos": "55% 45%", "w": 1920, "h": 1280, "kb": 202}, {"num": "21", "pid": 6913321, "slug": "startup-whiteboard", "file": "images/21-startup-whiteboard.jpg", "cat": "create", "catLabel": "创造创业", "tier": 2, "tierLabel": "推荐", "title": "创新创业团队在白板前贴便利贴", "author": "Tima Miroshnichenko", "orig": "以 Pexels 页面为准", "desc": "五六位年轻人围在白板前讨论，板上写满流程、贴上便利贴，气氛投入。", "use": "「创新创业实践」栏目头图 / 「从问题到原型」卡片。", "fit": "最点题「创新创业」的一张；黑板 + 便利贴 + 多色衣服，画面信息丰富但不乱。", "caution": "图库模特；白板上的英文手写内容较小，不影响。", "page": "https://www.pexels.com/photo/6913321/", "cardPos": "50% 45%", "w": 1920, "h": 2880, "kb": 364}, {"num": "22", "pid": 8519081, "slug": "asian-team-laptop", "file": "images/22-asian-team-laptop.jpg", "cat": "create", "catLabel": "创造创业", "tier": 3, "tierLabel": "备选", "title": "亚洲年轻团队围着笔记本协作", "author": "Artem Podrez", "orig": "以 Pexels 页面为准", "desc": "四位亚洲年轻人站在桌边，一起低头看一台笔记本，背景是暖色置物架。", "use": "「小组协作 / 课程项目」场景卡。", "fit": "亚洲面孔 + 小组作业氛围，和「各小组做出作品」的叙事天然契合；暖色调舒服。", "caution": "画面偏「团队讨论」而非「使用 AI」，需文案点题。", "page": "https://www.pexels.com/photo/8519081/", "cardPos": "50% 45%", "w": 1920, "h": 2880, "kb": 489}, {"num": "23", "pid": 6853434, "slug": "smart-speaker-kitchen", "file": "images/23-smart-speaker-kitchen.jpg", "cat": "life", "catLabel": "生活机器人", "tier": 2, "tierLabel": "推荐", "title": "厨房里对智能音箱说话", "author": "cottonbro", "orig": "以 Pexels 页面为准", "desc": "暖光厨房里，男士站在台面前对白色智能音箱说话（人物虚化，焦点在音箱）。", "use": "「智能生活 / 语音助手」场景卡。", "fit": "生活气息强、暖黄灯光与站点橙色呼应；人物虚化不抢戏。", "caution": "智能音箱属于消费级语音助手，不等于 AI 智能体；画面中无明显品牌 Logo。", "page": "https://www.pexels.com/photo/6853434/", "cardPos": "20% 72%", "w": 1920, "h": 2880, "kb": 376}, {"num": "24", "pid": 8294748, "slug": "home-robot-kitchen", "file": "images/24-home-robot-kitchen.jpg", "cat": "life", "catLabel": "生活机器人", "tier": 2, "tierLabel": "推荐", "title": "男生与桌面小机器人在厨房互动", "author": "Pavel Danilyuk", "orig": "以 Pexels 页面为准", "desc": "厨房里，穿格子衬衫的男生低头看着台面上的白色小机器人，像在对话。", "use": "「陪伴机器人 / 家庭智能体」场景卡。", "fit": "真实的「人与机器人互动」场景，暖色木纹厨房很生活化；小机器人造型可爱。", "caution": "桌面玩具机器人，不是真正的 AI 助手；仅作象征。", "page": "https://www.pexels.com/photo/8294748/", "cardPos": "50% 45%", "w": 1920, "h": 1282, "kb": 233}, {"num": "25", "pid": 8294658, "slug": "robot-studio-blue", "file": "images/25-robot-studio-blue.jpg", "cat": "life", "catLabel": "生活机器人", "tier": 3, "tierLabel": "备选", "title": "白色人形机器人举手 · 蓝紫渐变棚拍", "author": "Pavel Danilyuk", "orig": "以 Pexels 页面为准", "desc": "白色小机器人站在蓝紫渐变的摄影棚背景前，摆出举手打招呼的姿势，灯光干净。", "use": "「智能体形象 / 服务机器人」卡片；也可作为首屏主视觉的备选（03 的棚拍版）。", "fit": "蓝紫渐变与站点蓝色、橙色形成鲜明对比；造型活泼，有「AGENT ONLINE」的感觉。", "caution": "同样是玩具机器人，偏概念表达；棚拍无真实场景。", "page": "https://www.pexels.com/photo/8294658/", "cardPos": "50% 35%", "w": 1920, "h": 1282, "kb": 137}, {"num": "26", "pid": 8439093, "slug": "robot-arm-cup-elderly", "file": "images/26-robot-arm-cup-elderly.jpg", "cat": "life", "catLabel": "生活机器人", "tier": 2, "tierLabel": "推荐", "title": "机械臂给老人递上一杯咖啡", "author": "Pavel Danilyuk", "orig": "以 Pexels 页面为准", "desc": "浅灰背景前，一只白色机械臂把纸杯递向戴眼镜的老年男士，老人伸手去接。", "use": "「助老服务机器人 / 具身智能」场景卡；也可与 16 组成适老主题组图。", "fit": "极简棚拍、灰白底高级；动作明确（递杯子），一眼看懂「智能体在帮忙做事」。", "caution": "工业机械臂并非通用人形机器人；棚拍概念图。", "page": "https://www.pexels.com/photo/8439093/", "cardPos": "50% 45%", "w": 1920, "h": 1282, "kb": 200}, {"num": "27", "pid": 35076211, "slug": "self-driving-sensors", "file": "images/27-self-driving-sensors.jpg", "cat": "life", "catLabel": "生活机器人", "tier": 3, "tierLabel": "备选", "title": "自动驾驶汽车的传感器特写", "author": "Stephen Leonardi", "orig": "5963×3975", "desc": "旧金山街头，自动驾驶测试车车顶的激光雷达和摄像头模组占据画面，背景是绿树和城市。", "use": "「智能出行 / 具身智能」场景卡。", "fit": "真实街景 + 硬核传感器细节，科技可信度高；绿色背景与纸色和谐。", "caution": "车顶模组可能带厂商特征，且含真实街景车辆；仅作说明性配图，不要暗示与车企合作。", "page": "https://www.pexels.com/photo/35076211/", "cardPos": "50% 45%", "w": 1920, "h": 1280, "kb": 244}, {"num": "28", "pid": 12960383, "slug": "vr-pink-immersive", "file": "images/28-vr-pink-immersive.jpg", "cat": "life", "catLabel": "生活机器人", "tier": 3, "tierLabel": "备选", "title": "粉色霓虹中的 VR 沉浸体验", "author": "Atlantic Ambience", "orig": "6000×4000", "desc": "桃红色霓虹光线下，戴 VR 头显的女性伸手触碰悬浮的发光地球与数据界面。", "use": "「沉浸式体验 / 数字文旅」场景卡，可对应《人物再现者》的导览场景。", "fit": "荧光粉 + 桃红非常抓眼，能补足站点现有蓝 / 绿 / 橙之外的色彩；未来感强。", "caution": "是 VR 而非 AI 智能体；高饱和粉色与其他图不太好搭，建议单独使用。", "page": "https://www.pexels.com/photo/12960383/", "cardPos": "50% 40%", "w": 1920, "h": 1280, "kb": 218}, {"num": "29", "pid": 17484970, "slug": "coral-neural-orange", "file": "images/29-coral-neural-orange.jpg", "cat": "texture", "catLabel": "概念与背景", "tier": 2, "tierLabel": "推荐", "title": "橙色珊瑚状神经网络 · 浅灰底", "author": "Khyati Trehan（Google DeepMind 发布）", "orig": "以 Pexels 页面为准", "desc": "浅灰底上，一簇橙色、粉色的珊瑚状神经网络从中心向两侧分叉，像会生长的「想法」。", "use": "「关于课程」面板装饰图（需调色）或浅色区块头图；也适合做作品分类卡片背景。", "fit": "橙色与站点主橙几乎同色系，浅底与纸色背景无缝；形态像「想法长成作品」。", "caution": "抽象概念图，放进深色面板前需要调色或反白处理。", "page": "https://www.pexels.com/photo/17484970/", "cardPos": "50% 50%", "w": 1920, "h": 1477, "kb": 548}, {"num": "30", "pid": 17485706, "slug": "data-blocks-pink-blue", "file": "images/30-data-blocks-pink-blue.jpg", "cat": "texture", "catLabel": "概念与背景", "tier": 2, "tierLabel": "推荐", "title": "蓝粉色立体数据块 · 浅底", "author": "Rose Pilkington（Google DeepMind 发布）", "orig": "5000×2812", "desc": "浅灰底上，一组半透明蓝紫色立体方块像数据流一样从左上向右下散开，夹带粉色与青色。", "use": "首屏背景纹理 / 「作品陈列」标题旁装饰 / 栏目过渡图。", "fit": "蓝紫粉 + 浅底，与站点蓝色、荧光黄绿都能搭；留白多，方便叠字。", "caution": "抽象图，无具体场景。", "page": "https://www.pexels.com/photo/17485706/", "cardPos": "50% 50%", "w": 1920, "h": 1080, "kb": 209}];
+const CATS = [{"key": "hero", "label": "首屏主图"}, {"key": "texture", "label": "概念与背景"}, {"key": "chat", "label": "对话助手"}, {"key": "edu", "label": "学习课堂"}, {"key": "med", "label": "医疗适老"}, {"key": "create", "label": "创造创业"}, {"key": "life", "label": "生活机器人"}];
+const SCHEMES = {
+  a: { src: "images/01-ai-chat-phone-gradient.jpg", pos: "62% 48%",
+       tag: "方案 A · 图 01", cap: "手机里的 AI 对话 · 蓝橙渐变墙：蓝、橙正好对应站点主色，最有「正在用 AI 助手」的现场感；手机顶部有 ChatGPT 小字，上线时可在圆形裁切里避开或压暗。",
+       alt: "手机里的 AI 对话界面，蓝橙渐变背景" },
+  b: { src: "images/02-digital-human-visor.jpg", pos: "50% 32%",
+       tag: "方案 B · 图 02", cap: "数字人头部 · 透明玻璃面罩：冷蓝 3D 风格最像「会思考的智能体」，和站点蓝色一脉相承，也呼应《人物再现者》这类数字人作品。",
+       alt: "蓝色数字人头部，额前悬浮透明玻璃面罩" },
+  c: { src: "images/03-robot-highfive-lime.jpg", pos: "58% 35%",
+       tag: "方案 C · 图 03", cap: "白色机器人举手 · 绿色发光眼：绿色发光眼和站点荧光黄绿呼应，像在跟你打招呼，是四个方案里最亲和、最像「助手」的一张。",
+       alt: "白色机器人举起手臂，绿色发光眼睛" },
+  d: { src: "images/04-neural-sphere-burst.jpg", pos: "50% 50%",
+       tag: "方案 D · 图 04", cap: "蓝粉玻璃球体 · 智能网络爆发：Google DeepMind Visualising AI 项目作品，抽象、有爆发力，和现有海报式排版最搭，偏「AI 艺术」气质。",
+       alt: "浅色背景上蓝紫粉色透明球体向四周放射" }
+};
+const STORE_KEY = "hdu-homepage-picks-v1";
+let picked = new Set();
+let filter = "all";
+let current = null;
+let toastTimer = null;
+
+try { const raw = localStorage.getItem(STORE_KEY); if (raw) JSON.parse(raw).forEach(id => picked.add(id)); } catch (e) {}
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const byNum = id => ITEMS.find(it => it.num === id);
+
+function savePicks() { try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(picked))); } catch (e) {} }
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2300);
+}
+
+/* ---------- build cards ---------- */
+function cardHTML(it) {
+  return `
+  <article class="card" data-id="${it.num}" data-cat="${it.cat}">
+    <div class="card__media" role="button" tabindex="0" aria-label="查看大图：${it.title}" data-open="${it.num}">
+      <img src="${it.file}" alt="${it.title} —— 图库场景示意图" loading="lazy" decoding="async" style="object-position:${it.cardPos}">
+      <div class="card__badges">
+        <span class="badge badge--no">${it.num}</span>
+        <span class="badge badge--tier" data-tier="${it.tier}">${it.tierLabel}</span>
+        <span class="badge badge--cat">${it.catLabel}</span>
+      </div>
+      <span class="badge badge--picked" hidden>✓ 已选</span>
+      <span class="card__zoom">点击看大图</span>
+    </div>
+    <div class="card__body">
+      <span class="card__kicker">${it.cat.toUpperCase()} / NO.${it.num}</span>
+      <h3>${it.title}</h3>
+      <p class="card__desc">${it.desc}</p>
+      <div class="notes">
+        <p><b>建议用途</b>${it.use}</p>
+        <p><b>适配点</b>${it.fit}</p>
+        <p class="warn"><b>注意</b>${it.caution}</p>
+      </div>
+      <div class="card__meta">
+        <span class="card__author">Photo · <b>${it.author}</b></span>
+        <small>${it.w}×${it.h} · ${it.kb}KB</small>
+      </div>
+      <div class="card__actions">
+        <a class="card__src" href="${it.page}" target="_blank" rel="noopener">Pexels #${it.pid} ↗</a>
+        <button class="pick" type="button" aria-pressed="false" data-pick="${it.num}"><i></i><span>加入选片</span></button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  $("#grid").innerHTML = ITEMS.map(cardHTML).join("");
+  buildFilters();
+  syncAll();
+}
+
+/* ---------- filters ---------- */
+function buildFilters() {
+  const bar = $("#poolBar");
+  const total = ITEMS.length;
+  const defs = [{ key: "all", label: "全部", n: total }];
+  CATS.forEach(c => defs.push({ key: c.key, label: c.label, n: ITEMS.filter(i => i.cat === c.key).length }));
+  bar.innerHTML = defs.map(d => `<button class="chip" type="button" data-filter="${d.key}" aria-pressed="${d.key === filter}">${d.label}<b>${d.n}</b></button>`).join("")
+    + `<button class="chip chip--pick" type="button" data-filter="picked" aria-pressed="${filter === "picked"}">我的选片<b id="chipPickedN">0</b></button>`;
+}
+
+function applyFilter() {
+  let shown = 0;
+  $$(".card").forEach(card => {
+    const id = card.dataset.id;
+    const ok = filter === "all" ? true : filter === "picked" ? picked.has(id) : card.dataset.cat === filter;
+    card.hidden = !ok;
+    if (ok) shown++;
+  });
+  $$("#poolBar .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  $("#poolCount").textContent = filter === "all"
+    ? `正在显示 ${shown} / ${ITEMS.length} 张`
+    : filter === "picked" ? `我的选片：${shown} 张` : `「${CATS.find(c => c.key === filter).label}」共 ${shown} 张`;
+  const empty = $("#empty");
+  empty.classList.toggle("on", shown === 0);
+  if (shown === 0 && filter === "picked") {
+    empty.innerHTML = `<b>还没有选图</b>切回「全部」，在任意卡片上点「加入选片」，想用的图就会出现在这里。`;
+  } else {
+    empty.innerHTML = `<b>这个分类暂时没有图片</b>换一个分类看看。`;
+  }
+}
+
+$("#poolBar").addEventListener("click", e => {
+  const b = e.target.closest("[data-filter]");
+  if (!b) return;
+  filter = b.dataset.filter;
+  applyFilter();
+});
+
+/* ---------- selection sync ---------- */
+function syncAll() {
+  $$(".card").forEach(card => {
+    const id = card.dataset.id, on = picked.has(id);
+    card.classList.toggle("is-picked", on);
+    const pick = $(".pick", card), badge = $(".badge--picked", card);
+    pick.setAttribute("aria-pressed", String(on));
+    $("span", pick).textContent = on ? "已选 · 点击取消" : "加入选片";
+    if (badge) badge.hidden = !on;
+  });
+  const n = picked.size;
+  $("#selCount").textContent = n;
+  const cp = $("#chipPickedN"); if (cp) cp.textContent = n;
+  if (current) syncModalPick();
+  applyFilter();
+}
+
+function togglePick(id) {
+  const it = byNum(id); if (!it) return;
+  if (picked.has(id)) { picked.delete(id); toast(`已取消 ${id} · ${it.title}`); }
+  else { picked.add(id); toast(`已加入选片：${id} · ${it.title}`); }
+  savePicks(); syncAll();
+}
+
+/* ---------- grid events ---------- */
+$("#grid").addEventListener("click", e => {
+  const pick = e.target.closest("[data-pick]");
+  if (pick) { togglePick(pick.dataset.pick); return; }
+  const open = e.target.closest("[data-open]");
+  if (open) openModal(open.dataset.open);
+});
+$("#grid").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const open = e.target.closest("[data-open]");
+  if (open) { e.preventDefault(); openModal(open.dataset.open); }
+});
+
+/* ---------- mock schemes ---------- */
+function setScheme(key, focus) {
+  const s = SCHEMES[key]; if (!s) return;
+  const img = $("#mockImg"), hero = $("#mockHero");
+  hero.dataset.scheme = key;
+  img.style.opacity = 0;
+  const swap = () => {
+    img.src = s.src; img.alt = s.alt; img.style.objectPosition = s.pos;
+    img.onload = () => { img.style.opacity = 1; };
+    img.onerror = () => { img.style.opacity = 1; };
+    if (img.complete) img.style.opacity = 1;
+  };
+  setTimeout(swap, 170);
+  $("#mockTag").textContent = s.tag;
+  $("#mockCaption").textContent = s.cap;
+  $$(".mock-tab").forEach(t => {
+    const on = t.dataset.scheme === key;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on && focus) t.focus();
+  });
+}
+$$(".mock-tab").forEach(t => t.addEventListener("click", () => setScheme(t.dataset.scheme)));
+$$(".mock-tab").forEach(t => t.addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  e.preventDefault();
+  const keys = Object.keys(SCHEMES), i = keys.indexOf(t.dataset.scheme);
+  setScheme(keys[(i + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length], true);
+}));
+
+/* ---------- modal ---------- */
+const modal = $("#modal");
+let lastFocus = null;
+
+function openModal(id) {
+  const it = byNum(id); if (!it) return;
+  current = id; lastFocus = document.activeElement;
+  const img = $("#mImg");
+  img.src = it.file; img.alt = `${it.title} —— 图库场景示意图`; img.style.objectPosition = "center";
+  $("#mBadges").innerHTML = `<span class="badge badge--no">${it.num}</span><span class="badge badge--tier" data-tier="${it.tier}">${it.tierLabel}</span><span class="badge badge--cat" style="margin-left:0">${it.catLabel}</span>`;
+  $("#mTitle").textContent = it.title;
+  $("#mDesc").textContent = it.desc;
+  $("#mUse").textContent = it.use;
+  $("#mFit").textContent = it.fit;
+  $("#mCaution").textContent = it.caution;
+  $("#mAuthor").textContent = it.author;
+  $("#mOrig").textContent = it.orig;
+  $("#mFile small").textContent = `${it.file} · ${it.w}×${it.h} · ${it.kb}KB`;
+  $("#mLink").href = it.page;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  syncModalPick();
+  $("#modalClose").focus();
+}
+function closeModal() {
+  modal.hidden = true; current = null; document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function stepModal(dir) {
+  const idx = ITEMS.findIndex(i => i.num === current);
+  const next = ITEMS[(idx + dir + ITEMS.length) % ITEMS.length];
+  openModal(next.num);
+}
+function syncModalPick() {
+  if (!current) return;
+  const on = picked.has(current), b = $("#mPick");
+  b.setAttribute("aria-pressed", String(on));
+  $("span", b).textContent = on ? "已选 · 点击取消" : "加入选片";
+}
+$("#mPick").addEventListener("click", () => { if (current) togglePick(current); });
+$("#modalClose").addEventListener("click", closeModal);
+$("#mPrev").addEventListener("click", () => stepModal(-1));
+$("#mNext").addEventListener("click", () => stepModal(1));
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => {
+  if (modal.hidden) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "ArrowLeft") stepModal(-1);
+  if (e.key === "ArrowRight") stepModal(1);
+});
+
+/* ---------- selection bar ---------- */
+$("#viewPicked").addEventListener("click", () => {
+  filter = filter === "picked" ? "all" : "picked";
+  applyFilter();
+  if (filter === "picked") $("#pool").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("#clearPicks").addEventListener("click", () => {
+  if (!picked.size) { toast("还没有选图"); return; }
+  picked.clear(); savePicks(); syncAll(); toast("已清空选片清单");
+});
+$("#copyPicks").addEventListener("click", async () => {
+  if (!picked.size) { toast("还没有选图，先点「加入选片」"); return; }
+  const ids = ITEMS.filter(i => picked.has(i.num));
+  const lines = ids.map(i => `- ${i.num} ${i.title}（${i.catLabel} · ${i.tierLabel}）→ ${i.file}｜Pexels #${i.pid} by ${i.author}`);
+  const text = [
+    "【首页配图选片清单】",
+    ...lines,
+    "",
+    `共 ${ids.length} 张。请按以上编号把图片用到课程作品展首页（homepage-image-candidates/ 目录下已有 1920px 版本）。`
+  ].join("\n");
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+  if (ok) toast(`已复制 ${ids.length} 张图的选片清单，发给我就行`);
+  else { window.prompt("复制下面的选片清单：", text); }
+});
+
+/* ---------- init ---------- */
+render();
+setScheme("a");
+</script>
+</body>
+</html>
